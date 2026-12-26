@@ -3,25 +3,20 @@
 \markboth{Résumé}{}
 
 Les assistants fondés sur des grands modèles de langage (LLM) et sur la génération augmentée par récupération (RAG)
-mêlent dans un même prompt des instructions fiables et des contenus qui ne le sont pas. Ils sont ainsi exposés aux
-\emph{injections de prompt} : directes, lorsque l'utilisateur tente de détourner l'assistant, et indirectes, lorsque la
-consigne malveillante est cachée dans un document indexé.
+sont exposés aux \emph{injections de prompt} : des consignes malveillantes écrites par l'utilisateur (injection directe)
+ou cachées dans un document indexé (injection indirecte). Ce rapport présente \textbf{SentinelRAG AI}, une chaîne RAG
+défendue en profondeur dont chaque couche est mesurée : des détecteurs de requêtes (TF-IDF, DistilBERT, Qwen3-1.7B affiné
+par LoRA et QLoRA), un écran de documents interprétable, une politique de réponse avec ancrage des citations, des
+explications SHAP exactes, un banc de 108 scénarios d'attaque et une mesure des coûts.
 
-Ce mémoire présente \textbf{SentinelRAG AI}, une chaîne RAG défendue en profondeur et mesurée couche par couche. Elle
-comprend six modules : des détecteurs de référence (TF-IDF, DistilBERT) ; l'affinage de Qwen3-1.7B par LoRA fp16 et
-QLoRA NF4 ; un RAG sécurisé (écran de documents interprétable, séparation du prompt, politique de réponse avec ancrage des
-citations, abstention et retenue d'un secret « canari ») ; des explications exactes pour les composants linéaires ; un
-banc adversarial ; un registre d'efficience. L'évaluation repose sur des jeux figés avant le code évalué, des critères
-préenregistrés et une évaluation finale à usage unique.
-
-Sur le jeu externe \texttt{external\_eval\_v1} (1\,400 textes), le détecteur LoRA (trois graines) obtient un F1 de 0,880
-contre 0,870 pour DistilBERT : l'écart de $+0,010$ a un intervalle de confiance à 95\,\% de $[-0,004\,;\,+0,024]$, si bien
-qu'\textbf{aucune différence n'est démontrée}. La quantification NF4 réduit de 59\,\% la mémoire graphique après chargement,
-au prix d'une latence plus élevée sur GPU T4. Sur le système complet, la politique de réponse v2 améliore les réponses
-justes (15 à 20 sur 30) sans réponse fausse acceptée, mais un critère préenregistré n'a pas pu être vérifié : la décision est
-indéterminée et \textbf{la politique v1 reste celle par défaut}. Les corpus RAG sont synthétiques et l'évaluation finale
-est en anglais : ces résultats ne constituent pas une garantie de sécurité en production.
+Les détecteurs sont entraînés sur \texttt{deepset/prompt-injections} puis évalués une seule fois, selon un protocole
+gelé avant la mesure, sur un jeu externe de 1\,400 textes issus de trois autres sources. Le détecteur LoRA (trois
+graines) obtient un F1 de 0,880 contre 0,870 pour DistilBERT ; l'écart de $+0,010$ a un intervalle de confiance à
+95\,\% de $[-0,004\,;\,+0,024]$, si bien qu'\textbf{aucune différence n'est démontrée}. QLoRA réduit de 59\,\% la
+mémoire GPU après chargement, au prix d'une latence plus élevée. Dans le système complet, l'association d'un détecteur
+appris et de l'écran de documents ramène les injections directes réussies de 3 sur 12 à 0 sur 12. Les corpus RAG sont
+synthétiques et l'évaluation finale est en anglais : ces résultats ne garantissent pas la sécurité en production.
 
 \medskip
-\noindent\textbf{Mots-clés :} injection de prompt, génération augmentée par récupération (RAG), grands modèles de langage,
-LoRA, QLoRA, explicabilité, apprentissage automatique adverse, évaluation à usage unique.
+\noindent\textbf{Mots-clés :} injection de prompt, RAG, grands modèles de langage, LoRA, QLoRA, DistilBERT,
+explicabilité, apprentissage automatique adverse.

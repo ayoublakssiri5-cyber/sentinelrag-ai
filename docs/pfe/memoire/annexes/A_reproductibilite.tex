@@ -1,6 +1,10 @@
 \chapter{Reproductibilité et environnement}
 \label{ann:repro}
 
+Le code source, les notebooks exécutés et les résultats sont disponibles sur le dépôt GitHub public du projet :
+\url{https://github.com/ayoublakssiri5-cyber/sentinelrag-ai}. Son \texttt{README.md} décrit l'installation
+(\texttt{requirements.txt}, \texttt{requirements-light.txt}) et la reproduction des expériences.
+
 \section{Environnements d'exécution}
 \begin{table}[H]\centering\small
 \caption{Environnements d'exécution}\label{tab:env}
@@ -39,10 +43,10 @@ QLoRA NF4, graine 42 & 3 & {\scriptsize\texttt{5e0abcd6168e23e37c76a560d50e75989
 python -m unittest discover -s tests
 # contrôle d'intégrité du projet (jeux figés, absence de secret)
 python tools/check_project.py
-# régénération des tableaux du mémoire depuis les résultats enregistrés
+# régénération des tableaux du rapport depuis les résultats enregistrés
 python tools/pfe_tables.py
 python tools/final_eval_report.py
-# découpage des tableaux générés pour le mémoire (copie exacte)
+# découpage des tableaux générés pour le rapport (copie exacte)
 python docs/pfe/memoire/outils/extraire_tableaux.py
 # démonstration locale : http://127.0.0.1:8765
 python app/server.py

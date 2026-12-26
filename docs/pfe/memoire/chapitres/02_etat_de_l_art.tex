@@ -127,6 +127,40 @@ explications. Il en ressort aussi qu'aucune défense n'est complète et que les 
 données d'évaluation. SentinelRAG AI ne propose donc pas une défense isolée de plus, mais une \textbf{chaîne de défenses
 mesurée couche par couche}, sous un protocole qui interdit de régler les défenses sur les données servant à conclure.
 
+Le tableau~\ref{tab:recap-etat-art} récapitule les travaux sur lesquels s'appuie le projet, regroupés par famille
+d'approches, avec le résultat principal rapporté par leurs auteurs. Ces résultats portent sur des jeux et des métriques
+différents : ils situent chaque approche, mais ne sont pas directement comparables entre eux ni avec les nôtres.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Tableau récapitulatif de l'état de l'art (résultats rapportés par les auteurs)}\label{tab:recap-etat-art}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.5cm}}
+\toprule
+\textbf{Méthode} & \textbf{Famille} & \textbf{Jeu de données / tâche} & \textbf{Métrique} & \textbf{Résultat rapporté} \\
+\midrule
+\multicolumn{5}{l}{\textit{Modèles de langage et adaptation}} \\
+BERT \cite{devlin2019bert} & Transformer encodeur & GLUE (compréhension) & score GLUE & 80,5 (+7,7 points) \\
+DistilBERT \cite{sanh2019distilbert} & distillation & GLUE & part des performances de BERT & 97\,\% ; modèle 40\,\% plus petit, 60\,\% plus rapide \\
+LoRA \cite{hu2022lora} & affinage efficace & GPT-3 175B, plusieurs tâches & paramètres entraînables, mémoire & 10\,000 fois moins de paramètres, mémoire GPU divisée par 3, qualité égale ou meilleure \\
+QLoRA \cite{dettmers2023qlora} & affinage quantifié (NF4) & banc Vicuna & performance relative à ChatGPT & 99,3\,\% ; affinage d'un modèle de 65 milliards de paramètres sur un GPU de 48 Go \\
+RAG \cite{lewis2020rag} & génération augmentée & questions-réponses en domaine ouvert & exactitude & état de l'art sur trois jeux de questions-réponses \\
+\midrule
+\multicolumn{5}{l}{\textit{Attaques et défenses}} \\
+HouYi \cite{liu2023promptinjection} & injection directe en boîte noire & 36 applications réelles intégrant un LLM & applications vulnérables & 31 sur 36 \\
+Greshake et al. \cite{greshake2023indirect} & injection indirecte & applications réelles (Bing Chat, GPT-4) & démonstrations & attaques réussies (vol de données, manipulation) \\
+Spotlighting \cite{hines2024spotlighting} & marquage des contenus & injections indirectes & ASR & de plus de 50\,\% à moins de 2\,\% \\
+\midrule
+\multicolumn{5}{l}{\textit{Ce travail (évaluation finale unique, chapitre~\ref{chap:resultats})}} \\
+TF-IDF + LogReg & classique & \texttt{external\_eval\_v1} (1\,400 textes) & F1 injection & 0,824 \\
+DistilBERT affiné & Transformer encodeur & \texttt{external\_eval\_v1} & F1 injection & 0,870 \\
+Qwen3-1.7B + LoRA & LLM affiné & \texttt{external\_eval\_v1} & F1 injection & 0,880 (3 graines) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Notre travail diffère de ces références sur deux points. Il évalue des détecteurs de familles différentes sous un
+\emph{même} protocole, gelé avant la mesure, au lieu de rapporter le meilleur résultat d'une seule approche. Et il mesure
+la contribution de chaque couche dans un système RAG complet, plutôt qu'une défense isolée.
+
 \section{Conclusion}
 Ce chapitre a présenté le cadre scientifique du projet. Le chapitre suivant le traduit en besoins, en modèle de menace et
 en architecture.

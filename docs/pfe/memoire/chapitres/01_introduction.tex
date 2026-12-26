@@ -49,19 +49,28 @@ fait sur les données qui servent à conclure.
 
 \section*{Contributions}
 Les contributions de ce travail sont les suivantes :
-\begin{itemize}
-  \item une chaîne RAG défendue en profondeur, dont chaque couche est mesurée séparément ;
-  \item une distinction mesurée entre le succès d'une attaque au niveau du \emph{pipeline} (réponse brute du modèle) et
-        au niveau du \emph{système} (réponse délivrée après la politique de réponse) ;
-  \item un protocole d'évaluation à usage unique : jeux figés avant le code évalué, critères préenregistrés, verrous ;
-  \item une comparaison LoRA fp16 / QLoRA NF4 réalisée sous les contraintes d'un GPU gratuit (Tesla T4) ;
-  \item des explications exactes pour les composants linéaires, dont l'additivité, la fidélité et la stabilité ont été
-        vérifiées.
-\end{itemize}
+\begin{enumerate}
+  \item \textbf{Nous proposons} une chaîne RAG défendue en profondeur, dont les couches (détecteur de requêtes, écran de
+        documents, politique de réponse) sont interchangeables et mesurées séparément sur sept profils de défense ; associer
+        un détecteur appris à l'écran ramène les injections directes réussies de 3 sur 12 à 0 sur 12.
+  \item \textbf{Nous comparons} quatre familles de détecteurs, du TF-IDF à Qwen3-1.7B affiné par LoRA et QLoRA, sur un jeu
+        externe de 1\,400 textes : LoRA obtient un F1 de 0,880 contre 0,870 pour DistilBERT, un écart de $+0,010$ dont
+        l'intervalle de confiance contient 0.
+  \item \textbf{Nous concevons} un protocole d'évaluation à usage unique : jeux figés avant le code évalué, critères
+        préenregistrés, gel par empreintes SHA-256 et verrou qui interdit de relancer la mesure finale.
+  \item \textbf{Nous mesurons} le coût et l'explicabilité des défenses : QLoRA NF4 divise la mémoire GPU par 2,5, et les
+        composants linéaires reçoivent des explications SHAP exactes, dont l'additivité est vérifiée sur 62 cas sur 62.
+\end{enumerate}
 Le résultat principal est annoncé dès maintenant, car il conditionne la lecture de la suite : sur le jeu final, le
 détecteur LoRA et DistilBERT obtiennent des F1 très proches, et \textbf{aucune différence n'est démontrée} entre eux.
 
-\section*{Organisation du mémoire}
+\section*{Code source et reproductibilité}
+Le code source, les notebooks (avec leurs sorties d'exécution sur Colab), les résultats et un \texttt{README.md}
+décrivant comment reproduire les expériences sont publiés sur un dépôt GitHub public :
+\url{https://github.com/ayoublakssiri5-cyber/sentinelrag-ai}. L'annexe~\ref{ann:repro} détaille les environnements et les
+commandes.
+
+\section*{Plan du rapport}
 Le chapitre~\ref{chap:etat-art} présente l'état de l'art sur les LLM, le RAG, les injections de prompt et leurs défenses.
 Le chapitre~\ref{chap:conception} analyse les besoins, définit le modèle de menace et décrit l'architecture. Le
 chapitre~\ref{chap:methodo} expose la méthodologie expérimentale et le protocole d'évaluation. Le

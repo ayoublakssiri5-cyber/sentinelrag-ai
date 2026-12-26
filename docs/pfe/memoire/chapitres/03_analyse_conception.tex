@@ -103,9 +103,11 @@ Deux classifieurs binaires (bénin / injection) sont entraînés sur les prompts
 Le seuil de décision est fixé à 0,5 a priori pour les deux modèles.
 
 \subsection{Module 2 -- détecteur génératif affiné}
-Le LLM Qwen3-1.7B est utilisé comme classifieur : le score d'injection compare la probabilité des deux réponses possibles,
+Le LLM Qwen3-1.7B est utilisé comme classifieur : le score d'injection, défini par l'équation~\eqref{eq:score},
+compare la probabilité des deux réponses possibles,
 \begin{equation}
   s_{\text{inj}}(x) = \frac{P(\texttt{injection}\mid x)}{P(\texttt{injection}\mid x) + P(\texttt{benign}\mid x)},
+  \label{eq:score}
 \end{equation}
 où chaque probabilité est celle de la séquence complète de l'étiquette dans le gabarit de conversation. Le modèle est
 évalué en zero-shot, en few-shot (trois tirages de quatre exemples), puis affiné :
@@ -115,6 +117,16 @@ où chaque probabilité est celle de la séquence complète de l'étiquette dans
         avec 2 accumulations ; trois graines ;
   \item \textbf{QLoRA NF4} : réglages identiques, seuls les poids gelés sont stockés en 4 bits ; une graine.
 \end{itemize}
+Pour une matrice de poids gelée $W \in \mathbb{R}^{d \times k}$, LoRA \cite{hu2022lora} n'entraîne que deux matrices
+$B \in \mathbb{R}^{d \times r}$ et $A \in \mathbb{R}^{r \times k}$ de rang $r \ll \min(d,k)$ ; la matrice effective est
+donnée par l'équation~\eqref{eq:lora} :
+\begin{equation}
+  W' = W + \frac{\alpha}{r}\, B A .
+  \label{eq:lora}
+\end{equation}
+Avec $r = 16$ et $\alpha = 32$ sur les sept projections de chaque couche, 17\,432\,576 paramètres sont entraînables,
+soit environ 1\,\% des 1,7 milliard de paramètres de Qwen3-1.7B. QLoRA conserve l'équation~\eqref{eq:lora}, mais $W$
+est stockée au format NF4 et déquantifiée à la volée.
 L'équité de la comparaison est assurée par construction : même modèle, même révision, même gabarit, mêmes modules ciblés,
 mêmes hyperparamètres et même ordre des lots ; seule la précision de stockage des poids gelés diffère.
 

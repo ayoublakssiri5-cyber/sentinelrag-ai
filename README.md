@@ -27,7 +27,9 @@ Détail et limites : `docs/RESULTATS_EVALUATION_FINALE.md`, `docs/RESULTATS_CONS
 > **Où lire quoi** : `docs/INDEX.md` classe les documents (référence, résultats, conception, procédures, historique).
 > Synthèse technique : `docs/DOSSIER_TECHNIQUE.md` ; résultats : `docs/RESULTATS_EVALUATION_FINALE.md` et
 > `docs/RESULTATS_CONSOLIDES.md` ; mémoire : `docs/MEMOIRE_PFE.md`, tableaux LaTeX et figures dans `docs/pfe/`.
-> Projet terminé : code, expériences et évaluation finale faits ; rapport LaTeX dans `docs/pfe/memoire/`.
+> Projet terminé : code, expériences et évaluation finale faits. **Rapport** :
+> [`docs/pfe/memoire/rapport_projet_Lakssiri_Nejjari.pdf`](docs/pfe/memoire/rapport_projet_Lakssiri_Nejjari.pdf)
+> (sources LaTeX dans `docs/pfe/memoire/`).
 
 > ⚠ Le détecteur du module 1 classe des **prompts utilisateur** (injections *directes*). Ce n'est
 > pas une défense complète : il ne traite pas les injections indirectes (documents RAG, pages web,

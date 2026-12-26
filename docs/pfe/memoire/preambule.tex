@@ -27,11 +27,11 @@
 \sisetup{output-decimal-marker={,}}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc,backgrounds}
-\usepackage[backend=biber,style=numeric-comp,sorting=nyt,maxbibnames=6]{biblatex}
+\usepackage[backend=biber,style=ieee,maxbibnames=6]{biblatex}
 \addbibresource{references.bib}
 \usepackage{csquotes}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={SentinelRAG AI -- Rapport de projet de fin de module},pdfauthor={Ayoub Lakssiri, Othmane Nejjari}}
+\hypersetup{pdftitle={SentinelRAG AI -- Sécuriser les systèmes RAG contre les injections de prompt},pdfauthor={Ayoub Lakssiri, Othmane Nejjari}}
 
 % Coupure de ligne autorisée après un tiret bas (noms de jeux et de profils en \texttt, ex. rag_eval_politique_v1)
 \let\underscoreorigine\_
@@ -82,6 +82,7 @@
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
 
 \captionsetup{font=small,labelfont=bf}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}\renewcommand{\listtablename}{Liste des tableaux}}
 \setlist{itemsep=1pt,topsep=3pt}
 \renewcommand{\arraystretch}{1.2}
 

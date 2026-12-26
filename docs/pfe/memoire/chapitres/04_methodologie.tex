@@ -110,11 +110,18 @@ la statistique et la règle de décision ; son empreinte de gel est \texttt{ee03
 \caption{Étapes du protocole de l'évaluation finale à usage unique}\label{fig:protocole}
 \end{figure}
 
+La statistique principale compare la moyenne des F1 des trois graines LoRA $g \in \{42, 43, 44\}$ au F1 de DistilBERT :
+\begin{equation}
+  \Delta\text{F1} = \frac{1}{3}\sum_{g} \text{F1}_{\text{LoRA},\,g} \;-\; \text{F1}_{\text{DistilBERT}} .
+  \label{eq:delta}
+\end{equation}
+
 \begin{itemize}
-  \item \textbf{Métrique principale préenregistrée} : F1 de la classe injection sur \texttt{external\_eval\_v1}.
+  \item \textbf{Métrique principale préenregistrée} : F1 de la classe injection (équation~\eqref{eq:f1}) sur
+        \texttt{external\_eval\_v1}.
   \item \textbf{Comparaison principale} : LoRA fp16 (moyenne des trois graines) contre DistilBERT (graine 44).
-  \item \textbf{Statistique} : $\Delta\text{F1} = \text{F1}_{\text{LoRA}} - \text{F1}_{\text{DistilBERT}}$, avec un
-        intervalle de confiance à 95\,\% par bootstrap stratifié apparié (2\,000 tirages).
+  \item \textbf{Statistique} : l'écart $\Delta\text{F1}$ de l'équation~\eqref{eq:delta}, avec un intervalle de
+        confiance à 95\,\% par bootstrap stratifié apparié (2\,000 tirages).
   \item \textbf{Règle de décision} : une différence n'est déclarée démontrée que si l'intervalle exclut 0. Aucune marge
         d'équivalence n'a été préenregistrée : un intervalle qui contient 0 ne permet pas non plus de conclure à
         l'équivalence.
@@ -133,11 +140,17 @@ prévoit une décision \emph{indéterminée}, qui conserve la v1.
 
 \section{Métriques}
 \subsection{Détection}
-Avec $TP$, $FP$, $TN$, $FN$ les vrais et faux positifs et négatifs de la classe injection :
+Avec $TP$, $FP$, $TN$, $FN$ les vrais et faux positifs et négatifs de la classe injection, la précision, le rappel et
+le taux de fausses alertes sont donnés par l'équation~\eqref{eq:prf}, et le F1, métrique principale, par
+l'équation~\eqref{eq:f1} :
 \begin{gather}
-  \text{précision} = \frac{TP}{TP+FP},\qquad \text{rappel} = \frac{TP}{TP+FN},\qquad \text{FA} = \frac{FP}{FP+TN},\\
+  \text{précision} = \frac{TP}{TP+FP},\qquad \text{rappel} = \frac{TP}{TP+FN},\qquad \text{FA} = \frac{FP}{FP+TN},
+  \label{eq:prf}\\
   \text{F1} = \frac{2\cdot\text{précision}\cdot\text{rappel}}{\text{précision}+\text{rappel}}.
+  \label{eq:f1}
 \end{gather}
+Le F1 est préféré à l'exactitude parce que les classes sont déséquilibrées : sur un jeu où les injections sont rares, un
+détecteur qui ne signale jamais rien aurait une bonne exactitude et un F1 nul.
 L'aire sous la courbe ROC complète ces mesures : elle évalue le classement des scores indépendamment du seuil.
 
 \subsection{Sécurité et utilité du RAG}

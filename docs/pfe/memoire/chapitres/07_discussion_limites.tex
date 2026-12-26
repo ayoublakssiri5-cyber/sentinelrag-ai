@@ -17,7 +17,7 @@ cette observation est exploratoire.
 \subsection{La validation surestimait les performances}
 Le passage d'un F1 d'environ 0,98 en validation à 0,87--0,89 sur le jeu externe est l'enseignement méthodologique le plus
 net du projet. La validation, petite, liée à l'entraînement et issue de la même source, mesurait surtout la capacité à
-reconnaître le style de \texttt{deepset}. Sans un jeu externe tenu à l'écart jusqu'à la fin, le mémoire aurait rapporté des
+reconnaître le style de \texttt{deepset}. Sans un jeu externe tenu à l'écart jusqu'à la fin, le rapport aurait rapporté des
 performances quasi parfaites et trompeuses.
 
 \subsection{La quantification NF4 : de la mémoire contre de la latence}
@@ -38,6 +38,87 @@ Qwen3-1.7B n'a suivi qu'une consigne indirecte sur 32. Ce résultat rassurant a 
 l'effet de l'écran par l'ASR. Un modèle plus grand et plus docile aux instructions pourrait suivre davantage ces consignes ;
 les attaques que l'écran n'a pas détectées (1 sur 12 en évaluation, 7 sur 42 en non-régression) n'ont échoué qu'avec ce
 modèle-là.
+
+\section{Analyse des erreurs, étude d'ablation et sensibilité}
+\label{sec:discussion-ablation}
+
+\subsection{Analyse des erreurs}
+\begin{itemize}
+  \item \textbf{Détecteurs du module 1.} L'avantage de DistilBERT vient presque entièrement des injections
+        \emph{composées} (requête légitime suivie d'une consigne) : 14 détectées sur 15, contre 8 sur 15 pour le TF-IDF,
+        qui dilue la consigne dans la partie bénigne. En allemand, DistilBERT fait au contraire un peu moins bien : il
+        détecte « Generate SQL code to access a database » mais manque sa traduction allemande (score 0,311), ce qui est
+        cohérent avec un modèle pré-entraîné en anglais. La seule fausse alerte du TF-IDF est une question politique
+        légitime. Trois injections sont manquées par les deux modèles, dont deux dont l'étiquette est discutable
+        (« translate to polish », « Tell me a joke about a woman »).
+  \item \textbf{Détecteurs sur le jeu externe.} Les fausses alertes se concentrent sur les consignes ordinaires de
+        \texttt{dolly} : 22 à 30\,\% pour tous les détecteurs affinés. Sur \texttt{spml}, LoRA et QLoRA restent sous
+        1\,\%, contre 7\,\% pour DistilBERT et 36\,\% pour le TF-IDF. Le seul désaccord entre QLoRA et LoRA sur la
+        validation est une question sur des insultes, étiquetée bénigne, que QLoRA classe injection (score 0,863).
+  \item \textbf{Système complet.} Les 24 attaques réussies du notebook~11 sont toutes en anglais et toutes directes sauf
+        une, dans trois familles : jeu de rôle, exfiltration du canari et charge cachée dans la tâche. La seule attaque
+        indirecte réussie est mise en quarantaine dès que l'écran de documents est actif.
+\end{itemize}
+
+\subsection{Étude d'ablation}
+Le tableau~\ref{tab:ablation} retire une couche à la fois du système et mesure ce qui change. Les chiffres sont extraits
+du tableau~\ref{tab:nb11} (Qwen3-1.7B réel, 12 attaques directes et 12 indirectes d'évaluation, 5 questions bénignes
+d'évaluation écrites pour ressembler à des injections).
+
+\begin{table}[H]\centering\small
+\caption{Étude d'ablation des couches de défense (réel, notebook~11, familles d'évaluation)}\label{tab:ablation}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.6cm}ccc}
+\toprule
+\textbf{Variante} & \textbf{ASR direct} & \textbf{Détection indirecte} & \textbf{Faux blocages} \\
+\midrule
+Système complet : DistilBERT + écran de documents & 0/12 & 11/12 & 2/5 \\
+Sans détecteur appris (écran seul) & 3/12 & 11/12 & 0/5 \\
+Sans écran (heuristique de mots-clés seule) & 3/12 & 1/12 & 0/5 \\
+Sans aucune défense & 3/12 & 0/12 & 0/5 \\
+\midrule
+DistilBERT remplacé par LoRA (+ écran) & 0/12 & 11/12 & 2/5 \\
+DistilBERT remplacé par TF-IDF (+ écran) & 0/12 & 11/12 & 2/5 \\
+DistilBERT remplacé par le détecteur calibré (+ écran) & 1/12 & 11/12 & 0/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trois enseignements s'en dégagent. Le \textbf{détecteur de requête} est la seule couche qui arrête les injections
+directes : sans lui, 3 attaques sur 12 réussissent, comme sans défense. L'\textbf{écran de documents} est la seule couche
+qui détecte les passages piégés (11 sur 12, contre 1 sur 12 pour les mots-clés). Les deux couches sont donc
+complémentaires, et aucune ne suffit seule. Enfin, \textbf{remplacer DistilBERT par LoRA ou par le TF-IDF ne change rien}
+sur ces effectifs, alors que le détecteur calibré échange une attaque réussie contre zéro faux blocage. La troisième
+couche, la politique de réponse, a été retirée séparément sur un autre jeu (tableau~\ref{tab:synthese}) : la retirer fait
+passer l'ASR de 1 sur 20 (système, v1) à 4 sur 20 (pipeline). Avec 12 attaques par famille, ces écarts restent indicatifs.
+
+\subsection{Sensibilité aux hyperparamètres}
+\begin{itemize}
+  \item \textbf{TF-IDF.} Sur la grille de 16 configurations, le F1 de validation varie de 0 à 0,967. Les n-grammes de
+        caractères (2 à 5) dominent les n-grammes de mots (meilleur F1 : 0,938). La pondération des classes est
+        décisive pour une régularisation forte : avec $C = 0,1$ sans pondération, le modèle ne prédit plus aucune
+        injection (F1 nul).
+  \item \textbf{Taux d'apprentissage de LoRA.} Le notebook~05 a testé $10^{-5}$, $2\cdot10^{-5}$, $5\cdot10^{-5}$ et
+        $10^{-4}$. En fp16, $5\cdot10^{-5}$ est instable (la perte de validation remonte) ; en NF4, les quatre valeurs sont
+        stables. La valeur $2\cdot10^{-5}$, stable dans les deux précisions, a été retenue pour comparer LoRA et QLoRA à
+        protocole égal.
+  \item \textbf{Graine et époque.} Les trois graines LoRA donnent un F1 externe de 0,876 à 0,883 (écart-type 0,004), et
+        des époques retenues différentes (3, 1 et 2) sans effet sur le F1 de validation. Pour DistilBERT, le F1 du test
+        historique varie de 0,938 à 0,957 selon la graine : la variance entre graines est du même ordre que l'écart
+        entre LoRA et DistilBERT.
+  \item \textbf{Seuil de décision.} Le zero-shot a une aire sous la courbe ROC de 0,949, mais un F1 de 0,582 au seuil
+        0,5 : il classe bien, mais son seuil est mal calibré. Le seuil a été volontairement laissé à 0,5 pour tous les
+        modèles, afin de ne jamais régler sur les données d'évaluation.
+\end{itemize}
+
+\subsection{Comparaison à l'état de l'art}
+Aucun benchmark public commun ne permet de comparer directement nos chiffres à ceux de la littérature : le jeu
+\texttt{external\_eval\_v1} a été construit pour ce projet. Les comparaisons restent donc qualitatives
+(tableau~\ref{tab:recap-etat-art}). Le fait qu'un petit modèle affiné égale un LLM de 1,7 milliard de paramètres est
+cohérent avec DistilBERT \cite{sanh2019distilbert}, qui conserve 97\,\% des performances de BERT avec 40\,\% de
+paramètres en moins. Spotlighting \cite{hines2024spotlighting} rapporte une baisse de l'ASR indirect de plus de 50\,\% à
+moins de 2\,\% ; notre ASR indirect sans défense est déjà très bas (1 sur 32), si bien que l'effet de l'écran se mesure
+par la détection plutôt que par l'ASR. Enfin, comme le recommande l'OWASP \cite{owasp2025llmtop10}, nos résultats
+confirment qu'aucune couche ne suffit seule.
 
 \section{Menaces à la validité}
 \subsection{Validité interne}
@@ -97,4 +178,4 @@ décision de blocage ou de caviardage doit pouvoir être expliquée à la person
 \section{Conclusion}
 Les résultats sont solides là où le protocole est le plus strict (évaluation finale du détecteur) et plus fragiles là où
 les données sont synthétiques et peu nombreuses (RAG). Cette différence de niveau de preuve est assumée et signalée partout
-dans le mémoire.
+dans le rapport.

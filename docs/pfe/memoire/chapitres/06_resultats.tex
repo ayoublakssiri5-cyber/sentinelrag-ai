@@ -262,6 +262,33 @@ procédure est prête.
 
 % =====================================================================
 \section{Synthèse des résultats}
+\subsection{Tableau comparatif des détecteurs}
+Le tableau~\ref{tab:comparatif} rassemble, pour chaque détecteur, sa taille, ses performances sur les trois jeux et son
+coût d'entraînement. Le F1 est celui de la classe injection (équation~\eqref{eq:f1}), au seuil 0,5. La validation est
+saturée et le test historique déjà utilisé : seule la colonne \texttt{external\_eval\_v1} est confirmatoire.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Tableau comparatif des détecteurs (F1 injection, seuil 0,5)}\label{tab:comparatif}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.1cm}rrrr>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+\textbf{Modèle} & \textbf{Param. entraînés} & \textbf{F1 val.} & \textbf{F1 test} & \textbf{F1 externe} & \textbf{Entraînement} \\
+\midrule
+TF-IDF + LogReg & 21\,719 & 0,967 & 0,901 & 0,824 & $<1$\,s (CPU) \\
+DistilBERT (graine 44) & 66,96\,M & 0,983 & 0,957 & 0,870 & $\approx 230$\,s/époque (CPU) \\
+Qwen3-1.7B zero-shot & 0 & 0,696 & 0,469 & 0,582 & aucun \\
+Qwen3-1.7B + LoRA fp16 & 17,43\,M & 0,983 & 0,967 & 0,880 & $\approx 125$\,s/époque (T4) \\
+Qwen3-1.7B + QLoRA NF4 & 17,43\,M & 0,967 & 0,983 & \textbf{0,887} & $\approx 125$\,s/époque (T4) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+LoRA : moyenne des trois graines sur le jeu externe (0,882, 0,876, 0,883) ; les trois graines donnent le même F1 de
+validation et de test historique. QLoRA : une seule graine. Les modèles Qwen3 comptent au total environ 1,7 milliard de
+paramètres, dont environ 1\,\% sont entraînés (équation~\eqref{eq:lora}). Le gain de LoRA sur DistilBERT n'est pas
+démontré (section~\ref{sec:eval-finale}) et il exige un GPU, alors que DistilBERT s'entraîne et s'exécute sur CPU :
+le surcoût de calcul n'est pas justifié par un gain mesurable.
+
+\subsection{Réponses aux questions de recherche}
 \begin{table}[H]\centering\small
 \caption{Réponses aux questions de recherche et niveau de preuve}\label{tab:synthese}
 \begin{tabular}{p{4.2cm}p{6.6cm}p{3.2cm}}
