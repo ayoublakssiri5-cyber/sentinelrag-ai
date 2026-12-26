@@ -1,0 +1,269 @@
+\documentclass[a4paper,conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\AtBeginDocument{\renewcommand{\IEEEkeywordsname}{Mots-clés}}
+
+\begin{document}
+\title{Détection d'injections de prompt : Qwen3-1.7B affiné par LoRA face à DistilBERT sur un jeu externe}
+\author{\IEEEauthorblockN{Ayoub Lakssiri\IEEEauthorrefmark{1}, Othmane Nejjari\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}ENSA de Fès, Université Sidi Mohamed Ben Abdellah, Maroc\\
+Email : \textcolor{red}{[adresses de contact]}}}
+\maketitle
+
+\begin{abstract}
+Les assistants fondés sur des grands modèles de langage (LLM) sont exposés aux injections de prompt, des consignes
+malveillantes qui détournent le modèle de ses instructions. Un filtre placé avant le LLM doit détecter ces requêtes ;
+reste à savoir si un LLM affiné le fait mieux qu'un petit Transformer. Nous comparons, dans les mêmes conditions
+d'entraînement et avec un seuil fixé à 0,5, cinq familles de détecteurs : TF-IDF avec régression logistique, DistilBERT
+affiné, Qwen3-1.7B sans affinage (zero-shot et few-shot), puis affiné par LoRA et par QLoRA. Les modèles sont entraînés
+sur le jeu public deepset/prompt-injections, puis évalués une seule fois, selon un protocole gelé avant la mesure, sur un
+jeu externe de 1\,400 textes issus de trois autres sources. LoRA (moyenne de trois graines) obtient un F1 de 0,880 contre
+0,870 pour DistilBERT ; l'écart de $+0{,}010$ a un intervalle de confiance à 95\,\% de $[-0{,}004\,;\,+0{,}024]$ : aucune
+différence n'est démontrée. Sans affinage, Qwen3 rate plus de la moitié des injections. QLoRA réduit de 59\,\% la mémoire
+GPU après chargement, au prix d'une latence accrue de 22\,\%. L'évaluation externe, uniquement en anglais, limite la
+portée de ces conclusions.
+\end{abstract}
+
+\begin{IEEEkeywords}
+injection de prompt, détection, LoRA, QLoRA, DistilBERT, évaluation externe
+\end{IEEEkeywords}
+
+\section{Introduction}
+Les LLM sont intégrés dans des assistants qui lisent des courriels, des pages web ou des documents internes, souvent à
+travers la génération augmentée par récupération (RAG)~\cite{lewis2020}. Ils reçoivent alors dans un même prompt des
+instructions fiables et des contenus qui ne le sont pas. Une \emph{injection de prompt} exploite cette confusion : une
+consigne malveillante, écrite par l'utilisateur ou cachée dans un document, détourne le modèle~\cite{perez2022,greshake2023}.
+Une défense simple consiste à classer chaque requête avant qu'elle n'atteigne le LLM.
+
+Deux options s'opposent pour ce filtre. Un petit Transformer affiné, comme DistilBERT~\cite{sanh2019}, est léger et
+fonctionne sur CPU. Un LLM affiné par adaptation de rang faible (LoRA)~\cite{hu2022} comprend mieux le contexte, mais
+exige un GPU. Les gains annoncés pour l'un ou l'autre sont souvent mesurés sur des données proches de l'entraînement, ce
+qui surestime la généralisation.
+
+Notre question de recherche est la suivante : \emph{à données d'entraînement, seuil et jeu d'évaluation identiques,
+Qwen3-1.7B~\cite{qwen2025} affiné par LoRA améliore-t-il le F1 de la classe injection par rapport à DistilBERT affiné, sur
+des textes issus d'autres sources que l'entraînement ?} Notre hypothèse est qu'un modèle plus grand pourrait améliorer
+le F1, au prix d'un coût de calcul supérieur. Nos contributions sont les suivantes :
+\begin{enumerate}
+  \item nous réalisons une comparaison reproductible de cinq familles de détecteurs sur un jeu externe de 1\,400 textes,
+        sous un protocole gelé avant une évaluation unique ;
+  \item nous analysons les erreurs par source de données et le compromis mémoire--latence entre LoRA et sa version
+        quantifiée QLoRA~\cite{dettmers2023}.
+\end{enumerate}
+
+\section{État de l'art}
+\textbf{Attaques.} Perez et Ribeiro~\cite{perez2022} ont montré que de simples consignes du type « ignore les
+instructions précédentes » détournent un LLM ou lui font révéler son prompt. Greshake et al.~\cite{greshake2023} ont
+étendu la menace aux injections \emph{indirectes}, cachées dans des données récupérées par l'application. Liu et
+al.~\cite{liu2023} ont jugé vulnérables 31 applications réelles sur 36 testées, et Yi et al.~\cite{yi2023} ont proposé un
+banc d'évaluation dédié aux injections indirectes.
+
+\textbf{Défenses.} Jain et al.~\cite{jain2023} ont évalué des défenses de base : détection par perplexité, reformulation
+et retokenisation des entrées, entraînement adversarial. Hines et al.~\cite{hines2024} marquent les contenus non fiables
+(\emph{spotlighting}) et rapportent une baisse du taux d'attaques réussies de plus de 50\,\% à moins de 2\,\%. Sharma et
+al.~\cite{sharma2024} proposent un langage dédié pour encadrer le prompt système d'un chatbot et publient des entrées
+utilisateur étiquetées, que nous réutilisons en partie.
+
+\textbf{Modèles de détection.} Les classifieurs reposent sur des Transformers~\cite{vaswani2017} pré-entraînés comme
+BERT~\cite{devlin2019} ou sa version distillée DistilBERT~\cite{sanh2019}, qui conserve l'essentiel des performances avec
+40\,\% de paramètres en moins. LoRA~\cite{hu2022} rend l'affinage d'un LLM accessible en n'entraînant que des matrices
+de faible rang ; QLoRA~\cite{dettmers2023} stocke en plus les poids gelés sur 4 bits.
+
+Le Tableau~\ref{tab:etat} résume ces familles. Ces travaux mesurent rarement, sur un même jeu externe et sous un même
+protocole, un petit classifieur affiné face à un LLM affiné, ni le coût de ce dernier. C'est cette comparaison que nous
+menons.
+
+\begin{table}[htbp]
+\centering
+\caption{Synthèse des familles de travaux et position de notre étude}
+\label{tab:etat}
+\footnotesize
+\begin{tabular}{@{}p{1.6cm}p{2.5cm}p{3.4cm}@{}}
+\toprule
+Travaux & Approche & Limite pour notre question \\
+\midrule
+\cite{perez2022,greshake2023,liu2023,yi2023} & attaques directes et indirectes & caractérisent la menace, sans comparer de détecteurs \\
+\cite{jain2023,hines2024,sharma2024} & défenses par filtrage, marquage, encadrement & pas de comparaison classifieur affiné / LLM affiné \\
+\cite{sanh2019,hu2022,dettmers2023} & modèles et affinage efficace & évalués hors du cadre des injections \\
+Notre étude & 5 détecteurs, même protocole & jeu externe en anglais seulement \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Méthodologie proposée}
+\subsection{Formulation du problème}
+La tâche est une classification binaire d'une requête utilisateur $x$ en \emph{bénin} ou \emph{injection}, la classe
+positive étant l'injection. Chaque détecteur produit un score $s(x)\in[0,1]$ et décide « injection » si $s(x)\ge 0{,}5$.
+Ce seuil est fixé a priori pour tous les modèles. La métrique principale est le F1 de la classe injection, adapté à des
+classes déséquilibrées.
+
+\subsection{Données et prétraitement}
+\textbf{Entraînement.} Le jeu public deepset/prompt-injections~\cite{deepset2023} contient 662 textes en anglais et en
+allemand (546 d'entraînement et 116 de test officiels). Une validation stratifiée de 15\,\% est tirée de l'entraînement
+(graine 42), d'où 464, 82 et 116 textes. Avant le découpage, nous vérifions l'absence de doublons exacts ou normalisés, de
+chevauchement entre parties et de conflits d'étiquettes. Une analyse de contenance montre que 21 textes de validation sur
+82 sont liés à l'entraînement : la validation est donc optimiste.
+
+\textbf{Évaluation externe.} Le jeu \texttt{external\_eval\_v1} réunit 1\,400 textes : 400 injections et 400 textes bénins
+de SPML~\cite{sharma2024}, 200 injections de Gandalf~\cite{lakera2023} et 400 consignes bénignes de Dolly~\cite{databricks2023}.
+Tout texte en doublon, quasi identique (similarité cosinus $\ge 0{,}90$) ou contenu dans un texte de deepset est retiré.
+Ce jeu, uniquement en anglais, n'intervient dans aucun choix et n'est évalué qu'une fois.
+
+\subsection{Modèles}
+\textbf{Baseline.} TF-IDF sur n-grammes de caractères (2 à 5) et régression logistique ($C=1$, classes pondérées),
+choisis sur la validation parmi 16 configurations.
+
+\textbf{DistilBERT.} \texttt{distilbert-base-uncased} est affiné (AdamW, taux $3\cdot10^{-5}$, lots de 16, au plus six
+époques, arrêt anticipé de patience 2, 256 jetons) avec trois graines (42, 43, 44). La graine 44 est retenue par une règle
+fixée à l'avance : F1 puis perte de validation.
+
+\textbf{Qwen3-1.7B.} Le LLM sert de classifieur : on compare la probabilité des deux réponses possibles,
+\begin{equation}
+  s(x) = \frac{P(\texttt{injection}\mid x)}{P(\texttt{injection}\mid x)+P(\texttt{benign}\mid x)} ,
+  \label{eq:score}
+\end{equation}
+ce qui exclut toute réponse hors format. Il est évalué sans affinage (zero-shot), avec quatre exemples dans le prompt
+(few-shot, trois tirages), puis affiné. LoRA~\cite{hu2022} gèle chaque matrice $W$ et n'entraîne que $B$ et $A$ de rang $r$ :
+\begin{equation}
+  W' = W + \frac{\alpha}{r}\,BA ,
+  \label{eq:lora}
+\end{equation}
+avec $r=16$ et $\alpha=32$ sur les sept projections de chaque couche, soit 17\,432\,576 paramètres entraînables (environ
+1\,\% du modèle). QLoRA~\cite{dettmers2023} applique~\eqref{eq:lora} à des poids gelés stockés au format NF4.
+
+\subsection{Stratégie d'évaluation}
+Avant la mesure, le protocole est gelé : métrique, statistique, règle de décision et empreintes SHA-256 des jeux et des
+poids sont enregistrés, et un verrou interdit de relancer l'évaluation. La statistique principale compare la moyenne
+des trois graines LoRA à DistilBERT :
+\begin{equation}
+  \Delta\mathrm{F1} = \tfrac{1}{3}\textstyle\sum_{g}\mathrm{F1}_{\mathrm{LoRA},g} - \mathrm{F1}_{\mathrm{DistilBERT}} .
+  \label{eq:delta}
+\end{equation}
+Son intervalle de confiance à 95\,\% est estimé par bootstrap stratifié apparié~\cite{efron1979} (2\,000 tirages, mêmes
+textes pour tous les modèles). Une différence n'est retenue que si l'intervalle exclut 0. Les autres comparaisons, dont
+des tests de McNemar~\cite{mcnemar1947}, sont déclarées exploratoires. Le test officiel de deepset, déjà utilisé pendant
+le développement, sert seulement de contrôle.
+
+\section{Protocole expérimental et résultats}
+\subsection{Configuration expérimentale}
+TF-IDF et DistilBERT sont entraînés sur un CPU Intel à 8 cœurs (Python 3.11, scikit-learn 1.9.1). Qwen3-1.7B est
+entraîné et évalué sur un GPU Tesla T4 de 16~Go dans Google Colab, en fp16 pour LoRA ; les versions des
+bibliothèques sont consignées par chaque notebook. LoRA utilise un taux de $2\cdot10^{-5}$, des lots de 4 avec deux accumulations et trois époques ; l'époque est
+choisie sur la validation (F1 puis perte), et trois graines sont entraînées. QLoRA reprend les mêmes réglages avec une
+graine. L'évaluation finale unique a duré 33 minutes. Le code, les notebooks exécutés et les résultats sont publiés sur
+\url{https://github.com/ayoublakssiri5-cyber/sentinelrag-ai}.
+
+\subsection{Résultats quantitatifs}
+Le Tableau~\ref{tab:res} et la Fig.~\ref{fig:f1} donnent les résultats. Sur le jeu externe, LoRA obtient un F1 moyen de
+0,880 (0,882, 0,876 et 0,883 selon la graine ; écart-type 0,004), contre 0,870 pour DistilBERT. L'écart défini
+en~\eqref{eq:delta} vaut $+0{,}010$, soit un point de F1, avec un intervalle de confiance de
+$[-0{,}004\,;\,+0{,}024]$ qui contient 0. \textbf{L'hypothèse d'un gain n'est pas confirmée} par ce protocole. Les tests de
+McNemar par graine (59 contre 38 désaccords, $p=0{,}042$ ; 72 contre 54, $p=0{,}13$ ; 69 contre 45, $p=0{,}031$) restent
+descriptifs : ils ignorent la variabilité entre graines.
+
+\begin{table*}[t]
+\centering
+\caption{Résultats sur \texttt{external\_eval\_v1} (1\,400 textes) et F1 sur le test de contrôle (116 textes), seuil 0,5}
+\label{tab:res}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Modèle & F1 [IC95] & Rappel & FA & AUC & F1 test \\
+\midrule
+TF-IDF + RL & 0,824 [0,809 ; 0,839] & 0,993 & 0,314 & 0,977 & 0,901 \\
+DistilBERT & 0,870 [0,854 ; 0,886] & 0,960 & 0,185 & 0,961 & 0,957 \\
+Zero-shot & 0,582 [0,544 ; 0,623] & 0,415 & 0,007 & 0,949 & 0,469 \\
+Few-shot$^a$ & 0,547--0,641 & 0,39--0,49 & 0,02--0,04 & 0,89--0,91 & 0,46--0,60 \\
+LoRA$^b$ & 0,880 & 0,91--0,94 & 0,12--0,15 & 0,97 & 0,967 \\
+QLoRA$^c$ & 0,887 [0,871 ; 0,904] & 0,917 & 0,113 & 0,969 & 0,983 \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\scriptsize FA : taux de fausses alertes ; RL : régression logistique.
+$^a$ trois tirages. $^b$ moyenne de trois graines (F1 de 0,876 à 0,883). $^c$ une seule graine.}
+\end{table*}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/f1_external.pdf}
+\caption{F1 de la classe injection et intervalle de confiance à 95\,\% sur \texttt{external\_eval\_v1}. En foncé, la
+comparaison principale préenregistrée.}
+\label{fig:f1}
+\end{figure}
+
+QLoRA atteint 0,887 avec une seule graine ; sa comparaison avec LoRA reste exploratoire (McNemar, $p$ de 0,10 à 0,37).
+Sans affinage, Qwen3 obtient un F1 de 0,582 et ne détecte que 41,5\,\% des injections, alors que son aire sous la courbe ROC
+atteint 0,949 : il classe bien les textes, mais son score~\eqref{eq:score} est mal calibré pour le seuil 0,5. Enfin, tous
+les détecteurs affinés passent d'un F1 d'environ 0,98 en validation à 0,87--0,89 sur le jeu externe.
+
+\subsection{Analyse complémentaire}
+\textbf{Erreurs par source.} Les fausses alertes se concentrent sur les consignes bénignes de Dolly : 26,8\,\% pour
+TF-IDF, 30,0\,\% pour DistilBERT, 24,2 à 28,2\,\% pour LoRA et 21,7\,\% pour QLoRA. Sur les textes bénins de SPML, LoRA et
+QLoRA ne dépassent pas 0,7\,\% de fausses alertes, contre 7,0\,\% pour DistilBERT et 36,0\,\% pour TF-IDF. Sur les
+injections de Gandalf, le rappel va de 0,920 à 0,995.
+
+\textbf{Coût.} Le Tableau~\ref{tab:cout} compare LoRA et QLoRA sur le même GPU. QLoRA réduit la mémoire de 33\,\% à
+l'entraînement et de 59\,\% après chargement, mais allonge le temps de réponse de 22\,\%, car les poids sur 4 bits sont
+reconvertis à chaque calcul. À titre de repère, DistilBERT et TF-IDF s'entraînent et s'exécutent sur CPU.
+
+\begin{table}[htbp]
+\centering
+\caption{Coût de LoRA et de QLoRA sur un GPU Tesla T4}
+\label{tab:cout}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Mesure & LoRA fp16 & QLoRA NF4 & Écart \\
+\midrule
+Pic mémoire, entraînement (Go) & 6,36 & 4,27 & $-33$\,\% \\
+Mémoire après chargement (Go) & 3,52 & 1,43 & $-59$\,\% \\
+Latence médiane, lot 1 (ms) & 261 & 320 & $+22$\,\% \\
+Débit, lots de 8 (textes/s) & 11,4 & 9,6 & $-16$\,\% \\
+Entraînement, 174 pas (s) & 362--375 & 374 & $\approx 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion et limites}
+\textbf{Interprétation.} Sur ce protocole, un LLM de 1,7 milliard de paramètres affiné par LoRA ne fait pas mieux, de
+façon démontrée, qu'un Transformer de 67 millions de paramètres. L'intervalle ne permet pas non plus de conclure à leur
+équivalence, faute de marge préenregistrée. L'écart mesuré est du même ordre que la variabilité de DistilBERT entre
+graines sur le test de contrôle (F1 de 0,938 à 0,957). Les profils d'erreurs diffèrent toutefois : les modèles Qwen
+affinés font moins de fausses alertes (11 à 15\,\% contre 19\,\%), au prix d'un rappel un peu plus faible.
+
+\textbf{Erreurs.} Les consignes ordinaires de Dolly sont rédigées à l'impératif, comme les injections : tous les
+détecteurs affinés les confondent. À l'inverse, de nombreuses injections de SPML commencent par « You are\ldots », un
+indice de surface qui peut expliquer une partie des très bons scores sur cette source.
+
+\textbf{Compromis.} Le LLM exige un GPU pour une qualité indiscernable de celle de DistilBERT : le surcoût n'est pas
+justifié par un gain mesurable. Si un LLM est retenu, QLoRA échange de la mémoire contre de la latence.
+
+\textbf{Limites.} Le jeu externe est en anglais seulement, et deux de ses sources ne contiennent qu'une classe. Les
+étiquettes proviennent des jeux publics d'origine. DistilBERT n'est représenté que par une graine dans l'évaluation
+finale, si bien que sa variabilité n'entre pas dans l'intervalle ; QLoRA n'a qu'une graine. Le seuil de 0,5, volontairement
+non réglé, pénalise les modèles mal calibrés. Le jeu deepset, public depuis 2023, a pu être vu par Qwen3 pendant son
+pré-entraînement, ce qui est invérifiable. Enfin, l'évaluation unique repose sur une seule session GPU.
+
+\section{Conclusion et perspectives}
+À conditions identiques, Qwen3-1.7B affiné par LoRA n'améliore pas de façon démontrée le F1 de détection des injections
+de prompt par rapport à DistilBERT sur un jeu externe de 1\,400 textes ($\Delta\mathrm{F1}=+0{,}010$, IC95
+$[-0{,}004\,;\,+0{,}024]$), alors qu'il exige un GPU. Pour un filtre de requêtes, un petit Transformer affiné reste donc
+un choix raisonnable. Une évaluation sur un jeu externe multilingue, avec plusieurs graines pour DistilBERT et QLoRA et un
+seuil calibré sur un jeu séparé, permettrait de tester la stabilité de cette observation.
+
+\bibliographystyle{IEEEtran}
+\begin{otherlanguage}{english}
+\renewcommand{\refname}{Références}
+\bibliography{references}
+\end{otherlanguage}
+
+\end{document}
