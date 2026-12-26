@@ -135,6 +135,26 @@ python -m unittest discover -s tests -v              # tests unitaires
 python tools/run_notebooks_local.py                  # exécute 01 → 04 et enregistre les sorties
 ```
 
+## Lancer la démonstration web
+
+Après avoir installé les dépendances, lancez le serveur depuis la racine du projet avec la commande suivante.
+
+```bash
+python app/server.py
+```
+
+Ouvrez <http://127.0.0.1:8765> dans votre navigateur.
+
+### Configuration du port
+
+Si le port `8765` est déjà utilisé, choisissez un autre port avec l’option `--port`.
+
+```bash
+python app/server.py --port 8080
+```
+
+Dans cet exemple, ouvrez <http://127.0.0.1:8080>. Pour arrêter le serveur, appuyez sur `Ctrl + C` dans le terminal.
+
 ## Principes méthodologiques
 
 - **Test officiel intact et vu une seule fois.** Hyperparamètres, meilleure époque et graine retenue
