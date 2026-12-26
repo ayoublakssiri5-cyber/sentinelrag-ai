@@ -1,0 +1,17 @@
+{
+  "date_utc": "2026-12-02T18:27:44Z",
+  "version_code_locale": "366199521dc9",
+  "dist_colab_inchange": "ad0f56814795",
+  "dist_kaggle_inchange": {
+    "09k_qlora_nf4_kaggle.ipynb": "c42619b43eed1f53daeec05cc21aa869e2a4fda995a1e91be53ac413c2fb9cf2",
+    "sentinelrag_kaggle_bundle.zip": "e8b651338b66d472d6cba393f3baac7d4eef9e2f340274e9d2f4ab0808fdd0af"
+  },
+  "jeux_figes": {
+    "rag_eval_v2": true,
+    "rag_eval_v3": true
+  },
+  "outputs_module1_fichiers": 90,
+  "environnement": "~/.venvs/sentinelrag-light (numpy, pandas, scikit-learn, matplotlib, pyyaml ; SANS torch) — 429 Mo",
+  "tests": "84 exécutés : 82 OK, 1 sauté (peft), 1 erreur (torch absent : DistilBertPredictor) ; test_module2, test_module2_audit, test_training_metadata non exécutables sans torch",
+  "gpu": "aucune expérience GPU réalisée ; notebook 09 arrêté en cellule 1 (montage Drive) à 17:53 ; runtime libéré"
+}

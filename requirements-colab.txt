@@ -1,0 +1,8 @@
+# Installé automatiquement par la 1re cellule de chaque notebook dans Google Colab.
+# torch, transformers, scikit-learn, pandas, matplotlib, pyyaml et joblib sont déjà
+# préinstallés dans Colab : on n'ajoute que ce qui peut manquer, sans forcer de version
+# (pour ne pas casser l'environnement Colab).
+datasets>=2.19
+# Exécuté localement avec transformers 4.57.6 et torch 2.15 (CPU). Vérifié le 2026-11-28 (CPU, sans
+# entraînement) : le code du module 1 et les tests unitaires fonctionnent aussi avec transformers 5.24.1.
+# Non vérifié sur Colab réel. En cas d'erreur d'API, ajouter la ligne : transformers>=4.40,<5

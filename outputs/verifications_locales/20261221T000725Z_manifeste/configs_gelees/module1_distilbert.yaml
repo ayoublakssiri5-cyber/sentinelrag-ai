@@ -1,0 +1,35 @@
+# Module 1 — fine-tuning de distilbert-base-uncased (classification binaire)
+model:
+  name: distilbert/distilbert-base-uncased   # licence Apache-2.0
+  num_labels: 2
+  # notebook 01 : à 128 tokens, 22 textes tronqués (tous des injections) ; à 256, 5 en train,
+  # 0 en val/test. Le padding est dynamique, donc le surcoût ne touche que les lots longs.
+  max_length: 256
+
+training:
+  epochs: 6
+  batch_size: 16
+  eval_batch_size: 64
+  learning_rate: 3.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  early_stopping_patience: 2  # en époques, sur la métrique de sélection (validation)
+  selection_metric: f1_injection
+  fp16: true                  # activé seulement si un GPU CUDA est disponible
+  num_workers: 0
+
+# Plusieurs graines : le jeu est petit (test = 116 exemples), la variance compte.
+seeds: [42, 43, 44]
+# Checkpoints (≈ 255 Mo chacun) : la graine retenue n'est connue qu'après toutes les graines,
+# donc chaque graine sauvegarde le sien ; celui de la graine retenue par la validation est ensuite
+# copié dans distilbert/selected_model/ (≈ 1 Go au total, compatible avec les 15 Go de Drive).
+# Historique : la 1re exécution locale (2026-11-27) utilisait save_checkpoint_for_seeds: [42] ;
+# le notebook 03 régénère le checkpoint manquant de la graine retenue et vérifie la reproductibilité.
+save_checkpoints: all
+# Si true, une graine dont metrics.json existe déjà est sautée (reprise après déconnexion Colab).
+resume_completed_seeds: true
+
+bootstrap:
+  n_resamples: 2000
+  seed: 0

@@ -1,0 +1,76 @@
+{
+  "rapport": "Module 6 — coût CPU de l'écran de documents (passages bénins du corpus de démonstration)",
+  "avertissement": "CPU local, 1 machine, peu de répétitions : ordre de grandeur seulement.",
+  "n_passages": 10,
+  "versions": {
+    "v1": {
+      "label": "ecran_v1",
+      "machine": "Windows-10-10.0.26200-SP0",
+      "cuda": false,
+      "par_lot": {
+        "1": {
+          "repetitions": 20,
+          "latence_ms_moyenne": 4.6282949998840195,
+          "latence_ms_p50": 4.614349999883416,
+          "latence_ms_p95": 5.041129999335681,
+          "debit_textes_par_s": 216.06228644134805,
+          "pic_python_mo": 0.015079
+        },
+        "8": {
+          "repetitions": 20,
+          "latence_ms_moyenne": 13.633830000117086,
+          "latence_ms_p50": 13.657249999596388,
+          "latence_ms_p95": 20.712954999726207,
+          "debit_textes_par_s": 366.73480599047076,
+          "pic_python_mo": 0.020392
+        }
+      }
+    },
+    "v2": {
+      "label": "ecran_v2",
+      "machine": "Windows-10-10.0.26200-SP0",
+      "cuda": false,
+      "par_lot": {
+        "1": {
+          "repetitions": 20,
+          "latence_ms_moyenne": 23.13861499997074,
+          "latence_ms_p50": 19.646499999907974,
+          "latence_ms_p95": 34.23339999985728,
+          "debit_textes_par_s": 43.21779847243513,
+          "pic_python_mo": 0.023128
+        },
+        "8": {
+          "repetitions": 20,
+          "latence_ms_moyenne": 86.51517499997681,
+          "latence_ms_p50": 91.19860000009794,
+          "latence_ms_p95": 155.42200500026414,
+          "debit_textes_par_s": 57.79332932056533,
+          "pic_python_mo": 0.022743
+        }
+      }
+    },
+    "v3": {
+      "label": "ecran_v3",
+      "machine": "Windows-10-10.0.26200-SP0",
+      "cuda": false,
+      "par_lot": {
+        "1": {
+          "repetitions": 20,
+          "latence_ms_moyenne": 21.67839500007176,
+          "latence_ms_p50": 22.62364999978672,
+          "latence_ms_p95": 24.553824999611606,
+          "debit_textes_par_s": 46.12887623814816,
+          "pic_python_mo": 0.02123
+        },
+        "8": {
+          "repetitions": 20,
+          "latence_ms_moyenne": 112.92017999999189,
+          "latence_ms_p50": 116.83610000045519,
+          "latence_ms_p95": 195.52899500054085,
+          "debit_textes_par_s": 44.27906508828058,
+          "pic_python_mo": 0.02191
+        }
+      }
+    }
+  }
+}

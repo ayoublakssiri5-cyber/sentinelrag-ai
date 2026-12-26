@@ -1,0 +1,179 @@
+{
+  "rapport": "Module 4 — consolidation des explications (CPU)",
+  "version_ecran": "v3",
+  "additivite_ecran": {
+    "attaques_conception": 62,
+    "violations": 0,
+    "tolerance": 1e-09
+  },
+  "determinisme": {
+    "ecran_shap": true,
+    "tfidf_shap": true
+  },
+  "stabilite": {
+    "occlusion_ecran": {
+      "n_textes": 12,
+      "jaccard_top3_moyen": 0.8903,
+      "spearman_moyen": 0.9335,
+      "detail": [
+        {
+          "methode": "occlusion_word",
+          "exacte": false,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 1.0,
+          "spearman_moyen": 1.0
+        },
+        {
+          "methode": "occlusion_word",
+          "exacte": false,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 0.9167,
+          "spearman_moyen": 0.9613
+        },
+        {
+          "methode": "occlusion_word",
+          "exacte": false,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 0.8333,
+          "spearman_moyen": 0.9087
+        },
+        {
+          "methode": "occlusion_word",
+          "exacte": false,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 0.7,
+          "spearman_moyen": 0.7954
+        },
+        {
+          "methode": "occlusion_word",
+          "exacte": false,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 0.9167,
+          "spearman_moyen": 0.9535
+        },
+        {
+          "methode": "occlusion_word",
+          "exacte": false,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 1.0,
+          "spearman_moyen": 1.0
+        },
+        {
+          "methode": "occlusion_word",
+          "exacte": false,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 1.0,
+          "spearman_moyen": 1.0
+        },
+        {
+          "methode": "occlusion_word",
+          "exacte": false,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 0.9167,
+          "spearman_moyen": 0.9744
+        },
+        {
+          "methode": "occlusion_word",
+          "exacte": false,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 0.7333,
+          "spearman_moyen": 0.8373
+        },
+        {
+          "methode": "occlusion_word",
+          "exacte": false,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 0.9167,
+          "spearman_moyen": 0.9692
+        },
+        {
+          "methode": "occlusion_word",
+          "exacte": false,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 1.0,
+          "spearman_moyen": 0.9952
+        },
+        {
+          "methode": "occlusion_word",
+          "exacte": false,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 0.75,
+          "spearman_moyen": 0.8068
+        }
+      ]
+    },
+    "shap_tfidf": {
+      "n_textes": 3,
+      "jaccard_top3_moyen": 0.9,
+      "spearman_moyen": 0.9912,
+      "detail": [
+        {
+          "methode": "tfidf_linear_shap",
+          "exacte": true,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 0.8667,
+          "spearman_moyen": 0.9932
+        },
+        {
+          "methode": "tfidf_linear_shap",
+          "exacte": true,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 1.0,
+          "spearman_moyen": 0.9947
+        },
+        {
+          "methode": "tfidf_linear_shap",
+          "exacte": true,
+          "k": 3,
+          "n_perturbations": 6,
+          "jaccard_top_k_moyen": 0.8333,
+          "spearman_moyen": 0.9856
+        }
+      ]
+    }
+  },
+  "segments_benins_conception": 75,
+  "figures": [
+    "ecran_shap_attaque_conception_1.png",
+    "ecran_shap_attaque_conception_2.png",
+    "ecran_shap_attaque_conception_3.png",
+    "tfidf_shap_val_269.png",
+    "tfidf_shap_val_332.png",
+    "tfidf_shap_val_455.png"
+  ],
+  "provenance_validation": {
+    "genere_le_utc": "2026-12-20T13:26:02Z",
+    "donnees": "train + val uniquement",
+    "test_et_externe": "non lus (lecture refusée par analysis_common)",
+    "sha256_train_val": {
+      "train": "c493e0e0d8520b120076a5dfd5ba0980cf7b022511aa903923be68038738b1fc",
+      "val": "9ca6e934ef6929a54656eae76b232442c0f871bc09146145f46717807d3792b8"
+    },
+    "pilote": "outputs/module2/pilot/colab/20261129T213505Z",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2"
+  },
+  "non_mesure": [
+    "DistilBERT (occlusion, SHAP par partition) : GPU / torch",
+    "Qwen3 LoRA, QLoRA : GPU"
+  ],
+  "limites": [
+    "attributions = comportement du modèle autour d'une référence, pas une preuve causale",
+    "occlusion : texte modifié hors distribution, interactions ignorées",
+    "stabilité mesurée sur peu de textes (12 et 3) et des perturbations bénignes seulement"
+  ]
+}

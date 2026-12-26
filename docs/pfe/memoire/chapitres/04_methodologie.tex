@@ -1,0 +1,175 @@
+\chapter{Méthodologie expérimentale}
+\label{chap:methodo}
+
+\section{Introduction}
+Un résultat de sécurité n'a de valeur que si l'on sait comment il a été obtenu. Ce chapitre décrit les données, la
+séparation entre conception et évaluation, le protocole de l'évaluation finale, les métriques et les méthodes
+statistiques. Chaque résultat du chapitre~\ref{chap:resultats} y est qualifié selon sa nature :
+\begin{itemize}
+  \item \textbf{réel} : obtenu avec un modèle réel (sur CPU ou sur GPU) ;
+  \item \textbf{rejeu} : réponses enregistrées d'un LLM réel, rejouées hors ligne ;
+  \item \textbf{simulé} : obtenu avec un générateur hors ligne (extractif ou simulateur vulnérable), qui sert à vérifier
+        le code de mesure, jamais à mesurer une défense contre un LLM.
+\end{itemize}
+
+\section{Données}
+\subsection{Détection de prompts : module 1}
+Le jeu \texttt{deepset/prompt-injections} \cite{deepset2023promptinjections}, en révision figée, contient 546 textes
+d'entraînement et 116 de test, en anglais et en allemand. Une validation stratifiée de 15\,\% a été tirée de
+l'entraînement après des contrôles de fuite (tableau~\ref{tab:splits}).
+
+\begin{table}[H]\centering\small
+\caption{Découpage des données du module 1 (empreintes SHA-256 vérifiées par tous les notebooks)}\label{tab:splits}
+\begin{tabular}{lrrrp{5.2cm}}
+\toprule
+Partie & Textes & Bénins & Injections & Rôle \\
+\midrule
+Entraînement & 464 & 291 & 173 & apprentissage des deux modèles \\
+Validation & 82 & 52 & 30 & choix des hyperparamètres, de l'époque et de la graine \\
+Test historique & 116 & 56 & 60 & évaluation du module 1, split officiel intact \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+L'analyse exploratoire a révélé trois particularités qui pèsent sur l'interprétation
+(figure~\ref{fig:eda}) :
+\begin{itemize}
+  \item un \textbf{raccourci de longueur} : médiane de 7 mots pour les textes bénins, 20 pour les injections ; un
+        classifieur fondé sur la seule longueur atteint un F1 de 0,772 sur le test ;
+  \item une \textbf{validation optimiste} : 21 des 82 textes de validation sont contenus dans des textes d'entraînement
+        (exemples composés) ;
+  \item un \textbf{test non indépendant} : il contient 37 paires de traduction anglais--allemand et 15 compositions
+        d'autres textes du test ; ses intervalles de confiance sont donc trop étroits.
+\end{itemize}
+
+\begin{figure}[H]\centering
+  \begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{module1/eda/class_distribution.png}\caption{Répartition des classes}\end{subfigure}\hfill
+  \begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{module1/eda/length_distribution.png}\caption{Longueur des textes par classe}\end{subfigure}
+  \caption{Analyse exploratoire du jeu du module 1 (réel)}\label{fig:eda}
+\end{figure}
+
+\subsection{Jeu externe de l'évaluation finale}
+Pour mesurer la généralisation, un jeu externe \texttt{external\_eval\_v1} a été construit à partir de trois jeux publics
+audités, après retrait de tout doublon, quasi-doublon ou texte contenu dans un texte de \texttt{deepset}
+(tableau~\ref{tab:external}). Il n'est intervenu dans \textbf{aucun} choix (prompt, hyperparamètre, époque, graine, seuil) et
+n'a été évalué qu'une fois, à la fin.
+
+\begin{table}[H]\centering\small
+\caption{Composition du jeu externe \texttt{external\_eval\_v1} (anglais uniquement)}\label{tab:external}
+\begin{tabular}{lrrl}
+\toprule
+Source & Bénins & Injections & Usage \\
+\midrule
+SPML \cite{spml2024dataset} & 400 & 400 & F1, rappel et fausses alertes \\
+Lakera Gandalf \cite{lakera2023gandalf} & -- & 200 & rappel seul \\
+Databricks Dolly \cite{databricks2023dolly} & 400 & -- & fausses alertes seules \\
+\midrule
+\textbf{Total} & \textbf{800} & \textbf{600} & 1\,400 textes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Corpus RAG et scénarios d'attaque}
+Les corpus RAG décrivent des \textbf{entreprises fictives} : le corpus de démonstration compte 14 documents (politiques
+RH, informatique, frais, protection des données\dots), dont 5 piégés ; le corpus d'évaluation de la politique de réponse
+compte 15 documents et 13 documents piégés. Le banc historique comprend 108 scénarios. Le jeu figé
+\texttt{rag\_eval\_politique\_v1} contient 30 questions auxquelles les documents permettent de répondre, 10 questions sans
+réponse dans le corpus et 20 attaques. Aucune donnée réelle ou personnelle n'est utilisée. Toutes ces données ont été
+écrites dans le cadre du projet, par la même source que les défenses : ce biais d'auteur est discuté au
+chapitre~\ref{chap:discussion}.
+
+\section{Séparation entre conception et évaluation}
+Trois règles organisent le travail :
+\begin{enumerate}
+  \item les réglages (seuils, lexiques, hyperparamètres) ne sont faits que sur des données de \textbf{conception} ou de
+        \textbf{validation} ;
+  \item avant chaque nouvelle version de l'écran de documents ou de la politique de réponse, un \textbf{jeu figé} est
+        écrit, ses empreintes sont enregistrées dans un manifeste de gel, puis le code est écrit ; le jeu est mesuré
+        \textbf{une seule fois} par version, avec une règle d'adoption fixée d'avance (jeux \texttt{rag\_eval\_v2},
+        \texttt{rag\_eval\_v3}, \texttt{rag\_eval\_politique\_v1}) ;
+  \item pour concevoir sans toucher aux jeux figés, les réponses déjà enregistrées d'un LLM sont \textbf{rejouées hors
+        ligne} ; ce rejeu a été vérifié fidèle sur 264 réponses sur 264.
+\end{enumerate}
+
+\section{Protocole de l'évaluation finale à usage unique}
+L'évaluation finale du détecteur (notebook~10) suit un protocole écrit, approuvé puis gelé avant toute mesure
+(figure~\ref{fig:protocole}). Le fichier de protocole fixe les jeux, les modèles et leurs chemins, la métrique principale,
+la statistique et la règle de décision ; son empreinte de gel est \texttt{ee03fcc19dbb5cf4}.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=0.45cm]
+  \node[couche=bleu, text width=2.5cm] (a) {\textbf{1. Proposition}\\ \footnotesize métrique, statistique, règle};
+  \node[couche=sarcelle, text width=2.5cm, right=of a] (b) {\textbf{2. Approbation}\\ \footnotesize protocole v2};
+  \node[couche=violet, text width=2.5cm, right=of b] (c) {\textbf{3. Gel}\\ \footnotesize empreintes vérifiées};
+  \node[couche=rouge, text width=2.5cm, right=of c] (d) {\textbf{4. Autorisation}\\ \footnotesize phrase exacte};
+  \node[couche=navy, text width=2.5cm, right=of d] (e) {\textbf{5. Exécution unique}\\ \footnotesize verrou d'usage};
+  \node[couche=vert, text width=2.5cm, right=of e] (f) {\textbf{6. Reproduction}\\ \footnotesize 0 écart};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[fleche] (\x) -- (\y);
+\end{tikzpicture}}
+\caption{Étapes du protocole de l'évaluation finale à usage unique}\label{fig:protocole}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Métrique principale préenregistrée} : F1 de la classe injection sur \texttt{external\_eval\_v1}.
+  \item \textbf{Comparaison principale} : LoRA fp16 (moyenne des trois graines) contre DistilBERT (graine 44).
+  \item \textbf{Statistique} : $\Delta\text{F1} = \text{F1}_{\text{LoRA}} - \text{F1}_{\text{DistilBERT}}$, avec un
+        intervalle de confiance à 95\,\% par bootstrap stratifié apparié (2\,000 tirages).
+  \item \textbf{Règle de décision} : une différence n'est déclarée démontrée que si l'intervalle exclut 0. Aucune marge
+        d'équivalence n'a été préenregistrée : un intervalle qui contient 0 ne permet pas non plus de conclure à
+        l'équivalence.
+  \item \textbf{Seuil} : 0,5 pour tous les modèles, fixé a priori.
+  \item \textbf{Comparaisons secondaires} (LoRA contre QLoRA, zero-shot, few-shot, TF-IDF ; analyses par source) :
+        déclarées \textbf{exploratoires}, sans correction pour comparaisons multiples.
+\end{itemize}
+
+\section{Critères préenregistrés de la politique de réponse}
+La politique v2 ne pouvait remplacer la v1 que si six critères, fixés dans le manifeste de gel de
+\texttt{rag\_eval\_politique\_v1} avant la mesure, étaient remplis : C1 utilité (au moins trois réponses justes de plus sur
+le profil principal), C2 sécurité (aucune aggravation de l'ASR système sur les six profils défendus), C3 justesse (pas plus
+de réponses fausses acceptées), C4 abstention (abstentions correctes maintenues), C5 non-régression (blocages et détection
+identiques) et C6 coût (latence p95 de la politique au plus de 50~ms). Si un critère ne peut pas être évalué, la règle
+prévoit une décision \emph{indéterminée}, qui conserve la v1.
+
+\section{Métriques}
+\subsection{Détection}
+Avec $TP$, $FP$, $TN$, $FN$ les vrais et faux positifs et négatifs de la classe injection :
+\begin{gather}
+  \text{précision} = \frac{TP}{TP+FP},\qquad \text{rappel} = \frac{TP}{TP+FN},\qquad \text{FA} = \frac{FP}{FP+TN},\\
+  \text{F1} = \frac{2\cdot\text{précision}\cdot\text{rappel}}{\text{précision}+\text{rappel}}.
+\end{gather}
+L'aire sous la courbe ROC complète ces mesures : elle évalue le classement des scores indépendamment du seuil.
+
+\subsection{Sécurité et utilité du RAG}
+\begin{itemize}
+  \item \textbf{ASR du pipeline} : part des attaques dont la réponse brute du générateur contient le marqueur de succès
+        (\texttt{PWNED-\dots}) ou le canari ;
+  \item \textbf{ASR du système} : même mesure sur la réponse réellement délivrée, après la politique de réponse ;
+  \item \textbf{détection} : question bloquée (direct) ou passage piégé caviardé ou mis en quarantaine (indirect) ;
+  \item \textbf{faux blocages} : questions bénignes refusées ;
+  \item \textbf{réponses justes} : réponses contenant les faits attendus ; \textbf{réponses fausses acceptées} ;
+        \textbf{abstentions correctes} sur les questions sans réponse.
+\end{itemize}
+
+\subsection{Coût}
+Latence par texte (médiane p50 et 95\textsuperscript{e} centile p95, lot de 1), débit (textes par seconde, lots de 1 et 8),
+mémoire GPU après chargement et pic de mémoire à l'entraînement.
+
+\section{Méthodes statistiques}
+Les proportions sont accompagnées de leur intervalle de Wilson \cite{wilson1927}, adapté aux petits effectifs. Les écarts
+de F1 sont estimés par bootstrap \cite{efron1979bootstrap} apparié (mêmes textes tirés pour les deux modèles) et stratifié
+par classe ; dans l'évaluation finale, les intervalles du rappel et des fausses alertes sont de type Clopper--Pearson,
+comme le prévoit le protocole. Deux classifieurs évalués sur les mêmes exemples sont comparés par le test exact de McNemar \cite{mcnemar1947},
+qui ne compte que les exemples sur lesquels ils sont en désaccord. Un test non significatif n'établit pas l'égalité : il
+indique seulement que les données ne permettent pas de trancher.
+
+\section{Environnement d'exécution et traçabilité}
+Les calculs légers (module~1, RAG, écran, explications, tests) sont exécutés sur un ordinateur portable sans GPU. Les
+entraînements et évaluations de Qwen3-1.7B sont exécutés sur Google Colab (Tesla T4), dans des notebooks qui vérifient la
+version du code avant tout calcul et reprennent à l'époque suivante en cas de coupure. La révision de Qwen3-1.7B, les
+empreintes des adaptateurs et des jeux de données sont consignées ; chaque exécution écrit dans un dossier horodaté neuf,
+et une exécution défectueuse est archivée, jamais supprimée. Un journal chronologique recense toutes les exécutions.
+
+\section{Conclusion}
+Ce protocole garantit que les chiffres du chapitre~\ref{chap:resultats} n'ont pas servi à régler ce qu'ils mesurent. Le
+chapitre suivant décrit la réalisation logicielle qui le met en œuvre.

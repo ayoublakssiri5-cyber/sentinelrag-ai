@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# checkpoints volumineux (≈ 255 Mo) : à garder sur Google Drive, pas dans git
+outputs/**/checkpoint/
+outputs/**/model.joblib
+
+# fichiers > 100 Mo refusés par GitHub (modèle DistilBERT publié en pièce jointe de la release v1.0)
+*.safetensors
+*.pt
+*.bin
+dist/sentinelrag_module1_model.zip
+dist/colab_nb10/**/*.zip
+
+# environnements et fichiers auxiliaires LaTeX
+.venv/
+venv/
+docs/pfe/memoire/build/

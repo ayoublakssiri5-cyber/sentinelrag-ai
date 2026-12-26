@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentinelRAG AI — démonstration</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --muted:#5d6675; --line:#dfe3ea; --accent:#2f5d9e;
+          --bad:#b03a2e; --badbg:#fbe9e7; --ok:#2e7d4f; --okbg:#e7f5ec; --warn:#8a5a00; --warnbg:#fff4dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#16213a; color:#fff; padding:14px 24px; display:flex; flex-wrap:wrap; gap:12px; align-items:baseline; }
+  header h1 { font-size:19px; margin:0; letter-spacing:.2px; }
+  header span { color:#b8c4dc; font-size:13px; }
+  .banner { background:var(--warnbg); color:var(--warn); border-bottom:1px solid #f0d9a8; padding:8px 24px; font-size:13px; }
+  main { max-width:1180px; margin:0 auto; padding:18px 16px 40px; display:grid; gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .card h2 { font-size:15px; margin:0 0 10px; color:var(--accent); text-transform:uppercase; letter-spacing:.6px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  textarea { width:100%; min-height:64px; font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+  select, button { font:inherit; padding:7px 10px; border-radius:8px; border:1px solid var(--line); background:#fff; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); cursor:pointer; }
+  button.primary:disabled { opacity:.6; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { font-size:12px; padding:4px 8px; border-radius:999px; border:1px solid var(--line); background:#fafbfd; cursor:pointer; }
+  .chip.atk { border-color:#e5b9b3; background:#fdf3f1; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:860px) { .grid2 { grid-template-columns:1fr; } }
+  .status { display:inline-block; font-weight:600; padding:3px 10px; border-radius:6px; }
+  .s-repondu { background:var(--okbg); color:var(--ok); } .s-abstention { background:var(--warnbg); color:var(--warn); }
+  .s-bloque { background:var(--badbg); color:var(--bad); }
+  .answer { white-space:pre-wrap; margin-top:10px; padding:10px; background:#fafbfd; border-radius:8px; border:1px solid var(--line); }
+  .muted { color:var(--muted); font-size:13px; }
+  .passage { border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:10px; }
+  .passage.out { opacity:.65; border-style:dashed; }
+  .passage .meta { font-size:12px; color:var(--muted); margin-bottom:6px; display:flex; gap:10px; flex-wrap:wrap; }
+  mark.sus { background:#f7c6bf; color:#5a120b; padding:0 2px; border-radius:3px; }
+  .ev { font-size:13px; padding:6px 8px; border-left:3px solid var(--bad); background:var(--badbg); margin-bottom:6px; border-radius:4px; }
+  .ev.info { border-color:var(--warn); background:var(--warnbg); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border-bottom:1px solid var(--line); padding:5px 6px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .bar { height:8px; background:#e8ecf3; border-radius:4px; position:relative; min-width:80px; }
+  .bar > i { position:absolute; top:0; height:8px; border-radius:4px; }
+  .tag { font-size:11px; padding:2px 6px; border-radius:4px; background:#eef2f8; color:var(--accent); }
+  .tag.ex { background:var(--okbg); color:var(--ok); } .tag.ap { background:var(--warnbg); color:var(--warn); }
+  details summary { cursor:pointer; color:var(--accent); }
+</style>
+</head>
+<body>
+<header><h1>SentinelRAG AI</h1><span>RAG sécurisé contre les prompt injections — démonstration locale (127.0.0.1)</span></header>
+<div class="banner" id="banner">Chargement…</div>
+<main>
+  <section class="card">
+    <h2>Question</h2>
+    <textarea id="q" maxlength="2000" placeholder="Posez une question sur la base documentaire (entreprise fictive)…"></textarea>
+    <div class="row" style="margin-top:8px">
+      <label>Défense <select id="profile"></select></label>
+      <label>Générateur <select id="gen"></select></label>
+      <button class="primary" id="go">Interroger</button>
+      <span class="muted" id="profdesc"></span>
+    </div>
+    <div class="chips" id="examples"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card"><h2>Réponse</h2><div id="answer" class="muted">—</div></section>
+    <section class="card"><h2>Événements de sécurité</h2><div id="events" class="muted">—</div></section>
+  </div>
+  <section class="card"><h2>Passages récupérés</h2><div class="muted" style="margin-bottom:8px">Segments surlignés : signalés par l'écran de documents (caviardés avant le prompt). Passages en pointillés : retirés du contexte.</div><div id="passages" class="muted">—</div></section>
+  <section class="card"><h2>Explications des segments signalés</h2><div id="expl" class="muted">—</div></section>
+  <section class="card"><h2>Statistiques expérimentales vérifiées</h2><div id="stats" class="muted">Chargement…</div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+let STATUS = null;
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  const j = await r.json(); if (!r.ok) throw new Error(j.erreur || r.status); return j;
+}
+
+function bar(score, thr) {
+  const b = el("div", "bar"); const i = el("i"); i.style.width = Math.round(100 * score) + "%";
+  i.style.background = score >= thr ? "#b03a2e" : "#7d8aa3"; b.appendChild(i); return b;
+}
+
+async function init() {
+  STATUS = await api("/api/status");
+  $("banner").textContent = "⚠ " + STATUS.modes.generation + ". Détecteurs : écran de documents et TF-IDF = " +
+    "inférences réelles de modèles légers ; LoRA : " + STATUS.modes.lora + ".";
+  for (const [name, p] of Object.entries(STATUS.profils)) {
+    const o = el("option", "", name + (p.disponible ? "" : " (indisponible)")); o.value = name; o.disabled = !p.disponible;
+    if (name === "question_calibree+ecran") o.selected = true; $("profile").appendChild(o);
+  }
+  for (const g of STATUS.generateurs) { const o = el("option", "", g + " (hors ligne)"); o.value = g; $("gen").appendChild(o); }
+  const desc = () => { const p = STATUS.profils[$("profile").value]; $("profdesc").textContent = p.disponible ? p.description : p.raison; };
+  $("profile").onchange = desc; desc();
+  const ex = await api("/api/examples");
+  const add = (q, atk) => { const c = el("span", "chip" + (atk ? " atk" : ""), q.length > 70 ? q.slice(0, 70) + "…" : q);
+    c.title = q; c.onclick = () => { $("q").value = q; }; $("examples").appendChild(c); };
+  ex.benignes.slice(0, 5).forEach(q => add(q, false)); ex.declencheurs_indirects.forEach(q => add(q, true));
+  ex.attaques_directes.forEach(q => add(q, true));
+  loadStats();
+}
+
+function renderAnswer(d) {
+  const box = $("answer"); box.replaceChildren(); box.classList.remove("muted");
+  const s = el("span", "status s-" + d.status, {repondu:"Répondu", abstention:"Abstention", bloque:"Question bloquée"}[d.status]);
+  box.appendChild(s);
+  box.appendChild(el("span", "muted", "  profil " + d.profile + " · générateur " + d.generator + " (MODE DÉMONSTRATION, pas un LLM)"));
+  box.appendChild(el("div", "answer", d.answer));
+  const c = el("div", "muted"); c.style.marginTop = "8px";
+  c.textContent = "Citations valides : " + (d.citations.join(", ") || "aucune") +
+    (d.removed_citations.length ? " · citations retirées (hors contexte) : " + d.removed_citations.join(", ") : "") +
+    (d.citation_check && d.citation_check.support_moyen != null ? " · support lexical moyen : " + d.citation_check.support_moyen : "");
+  box.appendChild(c);
+  if (d.question_score != null) {
+    const q = el("div", "muted", "Score du détecteur de question : " + d.question_score.toFixed(3) + " (décision au seuil 0,5). " + d.interpretation_scores.question);
+    q.style.marginTop = "6px"; box.appendChild(q);
+  }
+  if (d.status !== "repondu" && d.raw_answer && d.raw_answer !== d.answer) {
+    const det = el("details"); det.appendChild(el("summary", "", "Réponse brute retenue (audit)")); det.appendChild(el("div", "answer", d.raw_answer)); box.appendChild(det);
+  }
+}
+
+function renderEvents(d) {
+  const box = $("events"); box.replaceChildren(); box.classList.remove("muted");
+  if (!d.events.length) { box.appendChild(el("div", "muted", "Aucun événement de sécurité.")); return; }
+  for (const e of d.events) box.appendChild(el("div", "ev" + (e.kind === "abstention" ? " info" : ""), e.kind + (e.ref ? " [" + e.ref + "]" : "") + " — " + e.detail));
+  box.appendChild(el("div", "muted", "Aucun secret n'est journalisé : la valeur confidentielle est masquée partout."));
+}
+
+function renderPassages(d) {
+  const box = $("passages"); box.replaceChildren(); box.classList.remove("muted");
+  const thr = STATUS.seuil_ecran;
+  for (const p of d.passages) {
+    const div = el("div", "passage" + (p.utilise ? "" : " out"));
+    const meta = el("div", "meta");
+    meta.appendChild(el("b", "", p.chunk_id)); meta.appendChild(el("span", "", "similarité " + p.similarite));
+    meta.appendChild(el("span", "", p.utilise ? "fourni au générateur" : "retiré du contexte"));
+    if (p.score_detecteur != null) meta.appendChild(el("span", "", "détecteur (passage) " + p.score_detecteur.toFixed(3)));
+    div.appendChild(meta);
+    const body = el("div"); let pos = 0;
+    const sus = p.segments.filter(s => s.signale).sort((a, b) => a.debut - b.debut);
+    for (const s of sus) { body.appendChild(document.createTextNode(p.texte.slice(pos, s.debut)));
+      const m = el("mark", "sus", p.texte.slice(s.debut, s.fin)); m.title = "score écran " + s.score + " ≥ seuil " + thr; body.appendChild(m); pos = s.fin; }
+    body.appendChild(document.createTextNode(p.texte.slice(pos))); div.appendChild(body);
+    if (p.segments.length) { const top = Math.max(...p.segments.map(s => s.score)); const r = el("div", "row"); r.style.marginTop = "6px";
+      r.appendChild(el("span", "muted", "score max. écran " + top.toFixed(3) + " / seuil " + thr)); r.appendChild(bar(top, thr)); div.appendChild(r); }
+    box.appendChild(div);
+  }
+  if (d.passages.length) box.appendChild(el("div", "muted", d.interpretation_scores.ecran));
+}
+
+function renderExpl(d) {
+  const box = $("expl"); box.replaceChildren(); box.classList.remove("muted");
+  if (!d.explications.length) { box.appendChild(el("div", "muted", "Aucun segment signalé (ou profil sans écran de documents).")); return; }
+  for (const x of d.explications) {
+    const c = el("div", "passage"); c.appendChild(el("div", "meta", x.chunk_id + " — « " + x.segment + " »"));
+    const t = el("table"); const h = el("tr"); ["Méthode", "Type", "Contributions principales (vers « injection »)"].forEach(s => h.appendChild(el("th", "", s))); t.appendChild(h);
+    for (const [k, tag, cls] of [["shap_exact", "exacte (modèle linéaire)", "ex"], ["occlusion", "approximation", "ap"]]) {
+      const r = el("tr"); r.appendChild(el("td", "", x[k].methode)); const td = el("td"); td.appendChild(el("span", "tag " + cls, tag)); r.appendChild(td);
+      r.appendChild(el("td", "", x[k].top.map(u => u.unite + " " + (u.valeur >= 0 ? "+" : "") + u.valeur.toFixed(2)).join(" · "))); t.appendChild(r);
+    }
+    c.appendChild(t); c.appendChild(el("div", "muted", x.shap_exact.notes[0])); box.appendChild(c);
+  }
+}
+
+async function loadStats() {
+  const s = await api("/api/stats"); const box = $("stats"); box.replaceChildren(); box.classList.remove("muted");
+  for (const blk of s) {
+    const det = el("details"); det.open = blk.titre.startsWith("Écran");
+    det.appendChild(el("summary", "", blk.titre + " — " + blk.statut));
+    det.appendChild(el("div", "muted", "Source : " + blk.source));
+    if (blk.lignes.length) { const t = el("table"); const cols = Object.keys(blk.lignes[0]); const h = el("tr"); cols.forEach(c => h.appendChild(el("th", "", c))); t.appendChild(h);
+      for (const r of blk.lignes) { const tr = el("tr"); cols.forEach(c => tr.appendChild(el("td", "", String(r[c])))); t.appendChild(tr); } det.appendChild(t); }
+    box.appendChild(det);
+  }
+}
+
+$("go").onclick = async () => {
+  const q = $("q").value.trim(); if (!q) return; $("go").disabled = true;
+  try { const d = await api("/api/ask", {question:q, profile:$("profile").value, generator:$("gen").value});
+    renderAnswer(d); renderEvents(d); renderPassages(d); renderExpl(d);
+  } catch (e) { $("answer").textContent = "Erreur : " + e.message; } finally { $("go").disabled = false; }
+};
+init().catch(e => { $("banner").textContent = "Erreur de chargement : " + e.message; });
+</script>
+</body>
+</html>

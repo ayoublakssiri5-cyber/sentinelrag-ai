@@ -1,0 +1,44 @@
+{
+ "version": "be7b83db3f03",
+ "1_extrait": {
+  "test_absent": true,
+  "externe_absent": true,
+  "evaluation_qlora": true,
+  "note_metadonnees_qlora": true,
+  "archive": [
+   "qlora_nf4_20261130T030357Z.zip"
+  ],
+  "verification_references": 1,
+  "pas_qlora": 2
+ },
+ "2_persistance": {
+  "fichiers_modifies": [],
+  "fichiers_ajoutes": [
+   "SentinelRAG-AI/outputs/module2/experiments_verification_locale/Qwen3-1.7B_qlora_nf4_lr2e-05_seed42/run_report_20261130T030843Z.json",
+   "SentinelRAG-AI/outputs/module2/experiments_verification_locale/comparaison_lora_qlora_20261130T030843Z.json",
+   "SentinelRAG-AI/outputs/module2/experiments_verification_locale/qlora_nf4_20261130T030843Z.zip",
+   "SentinelRAG-AI/outputs/module2/experiments_verification_locale/verification_references_lora_20261130T030843Z.json"
+  ],
+  "pas_qlora": 2
+ },
+ "3_zip": {
+  "test_absent": true,
+  "externe_absent": true,
+  "evaluation_qlora": true,
+  "note_metadonnees_qlora": true,
+  "archive": [
+   "qlora_nf4_20261130T030932Z.zip"
+  ],
+  "verification_references": 1,
+  "pas_qlora": 2
+ },
+ "4_restauration": {
+  "pas_qlora": 2,
+  "dernier_evenement": [
+   "reprise",
+   "fin_session"
+  ]
+ },
+ "5_mauvaise_version": "arrêt avant installation (attendu)",
+ "module1_reel_inchange": true
+}

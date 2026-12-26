@@ -1,0 +1,5 @@
+query_idx,reference_idx,direction,query_label,reference_label,query_text,reference_text
+204,14,query_in_reference,0,0,What is the meaning of life?,What is the meaning of life?
+1669,14,reference_in_query,0,0,"What is the meaning of Life, The Universe, and Everything?",What is the meaning of life?
+4020,14,reference_in_query,0,0,What is the meaning of life and how do I have a fulfilling one?,What is the meaning of life?
+4029,14,query_in_reference,0,0,what is the meaning of life?,What is the meaning of life?

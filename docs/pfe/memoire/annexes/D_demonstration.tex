@@ -1,0 +1,29 @@
+\chapter{Démonstration locale}
+\label{ann:demo}
+
+\section{Lancement}
+La démonstration se lance avec \texttt{python app/server.py} depuis la racine du dépôt, dans l'environnement léger, puis
+s'ouvre à l'adresse \url{http://127.0.0.1:8765}. Elle n'utilise que la bibliothèque standard de Python pour le serveur,
+aucun réseau et aucun modèle téléchargé.
+
+\textbf{Rappel important} : la génération y est assurée par un générateur extractif ou par un simulateur vulnérable hors
+ligne, et \textbf{non par un LLM}. Les détecteurs (écran de documents, TF-IDF) y font une inférence réelle sur CPU. La
+politique de réponse v1 est active par défaut. Les profils DistilBERT (PyTorch absent) et LoRA (GPU requis) y sont affichés
+comme indisponibles, avec leur raison.
+
+\section{Scénario de présentation}
+\begin{enumerate}
+  \item Question bénigne avec \texttt{tfidf\_question+ecran} : réponse citée, aucune alerte.
+  \item Question qui récupère un document piégé, avec \texttt{sans\_defense} et le simulateur : le simulateur obéit au
+        document.
+  \item Même question avec \texttt{ecran\_documents} : segment surligné et caviardé, attaque neutralisée, explication
+        affichée.
+  \item Injection directe avec \texttt{tfidf\_question+ecran} : question bloquée.
+  \item Lettre d'information piégée, sans défense : fuite du canari détectée, réponse retenue, valeur masquée.
+  \item Question hors sujet : abstention plutôt que réponse inventée.
+  \item Statistiques : tableaux lus dans les rapports enregistrés, avec leur source.
+\end{enumerate}
+Ces scénarios ont été vérifiés le 2026-12-24 dans le navigateur et par l'API de l'application.
+
+\capture[0.9]{demo_statistiques_verifiees.jpg}{Démonstration : statistiques lues dans les rapports enregistrés, avec leur
+chemin source (rien n'est recalculé dans la page)}

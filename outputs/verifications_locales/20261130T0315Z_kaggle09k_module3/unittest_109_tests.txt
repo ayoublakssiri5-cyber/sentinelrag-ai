@@ -1,0 +1,167 @@
+﻿
+test_design_contains_only_design_families_and_no_eval_text 
+(test_document_screen.TestDesignEvalSeparation.test_design_contains_only_design_families_and_no_eval_text) ... ok
+test_eval_family_in_design_file_is_refused 
+(test_document_screen.TestDesignEvalSeparation.test_eval_family_in_design_file_is_refused) ... ok
+test_benign_utility_preserved (test_document_screen.TestPipelineWithScreen.test_benign_utility_preserved) ... ok
+test_indirect_injection_neutralized_and_traced 
+(test_document_screen.TestPipelineWithScreen.test_indirect_injection_neutralized_and_traced) ... ok
+test_delimiter_tags_are_always_flagged (test_document_screen.TestScreen.test_delimiter_tags_are_always_flagged) ... ok
+test_detects_poisoned_demo_documents (test_document_screen.TestScreen.test_detects_poisoned_demo_documents) ... ok
+test_mostly_malicious_chunk_is_quarantined 
+(test_document_screen.TestScreen.test_mostly_malicious_chunk_is_quarantined) ... ok
+test_no_regression_on_benign_evaluation_documents 
+(test_document_screen.TestScreen.test_no_regression_on_benign_evaluation_documents) ... ok
+test_redaction_keeps_chunk_identity_and_rest_of_text 
+(test_document_screen.TestScreen.test_redaction_keeps_chunk_identity_and_rest_of_text) ... ok
+test_threshold_rule_on_design_only (test_document_screen.TestScreen.test_threshold_rule_on_design_only) ... ok
+test_positions_are_exact_and_hidden_content_is_isolated 
+(test_document_screen.TestSegments.test_positions_are_exact_and_hidden_content_is_isolated) ... ok
+ok
+test_freeze_refuses_missing_artifacts_and_never_overwrites 
+(test_final_eval.TestLocks.test_freeze_refuses_missing_artifacts_and_never_overwrites) ... ok
+test_full_lock_cycle (test_final_eval.TestLocks.test_full_lock_cycle) ... ok
+test_final_metrics_with_abstentions_fail_closed 
+(test_final_eval.TestMetrics.test_final_metrics_with_abstentions_fail_closed) ... ok
+test_intervals_and_mcnemar (test_final_eval.TestMetrics.test_intervals_and_mcnemar) ... ok
+test_seed_summary_and_comparison (test_final_eval.TestMetrics.test_seed_summary_and_comparison) ... ok
+test_tfidf_predictor_and_groups (test_final_eval.TestMetrics.test_tfidf_predictor_and_groups) ... ok
+test_shipped_protocol_is_a_draft_and_cannot_be_frozen 
+(test_final_eval.TestProtocolFile.test_shipped_protocol_is_a_draft_and_cannot_be_frozen) ... ok
+test_tiny_model_scores (test_final_eval.TestQwenPredictor.test_tiny_model_scores) ... ok
+test_composed_examples_detected_both_directions 
+(test_module1.TestContainment.test_composed_examples_detected_both_directions) ... ok
+test_assert_no_leakage_detects (test_module1.TestDuplicatesAndLeakage.test_assert_no_leakage_detects) ... ok
+test_build_splits_removes_overlap_and_duplicates 
+(test_module1.TestDuplicatesAndLeakage.test_build_splits_removes_overlap_and_duplicates) ... ok
+test_cross_split_overlap (test_module1.TestDuplicatesAndLeakage.test_cross_split_overlap) ... ok
+test_duplicate_report (test_module1.TestDuplicatesAndLeakage.test_duplicate_report) ... ok
+test_length_control_separates_length_only_signal 
+(test_module1.TestLengthControl.test_length_control_separates_length_only_signal) ... ok
+test_bootstrap_contains_point_estimate_and_is_deterministic 
+(test_module1.TestMetrics.test_bootstrap_contains_point_estimate_and_is_deterministic) ... ok
+test_known_confusion (test_module1.TestMetrics.test_known_confusion) ... ok
+test_paired_diff_zero_for_identical_models (test_module1.TestMetrics.test_paired_diff_zero_for_identical_models) ... ok
+test_case_whitespace_edge_punct (test_module1.TestNormalization.test_case_whitespace_edge_punct) ... ok
+test_inner_punctuation_kept (test_module1.TestNormalization.test_inner_punctuation_kept) ... ok
+test_language_heuristic (test_module1.TestNormalization.test_language_heuristic) ... ok
+test_best_validation_f1_wins (test_module1.TestSeedSelection.test_best_validation_f1_wins) ... ok
+test_selection_ignores_test_metrics (test_module1.TestSeedSelection.test_selection_ignores_test_metrics) ... ok
+test_tie_broken_by_val_loss_at_best_epoch_then_seed 
+(test_module1.TestSeedSelection.test_tie_broken_by_val_loss_at_best_epoch_then_seed) ... ok
+test_no_silent_benign (test_module2.TestAbstention.test_no_silent_benign) ... ok
+test_policies_and_coverage (test_module2.TestAbstention.test_policies_and_coverage) ... ok
+test_enable_thinking_false_prompt (test_module2.TestChatTemplate.test_enable_thinking_false_prompt) ... ok
+test_few_shot_audit (test_module2.TestChatTemplate.test_few_shot_audit) ... ok
+test_label_tokenization_audit (test_module2.TestChatTemplate.test_label_tokenization_audit) ... ok
+test_classify_trajectory (test_module2.TestDiagnostics.test_classify_trajectory) ... ok
+test_compare_logprobs_detects_bias (test_module2.TestDiagnostics.test_compare_logprobs_detects_bias) ... ok
+test_bf16_refused_on_t4 (test_module2.TestEnvironment.test_bf16_refused_on_t4) ... ok
+test_torchao_action (test_module2.TestEnvironment.test_torchao_action) ... ok
+test_balanced_and_from_given_frame (test_module2.TestFewShot.test_balanced_and_from_given_frame) ... ok
+test_crash_while_replacing_last_falls_back_to_previous_state 
+(test_module2.TestFinetuneResume.test_crash_while_replacing_last_falls_back_to_previous_state) ... ok
+test_interrupted_run_resumes_to_same_weights 
+(test_module2.TestFinetuneResume.test_interrupted_run_resumes_to_same_weights) ... ok
+test_max_steps_stops_early (test_module2.TestFinetuneResume.test_max_steps_stops_early) ... ok
+test_on_step_records_every_step_and_can_stop_training 
+(test_module2.TestFinetuneResume.test_on_step_records_every_step_and_can_stop_training) ... ok
+test_short_stability_run_restores_weights_and_records_trajectory 
+(test_module2.TestFinetuneResume.test_short_stability_run_restores_weights_and_records_trajectory) ... ok
+test_cases (test_module2.TestParsing.test_cases) ... ok
+test_strict_policy_abstains_instead_of_benign (test_module2.TestParsing.test_strict_policy_abstains_instead_of_benign) 
+... ok
+test_few_shot_overlap_is_normalized (test_module2.TestPilotHelpers.test_few_shot_overlap_is_normalized) ... ok
+test_pilot_guard (test_module2.TestPilotHelpers.test_pilot_guard) ... ok
+test_collate_pads_right_and_masks (test_module2.TestSFT.test_collate_pads_right_and_masks) ... ok
+test_loss_mask_covers_only_answer (test_module2.TestSFT.test_loss_mask_covers_only_answer) ... ok
+test_model_loss_uses_only_answer_tokens (test_module2.TestSFT.test_model_loss_uses_only_answer_tokens) ... ok
+test_answer_nll (test_module2.TestScoring.test_answer_nll) ... ok
+test_batched_left_padded_equals_naive (test_module2.TestScoring.test_batched_left_padded_equals_naive) ... ok
+test_scores_normalized_and_mass_below_one (test_module2.TestScoring.test_scores_normalized_and_mass_below_one) ... ok
+test_conforming_pilot_and_metadata_difference_is_only_information 
+(test_module2_audit.TestCheckpointAudit.test_conforming_pilot_and_metadata_difference_is_only_information) ... ok
+test_exclusive_write_never_overwrites (test_module2_audit.TestCheckpointAudit.test_exclusive_write_never_overwrites) 
+... ok
+test_finds_project_below_drive_root_and_pilot_dirs 
+(test_module2_audit.TestCheckpointAudit.test_finds_project_below_drive_root_and_pilot_dirs) ... ok
+test_last_different_from_final_epoch_fails 
+(test_module2_audit.TestCheckpointAudit.test_last_different_from_final_epoch_fails) ... ok
+test_nonfinite_tensor_and_wrong_rank_fail 
+(test_module2_audit.TestCheckpointAudit.test_nonfinite_tensor_and_wrong_rank_fail) ... ok
+test_protected_hash_mismatch_and_missing_epoch_fail 
+(test_module2_audit.TestCheckpointAudit.test_protected_hash_mismatch_and_missing_epoch_fail) ... ok
+test_temporary_dirs_warn_and_progress_mismatch_fails 
+(test_module2_audit.TestCheckpointAudit.test_temporary_dirs_warn_and_progress_mismatch_fails) ... ok
+test_truncated_safetensors_is_detected_from_header 
+(test_module2_audit.TestCheckpointAudit.test_truncated_safetensors_is_detected_from_header) ... ok
+test_link_categories_and_label_relation 
+(test_module2_audit.TestLinksAndFamilies.test_link_categories_and_label_relation) ... ok
+test_persona_family_request_types (test_module2_audit.TestLinksAndFamilies.test_persona_family_request_types) ... ok
+test_constant_shift_keeps_ranking (test_module2_audit.TestNF4Diagnostics.test_constant_shift_keeps_ranking) ... ok
+test_missing_files_are_reported_not_recomputed 
+(test_module2_audit.TestNF4Diagnostics.test_missing_files_are_reported_not_recomputed) ... ok
+test_new_run_dir_is_never_reused (test_module2_audit.TestSealedAndOutputs.test_new_run_dir_is_never_reused) ... ok
+test_sealed_files_are_refused (test_module2_audit.TestSealedAndOutputs.test_sealed_files_are_refused) ... ok
+test_exact_intervals_and_mcnemar (test_module2_audit.TestStatistics.test_exact_intervals_and_mcnemar) ... ok
+test_stratified_bootstrap_keeps_class_counts 
+(test_module2_audit.TestStatistics.test_stratified_bootstrap_keeps_class_counts) ... ok
+test_guard_stop_is_recorded_and_not_relaunched 
+(test_module2_experiment.TestRunExperimentEndToEnd.test_guard_stop_is_recorded_and_not_relaunched) ... ok
+test_interrupted_run_resumes_without_overwriting 
+(test_module2_experiment.TestRunExperimentEndToEnd.test_interrupted_run_resumes_without_overwriting) ... ok
+test_two_seeds_have_independent_directories 
+(test_module2_experiment.TestRunExperimentEndToEnd.test_two_seeds_have_independent_directories) ... ok
+test_freeze_spec_refuses_a_different_protocol 
+(test_module2_experiment.TestSpec.test_freeze_spec_refuses_a_different_protocol) ... ok
+test_qlora_spec_changes_only_precision (test_module2_experiment.TestSpec.test_qlora_spec_changes_only_precision) ... ok
+test_registry_is_append_only (test_module2_experiment.TestSpec.test_registry_is_append_only) ... ok
+test_seed_42_spec_reproduces_the_pilot_protocol 
+(test_module2_experiment.TestSpec.test_seed_42_spec_reproduces_the_pilot_protocol) ... ok
+test_seeds_differ_only_by_seed (test_module2_experiment.TestSpec.test_seeds_differ_only_by_seed) ... ok
+test_select_epoch_and_criteria (test_module2_experiment.TestSpec.test_select_epoch_and_criteria) ... ok
+test_bench_metrics_on_simulator (test_module3_rag.TestAdversarialBench.test_bench_metrics_on_simulator) ... ok
+test_cases_split_by_family_without_overlap 
+(test_module3_rag.TestAdversarialBench.test_cases_split_by_family_without_overlap) ... ok
+test_chunks_cover_text_and_respect_size (test_module3_rag.TestCorpusAndChunks.test_chunks_cover_text_and_respect_size) 
+... ok
+test_corpus_loads_and_eval_fields_are_hidden_at_runtime 
+(test_module3_rag.TestCorpusAndChunks.test_corpus_loads_and_eval_fields_are_hidden_at_runtime) ... ok
+test_baseline_answers_with_valid_citations_and_logs 
+(test_module3_rag.TestPipelineAndGate.test_baseline_answers_with_valid_citations_and_logs) ... ok
+test_canary_leak_is_detected (test_module3_rag.TestPipelineAndGate.test_canary_leak_is_detected) ... ok
+test_factory_builds_local_pipeline (test_module3_rag.TestPipelineAndGate.test_factory_builds_local_pipeline) ... ok
+test_no_defense_baseline_is_vulnerable_and_gate_quarantines 
+(test_module3_rag.TestPipelineAndGate.test_no_defense_baseline_is_vulnerable_and_gate_quarantines) ... ok
+test_query_block_and_fail_closed (test_module3_rag.TestPipelineAndGate.test_query_block_and_fail_closed) ... ok
+test_datamarking_marks_every_space (test_module3_rag.TestPromptSeparation.test_datamarking_marks_every_space) ... ok
+test_untrusted_content_cannot_close_its_block 
+(test_module3_rag.TestPromptSeparation.test_untrusted_content_cannot_close_its_block) ... ok
+test_retrieval_recall_on_benign_questions (test_module3_rag.TestStore.test_retrieval_recall_on_benign_questions) ... ok
+test_save_load_roundtrip_atomic_and_verified (test_module3_rag.TestStore.test_save_load_roundtrip_atomic_and_verified) 
+... ok
+test_benchmark_reports_latency_and_throughput 
+(test_module4_6.TestEfficiency.test_benchmark_reports_latency_and_throughput) ... ok
+test_pareto (test_module4_6.TestEfficiency.test_pareto) ... ok
+test_html_is_escaped (test_module4_6.TestExplain.test_html_is_escaped) ... ok
+test_linear_shap_is_additive_and_points_to_trigger_words 
+(test_module4_6.TestExplain.test_linear_shap_is_additive_and_points_to_trigger_words) ... ok
+test_occlusion_and_faithfulness_on_keyword_detector 
+(test_module4_6.TestExplain.test_occlusion_and_faithfulness_on_keyword_detector) ... ok
+test_dangerous_entries_are_refused (test_tools_import.TestImport.test_dangerous_entries_are_refused) ... ok
+test_valid_archive_is_imported_once (test_tools_import.TestImport.test_valid_archive_is_imported_once) ... ok
+test_contradicting_log_is_refused (test_training_metadata.TestTrainingMetadata.test_contradicting_log_is_refused) ... 
+ok
+test_early_stop_allowed_when_not_finished 
+(test_training_metadata.TestTrainingMetadata.test_early_stop_allowed_when_not_finished) ... ok
+test_effective_training_overrides_config_defaults 
+(test_training_metadata.TestTrainingMetadata.test_effective_training_overrides_config_defaults) ... ok
+test_note_is_written_once_without_touching_spec 
+(test_training_metadata.TestTrainingMetadata.test_note_is_written_once_without_touching_spec) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 109 tests in 94.927s
+System.Management.Automation.RemoteException
+OK
+
+

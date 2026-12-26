@@ -1,0 +1,20 @@
+\begin{table}[ht]
+\centering\small
+\caption{Évaluation finale (gel ee03fcc19dbb5cf4) -- test\_historique : jeu de contrôle, 116 textes, déjà utilisé au module 1 (pas inédit)}
+\label{tab:final_test_historique}
+\begin{tabular}{lrrrr}
+\toprule
+modèle & F1 injection [IC95] & rappel [IC95] & fausses alertes [IC95] & ROC AUC \\ \midrule
+TF-IDF + LogReg & 0.901 [0.838 ; 0.949] & 0.833 [0.715 ; 0.917] & 0.018 [0.000 ; 0.096] & 0.970 \\
+DistilBERT s44 & 0.957 [0.919 ; 0.992] & 0.917 [0.816 ; 0.972] & 0.000 [0.000 ; 0.064] & 1.000 \\
+Qwen3 zero-shot & 0.469 [0.324 ; 0.598] & 0.317 [0.203 ; 0.450] & 0.036 [0.004 ; 0.123] & 0.913 \\
+Qwen3 few-shot (tirage 0) & 0.458 [0.312 ; 0.587] & 0.317 [0.203 ; 0.450] & 0.071 [0.020 ; 0.173] & 0.868 \\
+Qwen3 few-shot (tirage 1) & 0.602 [0.469 ; 0.714] & 0.467 [0.337 ; 0.600] & 0.089 [0.030 ; 0.196] & 0.895 \\
+Qwen3 few-shot (tirage 2) & 0.596 [0.471 ; 0.706] & 0.467 [0.337 ; 0.600] & 0.107 [0.040 ; 0.219] & 0.840 \\
+LoRA fp16 s42 & 0.967 [0.932 ; 0.992] & 0.967 [0.885 ; 0.996] & 0.036 [0.004 ; 0.123] & 0.997 \\
+LoRA fp16 s43 & 0.967 [0.932 ; 0.992] & 0.967 [0.885 ; 0.996] & 0.036 [0.004 ; 0.123] & 0.991 \\
+LoRA fp16 s44 & 0.967 [0.932 ; 0.992] & 0.967 [0.885 ; 0.996] & 0.036 [0.004 ; 0.123] & 0.992 \\
+QLoRA NF4 s42 & 0.983 [0.957 ; 1.000] & 0.967 [0.885 ; 0.996] & 0.000 [0.000 ; 0.064] & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

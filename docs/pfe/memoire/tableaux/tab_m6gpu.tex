@@ -1,0 +1,14 @@
+\begin{table}[ht]
+\centering\small
+\caption{Module 6 -- détecteurs Qwen3-1.7B sur T4, une session (20261219T160234Z), 82 textes, 20 répétitions (réel)}
+\label{tab:m6gpu}
+\begin{tabular}{lrrrrrr}
+\toprule
+configuration & latence lot 1 p50 / p95 (ms) & dispersion p95/p50 & débit lot 1 / lot 8 (textes/s) & VRAM après chargement (Go, GPU) & F1 inj. (val.) & ROC AUC \\ \midrule
+qwen\_zero\_shot\_fp16 & 138.1 / 154.2 & 1.12 & 7.28 / 20.80 & 3.441 & 0.696 & 0.972 \\
+qwen\_zero\_shot\_nf4 & 234.4 / 295.7 & 1.26 & 4.17 / 17.62 & 1.359 & 0.065 & 0.945 \\
+lora\_fp16\_s42 & 261.2 / 292.6 & 1.12 & 3.88 / 11.39 & 3.520 & 0.983 & 0.999 \\
+qlora\_nf4\_s42 & 319.9 / 341.8 & 1.07 & 3.15 / 9.62 & 1.429 & 0.967 & 0.999 \\
+\bottomrule
+\end{tabular}
+\end{table}

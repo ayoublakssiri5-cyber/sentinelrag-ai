@@ -1,0 +1,18 @@
+{
+  "paquet": "notebook 11 bis (mesure unique v1 / v2)",
+  "version": "af52324e33c0",
+  "archive": "sentinelrag_colab_upload_11bis.zip",
+  "archive_sha256": "49a103573ebb5a44ee800ab62e495d64b53006bed40c191da522daae9631a7f7",
+  "fichiers": 297,
+  "jeu_fige_manifest_id": "358b48f874a10680",
+  "notebook": "11bis_evaluation_systeme_politique_v1_v2.ipynb",
+  "notebook_sha256": "7806a588607d8e338ce49fddc27f7125356b092679d33ec6be5184edb40e3224",
+  "modele_tfidf_sha256": "4c9b46cc8b605b4084bed964af2301cd9746b720dacaf3994b5afc1cb160d713",
+  "exclus": [
+    "outputs/module1/data/",
+    "outputs/module2/external_eval/",
+    "outputs/module2/external_audit/",
+    "10_evaluation_finale_VERROUILLEE.ipynb"
+  ],
+  "rappel": "distinct de dist/colab/ (paquet historique 1e6c29a10434, conservé)"
+}

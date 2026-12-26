@@ -1,0 +1,18 @@
+== ok (9)
+  - config module3 corpus : data/rag_demo/corpus
+  - config module3 questions : data/rag_demo/questions.jsonl
+  - config module3 design : data/rag_design
+  - config module3 eval_v2 : data/rag_eval_v2
+  - config module3 eval_v3 : data/rag_eval_v3
+  - jeu figé rag_eval_v2 intact
+  - jeu figé rag_eval_v3 intact
+  - outputs/module1 : 90 fichiers (attendu 90)
+  - dist/kaggle : notebook 95a75eba58c8 / paquet 95a75eba58c8
+== avertissements (6)
+  - ORDRE_EXECUTION_COLAB.md : référence introuvable `outputs/module3/detectors/distilbert_s44`
+  - PLAN_MODULE2_APRES_PILOTE.md : référence introuvable `outputs/module2/analysis/fn_269_dossier.json`
+  - PLAN_MODULE2_APRES_PILOTE.md : référence introuvable `outputs/module2/analysis/nf4_auc_marges.json`
+  - PLAN_MODULE2_APRES_PILOTE.md : référence introuvable `outputs/module2/analysis/val_train_links_v2.csv`
+  - PLAN_MODULE2_APRES_PILOTE.md : référence introuvable `outputs/module2/comparison_val/comparison_val.csv`
+  - PLAN_MODULE2_APRES_PILOTE.md : référence introuvable `outputs/module2/experiments/seeds_summary.json`
+== erreurs (0)

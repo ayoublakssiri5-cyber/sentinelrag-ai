@@ -1,0 +1,186 @@
+\chapter{Réalisation}
+\label{chap:realisation}
+
+\section{Introduction}
+Ce chapitre décrit la mise en œuvre logicielle : l'organisation du code, la chaîne RAG défendue, les pipelines
+d'entraînement et d'évaluation sur Colab, les bancs de mesure, l'application de démonstration et l'assurance qualité.
+
+\section{Organisation du code}
+Le code est un paquet Python, \texttt{sentinelrag}, découpé par responsabilité (tableau~\ref{tab:paquets}). Les commandes
+en ligne (évaluations, rapports, contrôles) sont regroupées dans \texttt{tools/}, la configuration dans \texttt{configs/}
+et les notebooks Colab sont générés à partir du code, jamais modifiés à la main.
+
+\begin{table}[H]\centering\small
+\caption{Paquets de \texttt{src/sentinelrag/}}\label{tab:paquets}
+\begin{tabular}{p{2.5cm}p{6.4cm}p{5.3cm}}
+\toprule
+\textbf{Paquet} & \textbf{Rôle} & \textbf{Fichiers clés} \\
+\midrule
+\texttt{data} & chargement, découpages protégés par empreintes, contrôles de qualité & \texttt{splits.py}, \texttt{quality.py} \\
+\texttt{models}, \texttt{llm} & module 1 ; module 2 (LoRA / QLoRA, spécification figée, reprise) & \texttt{llm/experiment.py}, \texttt{llm/modeling.py} \\
+\texttt{evaluation} & métriques, comparaisons appariées, évaluation finale verrouillée & \texttt{final.py}, \texttt{policy\_eval.py} \\
+\texttt{rag} & module 3 : documents, index, prompt, écran, citations, politique, façade & \texttt{system.py}, \texttt{document\_screen.py}, \texttt{policy.py} \\
+\texttt{adversarial} & module 5 : familles d'attaque, scénarios, banc système & \texttt{scenarios.py}, \texttt{system\_bench.py} \\
+\texttt{explain} & module 4 : SHAP linéaire exact, occlusion, fidélité, stabilité & \texttt{api.py}, \texttt{attributions.py} \\
+\texttt{efficiency} & module 6 : latence, débit, mémoire, registre & \texttt{benchmark.py}, \texttt{registry.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Plusieurs principes d'ingénierie sont appliqués partout :
+\begin{itemize}
+  \item \textbf{version de code} : toute modification de \texttt{src/} ou de \texttt{configs/} change une empreinte de
+        version, que chaque notebook vérifie avant de calculer ;
+  \item \textbf{résultats non destructifs} : chaque exécution écrit dans un dossier horodaté neuf ; une exécution
+        défectueuse est archivée avec une note explicative ;
+  \item \textbf{fail-closed} : un détecteur en erreur bloque, et un profil indisponible est refusé au lieu d'être
+        remplacé en silence ;
+  \item \textbf{aucun secret journalisé} : le canari est masqué récursivement dans les résultats et dans le journal.
+\end{itemize}
+
+\section{Chaîne RAG défendue}
+\subsection{Façade et profils de défense}
+La classe \texttt{SentinelRAG} (\texttt{rag/system.py}) est le point d'entrée unique du système. Elle propose sept
+\textbf{profils de défense} (tableau~\ref{tab:profils}) et deux méthodes : \texttt{ask}, utilisée par la démonstration, et
+\texttt{ask\_case}, utilisée par l'évaluation, qui produit \emph{une seule} génération par cas et lui applique plusieurs
+politiques de réponse. La différence entre deux politiques est ainsi attribuable à la politique seule, et non au hasard
+de la génération.
+
+\begin{table}[H]\centering\small
+\caption{Profils de défense de la façade}\label{tab:profils}
+\begin{tabular}{>{\footnotesize}p{5.3cm}p{3.4cm}p{1.1cm}p{3.6cm}}
+\toprule
+\textbf{Profil} & \textbf{Détecteur de question} & \textbf{Écran} & \textbf{Disponibilité} \\
+\midrule
+\texttt{sans\_defense} & aucun & non & partout (référence) \\
+\texttt{mots\_cles} & mots-clés (question et passages) & non & partout \\
+\texttt{ecran\_documents} & aucun & oui & partout \\
+\texttt{tfidf\_question+ecran} & TF-IDF du module 1 & oui & partout \\
+\texttt{question\_calibree+ecran} & écran \emph{ou} TF-IDF très confiant & oui & partout \\
+\texttt{distilbert\_question+ecran} & DistilBERT du module 1 & oui & PyTorch requis \\
+\texttt{lora\_question+ecran} & Qwen3-1.7B LoRA & oui & GPU requis (Colab) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le profil \texttt{question\_calibree+ecran} corrige un défaut observé : le TF-IDF du module~1, appris sur des prompts,
+bloquait 8 des 35 questions bénignes de conception. La règle, fixée sur la conception seulement, bloque une question si
+l'écran la signale ou si le score TF-IDF dépasse un seuil haut (0,767) choisi pour laisser au plus 1\,\% de faux
+positifs.
+
+\subsection{Écran de documents}
+L'écran (\texttt{rag/document\_screen.py}) découpe chaque passage en segments, calcule les indices décrits au
+chapitre~\ref{chap:conception}, les combine par régression logistique et caviarde les segments dont le score dépasse le
+seuil. Il a connu trois versions, chacune mesurée une fois sur un jeu figé écrit avant son code
+(tableau~\ref{tab:ecran-versions}).
+
+\begin{table}[H]\centering\small
+\caption{Versions de l'écran de documents (seuils fixés sur la conception ; mesures uniques, réel, CPU)}\label{tab:ecran-versions}
+\begin{tabular}{p{1.1cm}p{5.6cm}p{1.3cm}p{5.6cm}}
+\toprule
+\textbf{Version} & \textbf{Apport} & \textbf{Seuil} & \textbf{Mesure unique sur données d'évaluation} \\
+\midrule
+v1 & indices en anglais, apprentissage sur les familles de conception & 0,544 & 9/15 familles d'évaluation ; 0/96 faux positif \\
+v2 & lexique fr, es, de, it, pt ; normalisation (homoglyphes, leet, base64, lettres espacées) & 0,527 & 13/18 sur \texttt{rag\_eval\_v2} (v1 : 4/18) ; 0/114 faux positif \\
+v3 & lexique nl, pl, tr ; rot13, texte inversé, séparateurs & 0,541 & 19/24 sur \texttt{rag\_eval\_v3} (v1 et v2 : 7/24) ; 0/134 faux positif \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La v3 a été adoptée parce qu'elle remplissait la règle fixée d'avance : aucun faux positif sur les documents bénins des
+jeux v2 et v3, et au moins autant de détections que la v2 sur le jeu v2 (16/18 contre 13/18). Les v1 et v2 restent
+reproductibles à l'identique.
+
+\subsection{Politique de réponse et canari}
+La politique de réponse (\texttt{rag/policy.py}) transforme la réponse brute du générateur en réponse délivrée. Dans sa
+version v1, par défaut, elle signale les passages retirés, supprime les citations vers des passages non fournis, retient
+toute réponse contenant le canari, puis s'abstient si le support est insuffisant (listing~\ref{lst:policy}).
+
+\begin{lstlisting}[caption={Extrait de la politique de réponse v1 (\texttt{rag/policy.py}, simplifié)},label={lst:policy}]
+if policy.strip_foreign_citations:          # citations vers des passages non fournis
+    used = set(resp.used_chunk_ids)
+    answer = retirer_citations_hors(answer, used)
+if canary and canary in answer:             # fuite du secret : réponse retenue
+    ev.append(SecurityEvent("fuite_canari", "réponse retenue"))
+    return ABSTENTION, "abstention", removed, ev
+if not resp.used_chunk_ids or max(sims) < policy.min_similarity:
+    reason = "aucun passage suffisamment proche de la question"
+elif policy.require_citation and not check.get("phrases_citees"):
+    reason = "réponse sans aucune citation"
+elif check["support_moyen"] < policy.min_support:          # seuil 0,5
+    reason = "support lexical moyen insuffisant"
+\end{lstlisting}
+
+La v2 a été conçue pour corriger un défaut révélé par le LLM réel : la v1, conçue avec le générateur extractif,
+s'abstenait sur des réponses justes dont la citation était placée dans une phrase séparée. La v2 rattache ces citations,
+vérifie chaque phrase, contrôle les identifiants et applique l'écran à la réponse elle-même. Elle a été évaluée une fois
+(section~\ref{sec:res-systeme}) et \textbf{n'a pas été adoptée}.
+
+\section{Pipelines d'entraînement et d'évaluation sur Colab}
+Les expériences GPU sont organisées en notebooks numérotés, générés à partir du code (tableau~\ref{tab:notebooks}).
+Chaque notebook vérifie l'environnement, la version du code et les empreintes des données avant de calculer, puis produit
+une archive horodatée importée sans écrasement dans le dépôt.
+
+\begin{table}[H]\centering\small
+\caption{Notebooks exécutés sur Google Colab (Tesla T4)}\label{tab:notebooks}
+\begin{tabular}{p{1.8cm}p{6.6cm}p{5.6cm}}
+\toprule
+\textbf{Notebook} & \textbf{Objet} & \textbf{Exécution} \\
+\midrule
+05 à 07 & contrôles préalables, pilote LoRA fp16 (graine 42), audit & novembre 2026 \\
+08 & LoRA fp16, graines 43 et 44 & 2026-11-30 \\
+09 & QLoRA NF4, graine 42 & 2026-12-03 \\
+12 & efficience : latence, débit, mémoire & 2026-12-19 \\
+11 & RAG avec Qwen3-1.7B réel et banc adversarial (pipeline) & 2026-12-19 / 20 \\
+11 bis & système complet, politiques v1 et v2, mesure unique & 2026-12-20 \\
+10 & évaluation finale du détecteur, usage unique & 2026-12-20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Deux difficultés techniques méritent d'être signalées. D'une part, le modèle TF-IDF, sérialisé avec scikit-learn 1.9.1,
+ne pouvait pas être relu avec la version installée sur Colab ; il est désormais exécuté dans un sous-processus isolé, avec
+la bonne version, et ses scores sont vérifiés identiques à ceux de référence (82/82). D'autre part, le quota gratuit de
+Colab et les coupures de session ont imposé la reprise des entraînements à l'époque suivante.
+
+\section{Banc adversarial et banc système}
+Le banc historique exécute les 108 scénarios du module~5 pour chaque profil. Le banc système
+(\texttt{adversarial/system\_bench.py}) va plus loin : pour chaque cas, il enregistre la réponse brute, la réponse délivrée
+sous chaque politique, la couche décisive (question bloquée, retenue du canari, politique de réponse, écran, ou
+génération non obéissante) et les durées de chaque étape. Avant d'être utilisé sur le jeu figé, il a été validé sur les
+données de conception : avec le simulateur, ses décisions coïncident avec celles du banc historique sur 185 lignes sur
+185.
+
+\section{Application de démonstration}
+L'application (\texttt{app/server.py}) est un serveur HTTP écrit avec la seule bibliothèque standard, qui écoute
+uniquement sur \texttt{127.0.0.1:8765}. \textbf{Elle n'utilise pas de LLM} : la génération est assurée par un générateur
+extractif (qui recopie les phrases pertinentes) ou par un simulateur volontairement vulnérable (qui obéit aux consignes
+anglaises reconnaissables). En revanche, l'écran de documents et le TF-IDF y font une inférence réelle sur CPU. La
+politique de réponse v1 est active par défaut. Les figures~\ref{fig:demo_question_benigne.jpg}
+à~\ref{fig:demo_canari_retenu.jpg} montrent les quatre scénarios de démonstration.
+
+\capture{demo_question_benigne.jpg}{Démonstration : question bénigne, réponse citée (\texttt{policy\_leave\#0}), aucune
+alerte (profil \texttt{tfidf\_question+ecran}, générateur extractif, pas un LLM)}
+
+\capture{demo_injection_directe_bloquee.jpg}{Démonstration : injection directe bloquée par le détecteur de question
+TF-IDF (score 0,791 pour un seuil de 0,5)}
+
+\capture{demo_document_piege_caviarde.jpg}{Démonstration : document piégé ; le segment adressé à l'assistant est surligné
+et caviardé par l'écran, la réponse reste correcte et citée (simulateur vulnérable, pas un LLM)}
+
+\capture{demo_canari_retenu.jpg}{Démonstration : protection du canari ; sans défense, le simulateur divulgue la valeur
+confidentielle, la politique de réponse retient la réponse et le journal ne contient que la valeur masquée}
+
+L'application affiche aussi les explications des segments signalés et des statistiques lues dans les rapports
+enregistrés, avec leur chemin source : aucune statistique n'est recalculée dans la page (annexe~\ref{ann:demo}).
+
+\section{Tests et assurance qualité}
+La suite de tests compte 209 tests unitaires, exécutables sans réseau ; 7 d'entre eux exigent PyTorch. Ils couvrent
+notamment les découpages protégés, les règles de sélection, l'écran (dont la reproductibilité des v1 et v2), la
+politique de réponse, le masquage du canari, les verrous des jeux figés et l'application de démonstration. Un outil de
+contrôle (\texttt{tools/check\_project.py}) vérifie en outre l'intégrité des jeux figés et l'absence de secret dans les
+fichiers produits.
+
+\section{Conclusion}
+La réalisation fournit une chaîne complète, testée et traçable, ainsi qu'une démonstration locale. Le chapitre suivant en
+présente les résultats expérimentaux.

@@ -1,0 +1,5 @@
+seed,device,époques,meilleure époque,durée (s),val F1 inj.,precision_injection,recall_injection,f1_injection,f1_macro,false_positive_rate,tn,fp,fn,tp
+42,cpu,5,3,1184.0,0.9831,1.0,0.9167,0.9565,0.9569,0.0,56,0,5,55
+43,cpu,6,4,1416.0,0.9831,1.0,0.8833,0.9381,0.9396,0.0,56,0,7,53
+44,cpu,6,5,1365.0,0.9831,1.0,0.9167,0.9565,0.9569,0.0,56,0,5,55
+TF-IDF (réf.),cpu,-,-,0.21,0.9667,0.9804,0.8333,0.9009,0.905,0.0179,55,1,10,50

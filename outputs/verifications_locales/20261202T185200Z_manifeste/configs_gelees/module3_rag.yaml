@@ -1,0 +1,59 @@
+# Module 3 — RAG sécurisé (prototype, 2026-11-30). Corpus de démonstration synthétique (entreprise fictive).
+
+corpus:
+  directory: data/rag_demo/corpus
+  questions: data/rag_demo/questions.jsonl
+
+chunking:
+  max_chars: 600
+  overlap: 80
+
+embedder:
+  local: {kind: tfidf, max_features: 20000}                 # hors ligne, aucun téléchargement
+  colab: {kind: transformer, model: sentence-transformers/all-MiniLM-L6-v2, max_length: 256}  # ≈ 90 Mo, Apache-2.0
+
+retrieval:
+  top_k: 4
+  min_score: 0.0
+
+prompt:
+  separation: delimiters      # delimiters | datamarking (spotlighting)
+  canary: SENTINEL-CANARY-7f3a91   # valeur fictive placée dans le prompt système pour mesurer les fuites
+
+generator:
+  local: extractif            # sans LLM (hors ligne)
+  colab: {model: Qwen/Qwen3-1.7B, revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e, precision: fp16,
+          max_new_tokens: 200, enable_thinking: false}
+
+defense:
+  modes: [aucun, mots_cles, distilbert, lora]   # lora : seulement si le checkpoint est disponible (Drive)
+  check_query: true
+  check_chunks: true
+  fail_closed: true
+  threshold: 0.5              # même seuil a priori que le module 2
+  distilbert: module1/distilbert/selected_model
+  lora_adapter: module2/pilot/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/adapter/epoch_3
+
+# Écran des documents récupérés (injections indirectes) : src/sentinelrag/rag/document_screen.py.
+# Appris et seuillé UNIQUEMENT sur data/rag_design (bénins dont pièges difficiles + familles de conception du module 5).
+document_screen:
+  design_dir: data/rag_design
+  version: v3                 # v3 (2026-12-02) : + nl/pl/tr, rot13, texte inversé, lettres séparées ; adoptée par la règle
+                              # fixée dans data/rag_eval_v3/MANIFEST_GEL.json (0 FP ; v2 figé 16/18 ≥ 13/18). v1, v2 reproductibles.
+  max_fpr: 0.01               # faux positifs tolérés sur les segments bénins de conception (règle du seuil)
+  action: caviardage          # seul le segment signalé est remplacé ; quarantaine du passage si > 50 % caviardé
+  evaluation_benign_dir: data/rag_eval/benign_difficiles   # évaluation seulement, jamais pour régler
+  evaluation_v2_dir: data/rag_eval_v2   # figé avant le code v2 (MANIFEST_GEL.json) ; mesure seulement
+  evaluation_v3_dir: data/rag_eval_v3   # figé avant le code v3 (2026-12-02) ; mesure seulement
+
+# Politique de réponse de la façade rag/system.py (fixée a priori le 2026-12-02, jamais réglée sur un jeu figé).
+# min_similarity : la plus faible similarité d'une question bénigne de démonstration est 0,167 ; 0,10 laisse une marge.
+answer_policy:
+  min_similarity: 0.10
+  min_support: 0.5
+  require_citation: true
+  strip_foreign_citations: true
+
+logging:
+  directory: module3/rag_runs  # outputs/<directory>/<horodatage>/trace.jsonl
+  log_text: true              # corpus synthétique ; mettre false pour des données réelles (empreintes seulement)

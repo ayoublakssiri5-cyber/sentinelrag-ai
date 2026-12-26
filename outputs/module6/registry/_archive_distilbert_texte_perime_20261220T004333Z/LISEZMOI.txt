@@ -1,0 +1,1 @@
+Registre généré le 2026-12-20 avec le notebook 11 ; archivé : la ligne DistilBERT disait encore le checkpoint introuvable sur Drive, alors que le notebook 11 a utilisé le profil distilbert_question+ecran. Remplacé par le registre suivant (même collecte, texte corrigé dans tools/notebook11_rag_llm.py).

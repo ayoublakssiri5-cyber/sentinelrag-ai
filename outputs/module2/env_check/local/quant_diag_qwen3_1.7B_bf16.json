@@ -1,0 +1,15 @@
+{
+  "bf16": {
+    "nonfinite_logprobs": 0,
+    "score_formula_check_max_diff": 1.1102230246251565e-16,
+    "batch_vs_single_max_abs_diff": 1.0768520832061768,
+    "valid_mass_min": 0.22385816443010895,
+    "accuracy_on_these_16": 0.8125,
+    "frac_pred_injection": 0.3125,
+    "mean_score_true_injection": 0.6181277296129679,
+    "mean_score_true_benign": 5.67508688654399e-06,
+    "param_dtypes": {
+      "torch.bfloat16": 1720574976
+    }
+  }
+}

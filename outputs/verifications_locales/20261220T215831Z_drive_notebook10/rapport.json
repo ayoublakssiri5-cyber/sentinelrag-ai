@@ -1,0 +1,105 @@
+{
+  "rapport": "Vérification Drive avant le notebook 10 (lecture seule)",
+  "identite_du_dossier": {
+    "version_du_code": "1e6c29a10434",
+    "traces_notebook_11bis": [],
+    "verrou_usage_unique": [],
+    "jeu_fige_politique_present": false,
+    "fichiers": 468
+  },
+  "artefacts": [
+    {
+      "modele": "tfidf_logreg",
+      "artefact": "module1/baseline_tfidf_logreg/model.joblib",
+      "fichier_verifie": "outputs/module1/baseline_tfidf_logreg/model.joblib",
+      "present": true,
+      "octets": 576800,
+      "sha256": "4c9b46cc8b605b4084bed964af2301cd9746b720dacaf3994b5afc1cb160d713",
+      "sha256_attendu": "4c9b46cc8b605b4084bed964af2301cd9746b720dacaf3994b5afc1cb160d713",
+      "conforme": true,
+      "fichiers_associes_manquants": []
+    },
+    {
+      "modele": "distilbert_s44",
+      "artefact": "module3/detectors/distilbert_s44",
+      "fichier_verifie": "outputs/module3/detectors/distilbert_s44/model.safetensors",
+      "present": false,
+      "octets": null,
+      "sha256": null,
+      "sha256_attendu": "dd09682a089561feb8c1ae58febf63060513fe730cc93c6f29411ba4e9936b42",
+      "conforme": false,
+      "fichiers_associes_manquants": []
+    },
+    {
+      "modele": "lora_fp16",
+      "artefact": "module2/pilot/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/adapter/epoch_3",
+      "fichier_verifie": "outputs/module2/pilot/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/adapter/epoch_3/adapter_model.safetensors",
+      "present": true,
+      "octets": 69782384,
+      "sha256": "c6e80d386e3f8e741d60b020b2e42119961fc3ed01032bd6326681d9f7fea971",
+      "sha256_attendu": "c6e80d386e3f8e741d60b020b2e42119961fc3ed01032bd6326681d9f7fea971",
+      "conforme": true,
+      "fichiers_associes_manquants": []
+    },
+    {
+      "modele": "lora_fp16",
+      "artefact": "module2/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed43/adapter/epoch_1",
+      "fichier_verifie": "outputs/module2/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed43/adapter/epoch_1/adapter_model.safetensors",
+      "present": true,
+      "octets": 69782384,
+      "sha256": "178daf148b838e7e0774ea84d52ceac3cad16906251bfc85d135c678c4708a5d",
+      "sha256_attendu": "178daf148b838e7e0774ea84d52ceac3cad16906251bfc85d135c678c4708a5d",
+      "conforme": true,
+      "fichiers_associes_manquants": []
+    },
+    {
+      "modele": "lora_fp16",
+      "artefact": "module2/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed44/adapter/epoch_2",
+      "fichier_verifie": "outputs/module2/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed44/adapter/epoch_2/adapter_model.safetensors",
+      "present": true,
+      "octets": 69782384,
+      "sha256": "442d30fa69fefeca25833bc676aac9720f077210125bb97a3645f31ac7f70070",
+      "sha256_attendu": "442d30fa69fefeca25833bc676aac9720f077210125bb97a3645f31ac7f70070",
+      "conforme": true,
+      "fichiers_associes_manquants": []
+    },
+    {
+      "modele": "qlora_nf4",
+      "artefact": "module2/experiments/Qwen3-1.7B_qlora_nf4_lr2e-05_seed42/adapter/epoch_3",
+      "fichier_verifie": "outputs/module2/experiments/Qwen3-1.7B_qlora_nf4_lr2e-05_seed42/adapter/epoch_3/adapter_model.safetensors",
+      "present": true,
+      "octets": 69782384,
+      "sha256": "5e0abcd6168e23e37c76a560d50e7598962b96fd3317eeee43546cdc699b5463",
+      "sha256_attendu": "5e0abcd6168e23e37c76a560d50e7598962b96fd3317eeee43546cdc699b5463",
+      "conforme": true,
+      "fichiers_associes_manquants": []
+    },
+    {
+      "modele": "tfidf_reference",
+      "artefact": "module1/baseline_tfidf_logreg/val_predictions.csv",
+      "present": true,
+      "conforme": true
+    }
+  ],
+  "jeux_finaux": [
+    {
+      "jeu": "external_eval_v1",
+      "chemin": "outputs/module2/external_eval/external_eval_v1.csv",
+      "present": true,
+      "octets": 414267,
+      "note": "présence et taille seulement : jamais ouvert"
+    },
+    {
+      "jeu": "test_historique",
+      "chemin": "outputs/module1/data/test.csv",
+      "present": true,
+      "octets": 18520,
+      "note": "présence et taille seulement : jamais ouvert"
+    }
+  ],
+  "pret_pour_le_notebook_10": false,
+  "a_retenir": "dossier NON conforme : ne pas lancer le notebook 10 avec ce compte / dossier",
+  "source": [
+    "C:/Users/ayoub/Downloads/SentinelRAG-AI-20261220T141903Z-1-001.zip"
+  ]
+}

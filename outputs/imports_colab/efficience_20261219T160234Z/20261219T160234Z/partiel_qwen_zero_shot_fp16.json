@@ -1,0 +1,57 @@
+{
+  "qualite_validation": {
+    "n": 82,
+    "precision_injection": 1.0,
+    "recall_injection": 0.5333333333333333,
+    "f1_injection": 0.6956521739130435,
+    "precision_benign": 0.7878787878787878,
+    "recall_benign": 1.0,
+    "f1_benign": 0.8813559322033898,
+    "support_injection": 30,
+    "support_benign": 52,
+    "f1_macro": 0.7885040530582166,
+    "accuracy": 0.8292682926829268,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.4666666666666667,
+    "confusion_matrix": {
+      "tn": 52,
+      "fp": 0,
+      "fn": 14,
+      "tp": 16
+    },
+    "roc_auc": 0.9724358974358974,
+    "average_precision": 0.9540477433207276
+  },
+  "benchmark": {
+    "label": "qwen_zero_shot_fp16",
+    "machine": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cuda": true,
+    "par_lot": {
+      "1": {
+        "repetitions": 20,
+        "latence_ms_moyenne": 137.449342900004,
+        "latence_ms_p50": 138.05051349999076,
+        "latence_ms_p95": 154.24375890003148,
+        "debit_textes_par_s": 7.275407644018434,
+        "pic_gpu_go": 3.48187136
+      },
+      "8": {
+        "repetitions": 20,
+        "latence_ms_moyenne": 370.1044433999982,
+        "latence_ms_p50": 367.1072094999772,
+        "latence_ms_p95": 478.89407459994123,
+        "debit_textes_par_s": 20.80493800415701,
+        "pic_gpu_go": 3.707712512
+      }
+    },
+    "gpu": "Tesla T4"
+  },
+  "chargement_s": 56.0435745716095,
+  "memoire_apres_chargement": {
+    "gpu_allocated_gb": 3.441165312,
+    "gpu_reserved_gb": 4.397727744,
+    "gpu_peak_allocated_gb": 4.37466368,
+    "gpu_free_gb": 11.11261184,
+    "gpu_total_gb": 15.637086208
+  }
+}

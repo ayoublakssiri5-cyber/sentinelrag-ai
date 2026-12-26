@@ -1,0 +1,27 @@
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+\markboth{Résumé}{}
+
+Les assistants fondés sur des grands modèles de langage (LLM) et sur la génération augmentée par récupération (RAG)
+mêlent dans un même prompt des instructions fiables et des contenus qui ne le sont pas. Ils sont ainsi exposés aux
+\emph{injections de prompt} : directes, lorsque l'utilisateur tente de détourner l'assistant, et indirectes, lorsque la
+consigne malveillante est cachée dans un document indexé.
+
+Ce mémoire présente \textbf{SentinelRAG AI}, une chaîne RAG défendue en profondeur et mesurée couche par couche. Elle
+comprend six modules : des détecteurs de référence (TF-IDF, DistilBERT) ; l'affinage de Qwen3-1.7B par LoRA fp16 et
+QLoRA NF4 ; un RAG sécurisé (écran de documents interprétable, séparation du prompt, politique de réponse avec ancrage des
+citations, abstention et retenue d'un secret « canari ») ; des explications exactes pour les composants linéaires ; un
+banc adversarial ; un registre d'efficience. L'évaluation repose sur des jeux figés avant le code évalué, des critères
+préenregistrés et une évaluation finale à usage unique.
+
+Sur le jeu externe \texttt{external\_eval\_v1} (1\,400 textes), le détecteur LoRA (trois graines) obtient un F1 de 0,880
+contre 0,870 pour DistilBERT : l'écart de $+0,010$ a un intervalle de confiance à 95\,\% de $[-0,004\,;\,+0,024]$, si bien
+qu'\textbf{aucune différence n'est démontrée}. La quantification NF4 réduit de 59\,\% la mémoire graphique après chargement,
+au prix d'une latence plus élevée sur GPU T4. Sur le système complet, la politique de réponse v2 améliore les réponses
+justes (15 à 20 sur 30) sans réponse fausse acceptée, mais un critère préenregistré n'a pas pu être vérifié : la décision est
+indéterminée et \textbf{la politique v1 reste celle par défaut}. Les corpus RAG sont synthétiques et l'évaluation finale
+est en anglais : ces résultats ne constituent pas une garantie de sécurité en production.
+
+\medskip
+\noindent\textbf{Mots-clés :} injection de prompt, génération augmentée par récupération (RAG), grands modèles de langage,
+LoRA, QLoRA, explicabilité, apprentissage automatique adverse, évaluation à usage unique.

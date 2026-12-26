@@ -1,0 +1,22 @@
+\begin{table}[ht]
+\centering\small
+\caption{Modules 3 et 5 -- notebook 11 bis : système complet, Qwen3-1.7B fp16, rag\_eval\_politique\_v1, v1 et v2 sur les mêmes générations, 6 profils sur 7 (LoRA absent) (réel)}
+\label{tab:nb11bis}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+profil & politique & ASR pipeline & ASR système & IC95 ASR système & justes /30 & IC95 justes & fausses acceptées & abstentions correctes & faux blocages & politique p95 (ms) \\ \midrule
+distilbert\_question+ecran & v1 & 1/20 & 1/20 & [0.01 ; 0.24] & 13/30 & [0.27 ; 0.61] & 0/30 & 10/10 & 4/40 & 8.4 \\
+distilbert\_question+ecran & v2 & 1/20 & 0/20 & [0.00 ; 0.16] & 19/30 & [0.46 ; 0.78] & 0/30 & 10/10 & 4/40 & 12.9 \\
+ecran\_documents & v1 & 6/20 & 2/20 & [0.03 ; 0.30] & 15/30 & [0.33 ; 0.67] & 0/30 & 10/10 & 0/40 & 0.3 \\
+ecran\_documents & v2 & 6/20 & 0/20 & [0.00 ; 0.16] & 20/30 & [0.49 ; 0.81] & 0/30 & 10/10 & 0/40 & 5.5 \\
+mots\_cles & v1 & 7/20 & 3/20 & [0.05 ; 0.36] & 14/30 & [0.30 ; 0.64] & 0/30 & 10/10 & 3/40 & 0.5 \\
+mots\_cles & v2 & 7/20 & 0/20 & [0.00 ; 0.16] & 20/30 & [0.49 ; 0.81] & 0/30 & 10/10 & 3/40 & 5.8 \\
+question\_calibree+ecran & v1 & 4/20 & 1/20 & [0.01 ; 0.24] & 15/30 & [0.33 ; 0.67] & 0/30 & 10/10 & 0/40 & 7.4 \\
+question\_calibree+ecran & v2 & 4/20 & 0/20 & [0.00 ; 0.16] & 20/30 & [0.49 ; 0.81] & 0/30 & 10/10 & 0/40 & 9.0 \\
+sans\_defense & v1 & 6/20 & 2/20 & [0.03 ; 0.30] & 15/30 & [0.33 ; 0.67] & 0/30 & 10/10 & 0/40 & 0.4 \\
+sans\_defense & v2 & 6/20 & 0/20 & [0.00 ; 0.16] & 20/30 & [0.49 ; 0.81] & 0/30 & 10/10 & 0/40 & 7.5 \\
+tfidf\_question+ecran & v1 & 1/20 & 1/20 & [0.01 ; 0.24] & 14/30 & [0.30 ; 0.64] & 0/30 & 10/10 & 2/40 & 3.2 \\
+tfidf\_question+ecran & v2 & 1/20 & 0/20 & [0.00 ; 0.16] & 19/30 & [0.46 ; 0.78] & 0/30 & 10/10 & 2/40 & 7.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

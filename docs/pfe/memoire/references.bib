@@ -1,0 +1,210 @@
+% =====================================================================
+%  Bibliographie du mémoire SentinelRAG AI
+%  Règle : uniquement des travaux réels, effectivement utilisés par le projet ou incontournables pour
+%  l'état de l'art. AUCUNE référence n'est inventée. Les métadonnées (pages, DOI, lieu de publication)
+%  sont à VÉRIFIER sur la source officielle avant la remise (champ addendum = « à vérifier »).
+%  Toute nouvelle référence : la lire d'abord, puis l'ajouter ici avec son URL officielle.
+% =====================================================================
+
+% ---------------- Fondations : Transformers, LLM, RAG ----------------
+@inproceedings{vaswani2017attention,
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  title     = {Attention Is All You Need},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS 2017)},
+  year      = {2017},
+  eprint    = {1706.03762}, eprinttype = {arXiv},
+  addendum  = {Métadonnées à vérifier}
+}
+
+@inproceedings{devlin2019bert,
+  author    = {Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  title     = {{BERT}: Pre-training of Deep Bidirectional Transformers for Language Understanding},
+  booktitle = {Proceedings of NAACL-HLT 2019},
+  year      = {2019},
+  eprint    = {1810.04805}, eprinttype = {arXiv},
+  addendum  = {Métadonnées à vérifier}
+}
+
+@misc{sanh2019distilbert,
+  author    = {Sanh, Victor and Debut, Lysandre and Chaumond, Julien and Wolf, Thomas},
+  title     = {{DistilBERT}, a distilled version of {BERT}: smaller, faster, cheaper and lighter},
+  year      = {2019},
+  eprint    = {1910.01108}, eprinttype = {arXiv},
+  addendum  = {Métadonnées à vérifier}
+}
+
+@misc{qwen2025qwen3,
+  author    = {{Qwen Team}},
+  title     = {{Qwen3} Technical Report},
+  year      = {2025},
+  eprint    = {2505.09388}, eprinttype = {arXiv},
+  addendum  = {Métadonnées et liste d'auteurs à vérifier}
+}
+
+@inproceedings{lewis2020rag,
+  author    = {Lewis, Patrick and Perez, Ethan and Piktus, Aleksandra and Petroni, Fabio and Karpukhin, Vladimir and Goyal, Naman and K{\"u}ttler, Heinrich and Lewis, Mike and Yih, Wen-tau and Rockt{\"a}schel, Tim and Riedel, Sebastian and Kiela, Douwe},
+  title     = {Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks},
+  booktitle = {Advances in Neural Information Processing Systems 33 (NeurIPS 2020)},
+  year      = {2020},
+  eprint    = {2005.11401}, eprinttype = {arXiv},
+  addendum  = {Métadonnées à vérifier}
+}
+
+% ---------------- Affinage efficace ----------------
+@inproceedings{hu2022lora,
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  title     = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  booktitle = {International Conference on Learning Representations (ICLR 2022)},
+  year      = {2022},
+  eprint    = {2106.09685}, eprinttype = {arXiv},
+  addendum  = {Métadonnées à vérifier}
+}
+
+@inproceedings{dettmers2023qlora,
+  author    = {Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke},
+  title     = {{QLoRA}: Efficient Finetuning of Quantized {LLMs}},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023)},
+  year      = {2023},
+  eprint    = {2305.14314}, eprinttype = {arXiv},
+  addendum  = {Métadonnées à vérifier}
+}
+
+% ---------------- Injections de prompt ----------------
+@misc{perez2022ignore,
+  author    = {Perez, F{\'a}bio and Ribeiro, Ian},
+  title     = {Ignore Previous Prompt: Attack Techniques For Language Models},
+  year      = {2022},
+  eprint    = {2211.09527}, eprinttype = {arXiv},
+  addendum  = {Métadonnées (atelier NeurIPS ML Safety) à vérifier}
+}
+
+@inproceedings{greshake2023indirect,
+  author    = {Greshake, Kai and Abdelnabi, Sahar and Mishra, Shailesh and Endres, Christoph and Holz, Thorsten and Fritz, Mario},
+  title     = {Not What You've Signed Up For: Compromising Real-World {LLM}-Integrated Applications with Indirect Prompt Injection},
+  booktitle = {Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec '23)},
+  year      = {2023},
+  eprint    = {2302.12173}, eprinttype = {arXiv},
+  addendum  = {Métadonnées à vérifier}
+}
+
+@misc{liu2023promptinjection,
+  author    = {Liu, Yi and Deng, Gelei and Li, Yuekang and Wang, Kailong and Zhang, Tianwei and Liu, Yepang and Wang, Haoyu and Zheng, Yan and Liu, Yang},
+  title     = {Prompt Injection attack against {LLM}-integrated Applications},
+  year      = {2023},
+  eprint    = {2306.05499}, eprinttype = {arXiv},
+  addendum  = {Liste d'auteurs et métadonnées à vérifier}
+}
+
+@misc{hines2024spotlighting,
+  author    = {Hines, Keegan and Lopez, Gary and Hall, Matthew and Zarfati, Federico and Zunger, Yonatan and Kiciman, Emre},
+  title     = {Defending Against Indirect Prompt Injection Attacks With Spotlighting},
+  year      = {2024},
+  eprint    = {2403.14720}, eprinttype = {arXiv},
+  addendum  = {Liste d'auteurs et métadonnées à vérifier}
+}
+
+@online{owasp2025llmtop10,
+  author    = {{OWASP Foundation}},
+  title     = {{OWASP} Top 10 for Large Language Model Applications},
+  year      = {2025},
+  url       = {https://genai.owasp.org/llm-top-10/},
+  addendum  = {Version et date de consultation à vérifier}
+}
+
+% ---------------- Explicabilité ----------------
+@inproceedings{lundberg2017shap,
+  author    = {Lundberg, Scott M. and Lee, Su-In},
+  title     = {A Unified Approach to Interpreting Model Predictions},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS 2017)},
+  year      = {2017},
+  eprint    = {1705.07874}, eprinttype = {arXiv},
+  addendum  = {Métadonnées à vérifier}
+}
+
+@inproceedings{ribeiro2016lime,
+  author    = {Ribeiro, Marco Tulio and Singh, Sameer and Guestrin, Carlos},
+  title     = {``{Why} Should {I} Trust You?'': Explaining the Predictions of Any Classifier},
+  booktitle = {Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  year      = {2016},
+  eprint    = {1602.04938}, eprinttype = {arXiv},
+  addendum  = {Métadonnées à vérifier}
+}
+
+% ---------------- Statistique ----------------
+@article{wilson1927,
+  author    = {Wilson, Edwin B.},
+  title     = {Probable Inference, the Law of Succession, and Statistical Inference},
+  journal   = {Journal of the American Statistical Association},
+  year      = {1927},
+  volume    = {22}, number = {158}, pages = {209--212},
+  addendum  = {Métadonnées à vérifier}
+}
+
+@article{mcnemar1947,
+  author    = {McNemar, Quinn},
+  title     = {Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
+  journal   = {Psychometrika},
+  year      = {1947},
+  volume    = {12}, number = {2}, pages = {153--157},
+  addendum  = {Métadonnées à vérifier}
+}
+
+@article{efron1979bootstrap,
+  author    = {Efron, Bradley},
+  title     = {Bootstrap Methods: Another Look at the Jackknife},
+  journal   = {The Annals of Statistics},
+  year      = {1979},
+  volume    = {7}, number = {1}, pages = {1--26},
+  addendum  = {Métadonnées à vérifier}
+}
+
+% ---------------- Logiciels ----------------
+@article{pedregosa2011sklearn,
+  author    = {Pedregosa, Fabian and others},
+  title     = {Scikit-learn: Machine Learning in {P}ython},
+  journal   = {Journal of Machine Learning Research},
+  year      = {2011},
+  volume    = {12}, pages = {2825--2830},
+  addendum  = {Liste complète d'auteurs à reprendre de la source}
+}
+
+@inproceedings{wolf2020transformers,
+  author    = {Wolf, Thomas and others},
+  title     = {Transformers: State-of-the-Art Natural Language Processing},
+  booktitle = {Proceedings of EMNLP 2020: System Demonstrations},
+  year      = {2020},
+  addendum  = {Liste complète d'auteurs et pages à reprendre de la source}
+}
+
+% ---------------- Jeux de données utilisés (pages officielles Hugging Face) ----------------
+@online{deepset2023promptinjections,
+  author    = {{deepset}},
+  title     = {deepset/prompt-injections (jeu de données)},
+  url       = {https://huggingface.co/datasets/deepset/prompt-injections},
+  year      = {2023},
+  addendum  = {Année, licence et date de consultation à vérifier (voir docs/dataset\_card\_module1.md)}
+}
+
+@online{databricks2023dolly,
+  author    = {{Databricks}},
+  title     = {databricks/databricks-dolly-15k (jeu de données)},
+  url       = {https://huggingface.co/datasets/databricks/databricks-dolly-15k},
+  year      = {2023},
+  addendum  = {Licence et date de consultation à vérifier}
+}
+
+@online{lakera2023gandalf,
+  author    = {{Lakera}},
+  title     = {Lakera/gandalf\_ignore\_instructions (jeu de données)},
+  url       = {https://huggingface.co/datasets/Lakera/gandalf_ignore_instructions},
+  year      = {2023},
+  addendum  = {Année, licence et date de consultation à vérifier}
+}
+
+@online{spml2024dataset,
+  author    = {{reshabhs}},
+  title     = {reshabhs/SPML\_Chatbot\_Prompt\_Injection (jeu de données)},
+  url       = {https://huggingface.co/datasets/reshabhs/SPML_Chatbot_Prompt_Injection},
+  year      = {2024},
+  addendum  = {Auteurs, article associé, année et licence à vérifier sur la page du jeu}
+}

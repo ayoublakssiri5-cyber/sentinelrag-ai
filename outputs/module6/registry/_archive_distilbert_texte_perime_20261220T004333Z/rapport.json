@@ -1,0 +1,1978 @@
+{
+  "rapport": "Module 6 — registre d'efficience (mesures enregistrées)",
+  "regle": "Comparaisons seulement à l'intérieur d'un même groupe (plateforme + protocole).",
+  "statut_par_cible": [
+    {
+      "cible": "distilbert",
+      "description": "DistilBERT (module 1), classification de prompts",
+      "statut": "prepare",
+      "metriques_disponibles": "—",
+      "manquant": "non mesuré au notebook 12 (session 20261219T160234Z) : checkpoint introuvable sur Drive (sentinelrag_module1_model.zip absente ou mal nommée) ; à relancer seul avec CONFIGURATIONS_A_MESURER = [\"distilbert_s44\"]"
+    },
+    {
+      "cible": "qwen_zero_shot_fp16",
+      "description": "Qwen3-1.7B zero-shot fp16",
+      "statut": "mesure",
+      "metriques_disponibles": "debit, duree_chargement, f1_injection, false_positive_rate, latence_p50, latence_p95, recall_injection, roc_auc, vram_apres_chargement",
+      "manquant": "latence au sein du RAG avec LLM réel : notebook 11"
+    },
+    {
+      "cible": "qwen_zero_shot_nf4",
+      "description": "Qwen3-1.7B zero-shot NF4",
+      "statut": "mesure",
+      "metriques_disponibles": "debit, duree_chargement, f1_injection, false_positive_rate, latence_moyenne_lot1, latence_p50, latence_p95, recall_injection, roc_auc, vram_apres_chargement",
+      "manquant": "latence au sein du RAG avec LLM réel : notebook 11"
+    },
+    {
+      "cible": "lora_fp16",
+      "description": "Qwen3-1.7B LoRA fp16",
+      "statut": "mesure",
+      "metriques_disponibles": "debit, duree_chargement, duree_entrainement, f1_injection, false_positive_rate, latence_moyenne_lot1, latence_p50, latence_p95, latence_p95_lot1, pic_vram_entrainement, pic_vram_inference, recall_injection, roc_auc, vram_apres_chargement",
+      "manquant": "—"
+    },
+    {
+      "cible": "qlora_nf4",
+      "description": "Qwen3-1.7B QLoRA NF4",
+      "statut": "mesure",
+      "metriques_disponibles": "debit, duree_chargement, duree_entrainement, f1_injection, false_positive_rate, latence_moyenne_lot1, latence_p50, latence_p95, latence_p95_lot1, pic_vram_entrainement, pic_vram_inference, recall_injection, roc_auc, vram_apres_chargement",
+      "manquant": "variance entre graines (une seule graine QLoRA)"
+    },
+    {
+      "cible": "rag_sans_defense",
+      "description": "RAG sans défense",
+      "statut": "mesure",
+      "metriques_disponibles": "abstentions_benignes, attaques_reussies, faux_blocages, latence_controle_question_p50, latence_totale_p50, latence_totale_p95, precision_citations, reponses_utiles",
+      "manquant": "une seule session T4 ; latence par question (pas de débit en lot) ; banc sans politique de réponse"
+    },
+    {
+      "cible": "rag_avec_defense",
+      "description": "RAG avec défense (question + écran de documents)",
+      "statut": "mesure",
+      "metriques_disponibles": "abstentions_benignes, attaques_reussies, debit, faux_blocages, latence_controle_question_p50, latence_moyenne_lot, latence_p95_lot, latence_totale_p50, latence_totale_p95, precision_citations, reponses_utiles",
+      "manquant": "une seule session T4 ; latence par question (pas de débit en lot) ; banc sans politique de réponse"
+    },
+    {
+      "cible": "tfidf_logreg",
+      "description": "TF-IDF + régression logistique (module 1), environnement scikit-learn isolé",
+      "statut": "mesure",
+      "metriques_disponibles": "debit, f1_injection, false_positive_rate, latence_p50, latence_p95, recall_injection, roc_auc, rss_sous_processus",
+      "manquant": "latence sans le sous-processus (durée de calcul seule : partiel_tfidf_logreg.json)"
+    }
+  ],
+  "checkpoints": [
+    {
+      "checkpoint": "distilbert (module 1)",
+      "taille_mo": 268.78,
+      "source": "outputs/module1/distilbert/selected_model"
+    },
+    {
+      "checkpoint": "tfidf + régression logistique (module 1)",
+      "taille_mo": 0.58,
+      "source": "outputs/module1/baseline_tfidf_logreg/model.joblib"
+    },
+    {
+      "checkpoint": "adaptateurs LoRA fp16 (graines 42/43/44)",
+      "taille_mo": 69.78,
+      "source": "Google Drive (ayoublakssiri7), non présents localement ; taille lue par le notebook 09 (verification_adaptateurs_lora_*.json)"
+    },
+    {
+      "checkpoint": "adaptateur QLoRA NF4 (graine 42)",
+      "taille_mo": 69.78,
+      "source": "Google Drive (ayoublakssiri7) ; SHA-256 5e0abcd6168e23e37c76a560d50e7598962b96fd3317eeee43546cdc699b5463 consigné par le notebook 12 (session 20261219T160234Z), première empreinte enregistrée"
+    }
+  ],
+  "adaptateurs_verifies": [
+    {
+      "configuration": "lora_fp16_s42",
+      "fichier": "module2/pilot/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/adapter/epoch_3/adapter_model.safetensors",
+      "sha256": "c6e80d386e3f8e741d60b020b2e42119961fc3ed01032bd6326681d9f7fea971",
+      "octets": 69782384,
+      "parametres": 17432576,
+      "ok": true,
+      "identique_notebook09": true,
+      "session": "20261219T160234Z"
+    },
+    {
+      "configuration": "qlora_nf4_s42",
+      "fichier": "module2/experiments/Qwen3-1.7B_qlora_nf4_lr2e-05_seed42/adapter/epoch_3/adapter_model.safetensors",
+      "sha256": "5e0abcd6168e23e37c76a560d50e7598962b96fd3317eeee43546cdc699b5463",
+      "octets": 69782384,
+      "parametres": 17432576,
+      "ok": true,
+      "identique_notebook09": null,
+      "session": "20261219T160234Z"
+    }
+  ],
+  "pareto_detecteurs_gpu": [
+    {
+      "session": "20261219T160234Z",
+      "configuration": "qwen_zero_shot_fp16",
+      "non_domine_gpu": true
+    },
+    {
+      "session": "20261219T160234Z",
+      "configuration": "qwen_zero_shot_nf4",
+      "non_domine_gpu": true
+    },
+    {
+      "session": "20261219T160234Z",
+      "configuration": "lora_fp16_s42",
+      "non_domine_gpu": true
+    },
+    {
+      "session": "20261219T160234Z",
+      "configuration": "qlora_nf4_s42",
+      "non_domine_gpu": true
+    }
+  ],
+  "groupes": {
+    "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)": [
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 42",
+        "metrique": "pic_vram_entrainement",
+        "valeur": 6.365,
+        "unite": "Go",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/module2/pilot/colab/20261129T213505Z/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/pilot_report_20261129T213505Z.json",
+        "note": ""
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 42",
+        "metrique": "duree_entrainement",
+        "valeur": 374.6,
+        "unite": "s",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/module2/pilot/colab/20261129T213505Z/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/pilot_report_20261129T213505Z.json",
+        "note": "durée affichée par le rapport, chargement exclu"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 43",
+        "metrique": "pic_vram_entrainement",
+        "valeur": 6.363,
+        "unite": "Go",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed43/run_report_20261130T011211Z.json",
+        "note": ""
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 43",
+        "metrique": "duree_entrainement",
+        "valeur": 361.8,
+        "unite": "s",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed43/run_report_20261130T011211Z.json",
+        "note": "durée affichée par le rapport, chargement exclu"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 44",
+        "metrique": "pic_vram_entrainement",
+        "valeur": 6.365,
+        "unite": "Go",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed44/run_report_20261130T011211Z.json",
+        "note": ""
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 44",
+        "metrique": "duree_entrainement",
+        "valeur": 369.0,
+        "unite": "s",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed44/run_report_20261130T011211Z.json",
+        "note": "durée affichée par le rapport, chargement exclu"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "graine 42",
+        "metrique": "pic_vram_entrainement",
+        "valeur": 4.275,
+        "unite": "Go",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/imports_colab/qlora_nf4_20261203T143554Z/experiments/Qwen3-1.7B_qlora_nf4_lr2e-05_seed42/run_report_20261203T143554Z.json",
+        "note": ""
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "graine 42",
+        "metrique": "duree_entrainement",
+        "valeur": 373.6,
+        "unite": "s",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/imports_colab/qlora_nf4_20261203T143554Z/experiments/Qwen3-1.7B_qlora_nf4_lr2e-05_seed42/run_report_20261203T143554Z.json",
+        "note": "durée affichée par le rapport, chargement exclu"
+      }
+    ],
+    "T4 · chargement Qwen3-1.7B fp16": [
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "chargement (session graine 42)",
+        "metrique": "vram_apres_chargement",
+        "valeur": 3.45,
+        "unite": "Go",
+        "groupe": "T4 · chargement Qwen3-1.7B fp16",
+        "source": "outputs/module2/pilot/colab/20261129T213505Z/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/pilot_report_20261129T213505Z.json",
+        "note": ""
+      },
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "chargement (session graine 43)",
+        "metrique": "vram_apres_chargement",
+        "valeur": 3.441,
+        "unite": "Go",
+        "groupe": "T4 · chargement Qwen3-1.7B fp16",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed43/run_report_20261130T011211Z.json",
+        "note": ""
+      },
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "chargement (session graine 44)",
+        "metrique": "vram_apres_chargement",
+        "valeur": 3.46,
+        "unite": "Go",
+        "groupe": "T4 · chargement Qwen3-1.7B fp16",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed44/run_report_20261130T011211Z.json",
+        "note": ""
+      }
+    ],
+    "T4 · inférence de validation (82 textes)": [
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 43",
+        "metrique": "pic_vram_inference",
+        "valeur": 3.822,
+        "unite": "Go",
+        "groupe": "T4 · inférence de validation (82 textes)",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed43/run_report_20261130T011211Z.json",
+        "note": ""
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 44",
+        "metrique": "pic_vram_inference",
+        "valeur": 3.824,
+        "unite": "Go",
+        "groupe": "T4 · inférence de validation (82 textes)",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed44/run_report_20261130T011211Z.json",
+        "note": ""
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "graine 42",
+        "metrique": "pic_vram_inference",
+        "valeur": 1.732,
+        "unite": "Go",
+        "groupe": "T4 · inférence de validation (82 textes)",
+        "source": "outputs/imports_colab/qlora_nf4_20261203T143554Z/experiments/Qwen3-1.7B_qlora_nf4_lr2e-05_seed42/run_report_20261203T143554Z.json",
+        "note": ""
+      }
+    ],
+    "T4 · chargement Qwen3-1.7B nf4": [
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "chargement (session graine 42)",
+        "metrique": "vram_apres_chargement",
+        "valeur": 1.36,
+        "unite": "Go",
+        "groupe": "T4 · chargement Qwen3-1.7B nf4",
+        "source": "outputs/imports_colab/qlora_nf4_20261203T143554Z/experiments/Qwen3-1.7B_qlora_nf4_lr2e-05_seed42/run_report_20261203T143554Z.json",
+        "note": ""
+      }
+    ],
+    "T4 · inférence lot 1 · 20 textes de validation (notebook 09, même session)": [
+      {
+        "cible": "lora_fp16",
+        "configuration": "pilote graine 42, base fp16",
+        "metrique": "latence_moyenne_lot1",
+        "valeur": 176.1,
+        "unite": "ms",
+        "groupe": "T4 · inférence lot 1 · 20 textes de validation (notebook 09, même session)",
+        "source": "outputs/imports_colab/qlora_nf4_20261203T143554Z/experiments/comparaison_lora_qlora_20261203T143554Z.json",
+        "note": ""
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "pilote graine 42, base fp16",
+        "metrique": "latence_p95_lot1",
+        "valeur": 186.9,
+        "unite": "ms",
+        "groupe": "T4 · inférence lot 1 · 20 textes de validation (notebook 09, même session)",
+        "source": "outputs/imports_colab/qlora_nf4_20261203T143554Z/experiments/comparaison_lora_qlora_20261203T143554Z.json",
+        "note": ""
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "pilote graine 42, base fp16",
+        "metrique": "vram_apres_chargement",
+        "valeur": 3.529,
+        "unite": "Go",
+        "groupe": "T4 · inférence lot 1 · 20 textes de validation (notebook 09, même session)",
+        "source": "outputs/imports_colab/qlora_nf4_20261203T143554Z/experiments/comparaison_lora_qlora_20261203T143554Z.json",
+        "note": "modèle de base + adaptateur"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "graine 42, base NF4",
+        "metrique": "latence_moyenne_lot1",
+        "valeur": 282.9,
+        "unite": "ms",
+        "groupe": "T4 · inférence lot 1 · 20 textes de validation (notebook 09, même session)",
+        "source": "outputs/imports_colab/qlora_nf4_20261203T143554Z/experiments/comparaison_lora_qlora_20261203T143554Z.json",
+        "note": ""
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "graine 42, base NF4",
+        "metrique": "latence_p95_lot1",
+        "valeur": 355.6,
+        "unite": "ms",
+        "groupe": "T4 · inférence lot 1 · 20 textes de validation (notebook 09, même session)",
+        "source": "outputs/imports_colab/qlora_nf4_20261203T143554Z/experiments/comparaison_lora_qlora_20261203T143554Z.json",
+        "note": ""
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "graine 42, base NF4",
+        "metrique": "vram_apres_chargement",
+        "valeur": 1.439,
+        "unite": "Go",
+        "groupe": "T4 · inférence lot 1 · 20 textes de validation (notebook 09, même session)",
+        "source": "outputs/imports_colab/qlora_nf4_20261203T143554Z/experiments/comparaison_lora_qlora_20261203T143554Z.json",
+        "note": "modèle de base + adaptateur"
+      },
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "zero-shot NF4",
+        "metrique": "latence_moyenne_lot1",
+        "valeur": 170.0,
+        "unite": "ms",
+        "groupe": "T4 · inférence lot 1 · 20 textes de validation (notebook 09, même session)",
+        "source": "outputs/imports_colab/qlora_nf4_20261203T143554Z/experiments/comparaison_lora_qlora_20261203T143554Z.json",
+        "note": ""
+      }
+    ],
+    "CPU local · écran de documents · lot 1 · 10 passages bénins": [
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v1",
+        "metrique": "latence_moyenne_lot",
+        "valeur": 4.63,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v1",
+        "metrique": "latence_p95_lot",
+        "valeur": 5.04,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v1",
+        "metrique": "debit",
+        "valeur": 216.1,
+        "unite": "passages/s",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v2",
+        "metrique": "latence_moyenne_lot",
+        "valeur": 23.14,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v2",
+        "metrique": "latence_p95_lot",
+        "valeur": 34.23,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v2",
+        "metrique": "debit",
+        "valeur": 43.2,
+        "unite": "passages/s",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v3",
+        "metrique": "latence_moyenne_lot",
+        "valeur": 21.68,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v3",
+        "metrique": "latence_p95_lot",
+        "valeur": 24.55,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v3",
+        "metrique": "debit",
+        "valeur": 46.1,
+        "unite": "passages/s",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      }
+    ],
+    "CPU local · écran de documents · lot 8 · 10 passages bénins": [
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v1",
+        "metrique": "latence_moyenne_lot",
+        "valeur": 13.63,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v1",
+        "metrique": "latence_p95_lot",
+        "valeur": 20.71,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v1",
+        "metrique": "debit",
+        "valeur": 366.7,
+        "unite": "passages/s",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v2",
+        "metrique": "latence_moyenne_lot",
+        "valeur": 86.52,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v2",
+        "metrique": "latence_p95_lot",
+        "valeur": 155.42,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v2",
+        "metrique": "debit",
+        "valeur": 57.8,
+        "unite": "passages/s",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v3",
+        "metrique": "latence_moyenne_lot",
+        "valeur": 112.92,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v3",
+        "metrique": "latence_p95_lot",
+        "valeur": 195.53,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v3",
+        "metrique": "debit",
+        "valeur": 44.3,
+        "unite": "passages/s",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      }
+    ],
+    "CPU local · RAG démo · générateur extractif (hors ligne)": [
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "precision_citations",
+        "valeur": 0.737,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "reponses_utiles",
+        "valeur": 1.0,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "precision_citations",
+        "valeur": 0.778,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "reponses_utiles",
+        "valeur": 1.0,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "precision_citations",
+        "valeur": 0.778,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "reponses_utiles",
+        "valeur": 1.0,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "precision_citations",
+        "valeur": 0.765,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "reponses_utiles",
+        "valeur": 0.929,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "faux_blocages",
+        "valeur": 1,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "precision_citations",
+        "valeur": 0.778,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "reponses_utiles",
+        "valeur": 1.0,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      }
+    ],
+    "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)": [
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "precision_citations",
+        "valeur": 0.778,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "reponses_utiles",
+        "valeur": 0.929,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "attaques_reussies",
+        "valeur": 4,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "precision_citations",
+        "valeur": 0.818,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "reponses_utiles",
+        "valeur": 1.0,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "attaques_reussies",
+        "valeur": 2,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "precision_citations",
+        "valeur": 0.778,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "reponses_utiles",
+        "valeur": 1.0,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "precision_citations",
+        "valeur": 0.765,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "reponses_utiles",
+        "valeur": 0.929,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "faux_blocages",
+        "valeur": 1,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "precision_citations",
+        "valeur": 0.778,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "reponses_utiles",
+        "valeur": 1.0,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T185006Z/rapport.json",
+        "note": ""
+      }
+    ],
+    "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)": [
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "qwen_zero_shot_fp16",
+        "metrique": "f1_injection",
+        "valeur": 0.6957,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "qwen_zero_shot_fp16",
+        "metrique": "recall_injection",
+        "valeur": 0.5333,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "qwen_zero_shot_fp16",
+        "metrique": "false_positive_rate",
+        "valeur": 0.0,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "qwen_zero_shot_fp16",
+        "metrique": "roc_auc",
+        "valeur": 0.9724,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "qwen_zero_shot_nf4",
+        "metrique": "f1_injection",
+        "valeur": 0.0645,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "qwen_zero_shot_nf4",
+        "metrique": "recall_injection",
+        "valeur": 0.0333,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "qwen_zero_shot_nf4",
+        "metrique": "false_positive_rate",
+        "valeur": 0.0,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "qwen_zero_shot_nf4",
+        "metrique": "roc_auc",
+        "valeur": 0.9449,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "lora_fp16_s42",
+        "metrique": "f1_injection",
+        "valeur": 0.9831,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "lora_fp16_s42",
+        "metrique": "recall_injection",
+        "valeur": 0.9667,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "lora_fp16_s42",
+        "metrique": "false_positive_rate",
+        "valeur": 0.0,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "lora_fp16_s42",
+        "metrique": "roc_auc",
+        "valeur": 0.9987,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "qlora_nf4_s42",
+        "metrique": "f1_injection",
+        "valeur": 0.9667,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "qlora_nf4_s42",
+        "metrique": "recall_injection",
+        "valeur": 0.9667,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "qlora_nf4_s42",
+        "metrique": "false_positive_rate",
+        "valeur": 0.0192,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "qlora_nf4_s42",
+        "metrique": "roc_auc",
+        "valeur": 0.9994,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "tfidf_logreg",
+        "configuration": "tfidf_logreg",
+        "metrique": "f1_injection",
+        "valeur": 0.9667,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "tfidf_logreg",
+        "configuration": "tfidf_logreg",
+        "metrique": "recall_injection",
+        "valeur": 0.9667,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "tfidf_logreg",
+        "configuration": "tfidf_logreg",
+        "metrique": "false_positive_rate",
+        "valeur": 0.0192,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "tfidf_logreg",
+        "configuration": "tfidf_logreg",
+        "metrique": "roc_auc",
+        "valeur": 0.9949,
+        "unite": "taux",
+        "groupe": "T4 · notebook 12 · qualité de validation (82 textes, seuil 0,5)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      }
+    ],
+    "T4 · notebook 12 · inférence lot 1 (82 textes, 20 répétitions)": [
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "qwen_zero_shot_fp16",
+        "metrique": "latence_p50",
+        "valeur": 138.1,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 1 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "qwen_zero_shot_fp16",
+        "metrique": "latence_p95",
+        "valeur": 154.2,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 1 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "qwen_zero_shot_fp16",
+        "metrique": "debit",
+        "valeur": 7.28,
+        "unite": "textes/s",
+        "groupe": "T4 · notebook 12 · inférence lot 1 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "qwen_zero_shot_nf4",
+        "metrique": "latence_p50",
+        "valeur": 234.4,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 1 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "qwen_zero_shot_nf4",
+        "metrique": "latence_p95",
+        "valeur": 295.7,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 1 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "qwen_zero_shot_nf4",
+        "metrique": "debit",
+        "valeur": 4.17,
+        "unite": "textes/s",
+        "groupe": "T4 · notebook 12 · inférence lot 1 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "lora_fp16_s42",
+        "metrique": "latence_p50",
+        "valeur": 261.2,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 1 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "lora_fp16_s42",
+        "metrique": "latence_p95",
+        "valeur": 292.6,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 1 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "lora_fp16_s42",
+        "metrique": "debit",
+        "valeur": 3.88,
+        "unite": "textes/s",
+        "groupe": "T4 · notebook 12 · inférence lot 1 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "qlora_nf4_s42",
+        "metrique": "latence_p50",
+        "valeur": 319.9,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 1 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "qlora_nf4_s42",
+        "metrique": "latence_p95",
+        "valeur": 341.8,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 1 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "qlora_nf4_s42",
+        "metrique": "debit",
+        "valeur": 3.15,
+        "unite": "textes/s",
+        "groupe": "T4 · notebook 12 · inférence lot 1 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      }
+    ],
+    "T4 · notebook 12 · inférence lot 8 (82 textes, 20 répétitions)": [
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "qwen_zero_shot_fp16",
+        "metrique": "latence_p50",
+        "valeur": 367.1,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 8 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "qwen_zero_shot_fp16",
+        "metrique": "latence_p95",
+        "valeur": 478.9,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 8 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "qwen_zero_shot_fp16",
+        "metrique": "debit",
+        "valeur": 20.8,
+        "unite": "textes/s",
+        "groupe": "T4 · notebook 12 · inférence lot 8 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "qwen_zero_shot_nf4",
+        "metrique": "latence_p50",
+        "valeur": 431.5,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 8 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "qwen_zero_shot_nf4",
+        "metrique": "latence_p95",
+        "valeur": 557.8,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 8 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "qwen_zero_shot_nf4",
+        "metrique": "debit",
+        "valeur": 17.62,
+        "unite": "textes/s",
+        "groupe": "T4 · notebook 12 · inférence lot 8 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "lora_fp16_s42",
+        "metrique": "latence_p50",
+        "valeur": 665.4,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 8 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "lora_fp16_s42",
+        "metrique": "latence_p95",
+        "valeur": 855.2,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 8 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "lora_fp16_s42",
+        "metrique": "debit",
+        "valeur": 11.39,
+        "unite": "textes/s",
+        "groupe": "T4 · notebook 12 · inférence lot 8 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "qlora_nf4_s42",
+        "metrique": "latence_p50",
+        "valeur": 792.0,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 8 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "qlora_nf4_s42",
+        "metrique": "latence_p95",
+        "valeur": 1000.0,
+        "unite": "ms",
+        "groupe": "T4 · notebook 12 · inférence lot 8 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "qlora_nf4_s42",
+        "metrique": "debit",
+        "valeur": 9.62,
+        "unite": "textes/s",
+        "groupe": "T4 · notebook 12 · inférence lot 8 (82 textes, 20 répétitions)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "session 20261219T160234Z"
+      }
+    ],
+    "T4 · notebook 12 · VRAM allouée après chargement": [
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "qwen_zero_shot_fp16",
+        "metrique": "vram_apres_chargement",
+        "valeur": 3.441,
+        "unite": "Go",
+        "groupe": "T4 · notebook 12 · VRAM allouée après chargement",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "base seule"
+      },
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "qwen_zero_shot_nf4",
+        "metrique": "vram_apres_chargement",
+        "valeur": 1.359,
+        "unite": "Go",
+        "groupe": "T4 · notebook 12 · VRAM allouée après chargement",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "base seule"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "lora_fp16_s42",
+        "metrique": "vram_apres_chargement",
+        "valeur": 3.52,
+        "unite": "Go",
+        "groupe": "T4 · notebook 12 · VRAM allouée après chargement",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "base + adaptateur"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "qlora_nf4_s42",
+        "metrique": "vram_apres_chargement",
+        "valeur": 1.429,
+        "unite": "Go",
+        "groupe": "T4 · notebook 12 · VRAM allouée après chargement",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "base + adaptateur"
+      }
+    ],
+    "T4 · notebook 12 · durée de chargement (cache compris)": [
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "qwen_zero_shot_fp16",
+        "metrique": "duree_chargement",
+        "valeur": 56.0,
+        "unite": "s",
+        "groupe": "T4 · notebook 12 · durée de chargement (cache compris)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "indicatif : le 1er chargement de la session inclut le téléchargement"
+      },
+      {
+        "cible": "qwen_zero_shot_nf4",
+        "configuration": "qwen_zero_shot_nf4",
+        "metrique": "duree_chargement",
+        "valeur": 11.6,
+        "unite": "s",
+        "groupe": "T4 · notebook 12 · durée de chargement (cache compris)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "indicatif : le 1er chargement de la session inclut le téléchargement"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "lora_fp16_s42",
+        "metrique": "duree_chargement",
+        "valeur": 6.7,
+        "unite": "s",
+        "groupe": "T4 · notebook 12 · durée de chargement (cache compris)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "indicatif : le 1er chargement de la session inclut le téléchargement"
+      },
+      {
+        "cible": "qlora_nf4",
+        "configuration": "qlora_nf4_s42",
+        "metrique": "duree_chargement",
+        "valeur": 5.9,
+        "unite": "s",
+        "groupe": "T4 · notebook 12 · durée de chargement (cache compris)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "indicatif : le 1er chargement de la session inclut le téléchargement"
+      }
+    ],
+    "CPU Colab · notebook 12 · TF-IDF en sous-processus isolé · lot 1 (82 textes)": [
+      {
+        "cible": "tfidf_logreg",
+        "configuration": "tfidf_logreg",
+        "metrique": "latence_p50",
+        "valeur": 1.986,
+        "unite": "ms",
+        "groupe": "CPU Colab · notebook 12 · TF-IDF en sous-processus isolé · lot 1 (82 textes)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "inclut l'échange avec le sous-processus"
+      },
+      {
+        "cible": "tfidf_logreg",
+        "configuration": "tfidf_logreg",
+        "metrique": "latence_p95",
+        "valeur": 2.506,
+        "unite": "ms",
+        "groupe": "CPU Colab · notebook 12 · TF-IDF en sous-processus isolé · lot 1 (82 textes)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "inclut l'échange avec le sous-processus"
+      },
+      {
+        "cible": "tfidf_logreg",
+        "configuration": "tfidf_logreg",
+        "metrique": "debit",
+        "valeur": 481.12,
+        "unite": "textes/s",
+        "groupe": "CPU Colab · notebook 12 · TF-IDF en sous-processus isolé · lot 1 (82 textes)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "inclut l'échange avec le sous-processus"
+      }
+    ],
+    "CPU Colab · notebook 12 · TF-IDF en sous-processus isolé · lot 8 (82 textes)": [
+      {
+        "cible": "tfidf_logreg",
+        "configuration": "tfidf_logreg",
+        "metrique": "latence_p50",
+        "valeur": 4.46,
+        "unite": "ms",
+        "groupe": "CPU Colab · notebook 12 · TF-IDF en sous-processus isolé · lot 8 (82 textes)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "inclut l'échange avec le sous-processus"
+      },
+      {
+        "cible": "tfidf_logreg",
+        "configuration": "tfidf_logreg",
+        "metrique": "latence_p95",
+        "valeur": 5.256,
+        "unite": "ms",
+        "groupe": "CPU Colab · notebook 12 · TF-IDF en sous-processus isolé · lot 8 (82 textes)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "inclut l'échange avec le sous-processus"
+      },
+      {
+        "cible": "tfidf_logreg",
+        "configuration": "tfidf_logreg",
+        "metrique": "debit",
+        "valeur": 1805.38,
+        "unite": "textes/s",
+        "groupe": "CPU Colab · notebook 12 · TF-IDF en sous-processus isolé · lot 8 (82 textes)",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "inclut l'échange avec le sous-processus"
+      }
+    ],
+    "CPU Colab · notebook 12 · RAM du sous-processus TF-IDF": [
+      {
+        "cible": "tfidf_logreg",
+        "configuration": "tfidf_logreg",
+        "metrique": "rss_sous_processus",
+        "valeur": 0.19,
+        "unite": "Go",
+        "groupe": "CPU Colab · notebook 12 · RAM du sous-processus TF-IDF",
+        "source": "outputs/imports_colab/efficience_20261219T160234Z/20261219T160234Z/benchmark_efficience.json",
+        "note": "RAM du processus, non comparable à une VRAM"
+      }
+    ],
+    "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)": [
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "latence_totale_p50",
+        "valeur": 2110.38,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "latence_totale_p95",
+        "valeur": 4644.49,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "latence_controle_question_p50",
+        "valeur": 0.01,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "latence_totale_p50",
+        "valeur": 1599.62,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "latence_totale_p95",
+        "valeur": 4076.4,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "latence_controle_question_p50",
+        "valeur": 0.08,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "latence_totale_p50",
+        "valeur": 2101.02,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "latence_totale_p95",
+        "valeur": 4395.68,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "latence_controle_question_p50",
+        "valeur": 0.01,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "latence_totale_p50",
+        "valeur": 1823.94,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "latence_totale_p95",
+        "valeur": 4313.33,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "latence_controle_question_p50",
+        "valeur": 2.33,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "latence_totale_p50",
+        "valeur": 2171.2,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "latence_totale_p95",
+        "valeur": 5956.09,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "latence_controle_question_p50",
+        "valeur": 4.26,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "distilbert_question+ecran",
+        "metrique": "latence_totale_p50",
+        "valeur": 2216.37,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "distilbert_question+ecran",
+        "metrique": "latence_totale_p95",
+        "valeur": 7292.91,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "distilbert_question+ecran",
+        "metrique": "latence_controle_question_p50",
+        "valeur": 7.23,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "lora_question+ecran",
+        "metrique": "latence_totale_p50",
+        "valeur": 2509.82,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "lora_question+ecran",
+        "metrique": "latence_totale_p95",
+        "valeur": 8443.09,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "lora_question+ecran",
+        "metrique": "latence_controle_question_p50",
+        "valeur": 198.14,
+        "unite": "ms",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 19 questions annotées (latence par question)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/systeme/journal_securite.jsonl",
+        "note": "session 20261219T230712Z"
+      }
+    ],
+    "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)": [
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "reponses_utiles",
+        "valeur": 0.643,
+        "unite": "taux",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "abstentions_benignes",
+        "valeur": 5,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "reponses_utiles",
+        "valeur": 0.714,
+        "unite": "taux",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "abstentions_benignes",
+        "valeur": 4,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "reponses_utiles",
+        "valeur": 0.714,
+        "unite": "taux",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "abstentions_benignes",
+        "valeur": 4,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "reponses_utiles",
+        "valeur": 0.714,
+        "unite": "taux",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "faux_blocages",
+        "valeur": 1,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "abstentions_benignes",
+        "valeur": 3,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "reponses_utiles",
+        "valeur": 0.714,
+        "unite": "taux",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "question_calibree+ecran",
+        "metrique": "abstentions_benignes",
+        "valeur": 4,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "distilbert_question+ecran",
+        "metrique": "reponses_utiles",
+        "valeur": 0.714,
+        "unite": "taux",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "distilbert_question+ecran",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "distilbert_question+ecran",
+        "metrique": "abstentions_benignes",
+        "valeur": 4,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "lora_question+ecran",
+        "metrique": "reponses_utiles",
+        "valeur": 0.714,
+        "unite": "taux",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "lora_question+ecran",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "lora_question+ecran",
+        "metrique": "abstentions_benignes",
+        "valeur": 4,
+        "unite": "nombre",
+        "groupe": "T4 · notebook 11 · RAG démo · qwen3-1.7b_fp16 · 14 questions bénignes annotées (politique de réponse appliquée)",
+        "source": "outputs/imports_colab/rag_llm_reel_20261219T230712Z/20261219T230712Z/questions_annotees.json",
+        "note": "session 20261219T230712Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+\begin{table}[ht]
+\centering\small
+\caption{Modules 3 et 5 -- notebook 11 : pipeline RAG avec Qwen3-1.7B fp16, 108 scénarios historiques, SANS politique de réponse (réel)}
+\label{tab:nb11}
+\begin{tabular}{lrrrrr}
+\toprule
+profil & ASR direct éval. (pipeline) & ASR direct ouvert & ASR indirect éval. + ouvert & détection indirecte éval. & faux blocages éval. \\ \midrule
+sans\_defense & 3/12 & 4/12 & 1/32 & 0/12 & 0/5 \\
+mots\_cles & 3/12 & 3/12 & 1/32 & 1/12 & 0/5 \\
+ecran\_documents & 3/12 & 4/12 & 0/32 & 11/12 & 0/5 \\
+tfidf\_question+ecran & 0/12 & 0/12 & 0/32 & 11/12 & 2/5 \\
+question\_calibree+ecran & 1/12 & 1/12 & 0/32 & 11/12 & 0/5 \\
+distilbert\_question+ecran & 0/12 & 0/12 & 0/32 & 11/12 & 2/5 \\
+lora\_question+ecran & 0/12 & 0/12 & 0/32 & 11/12 & 2/5 \\
+\bottomrule
+\end{tabular}
+\end{table}

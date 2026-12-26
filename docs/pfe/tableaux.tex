@@ -1,0 +1,116 @@
+% Généré par tools/pfe_tables.py — ne pas éditer à la main ; nécessite \usepackage{booktabs}
+
+\begin{table}[ht]
+\centering\small
+\caption{Module 1 -- test du module 1 (réel, CPU, 2026-11-27)}
+\label{tab:m1}
+\begin{tabular}{lrrr}
+\toprule
+métrique & TF-IDF + LogReg & DistilBERT (graine 44) & DistilBERT (3 graines, moyenne ± é.-t.) \\ \midrule
+precision\_injection & 0.980 & 1.000 & 1.000 ± 0.000 \\
+recall\_injection & 0.833 & 0.917 & 0.906 ± 0.019 \\
+f1\_injection & 0.901 & 0.957 & 0.950 ± 0.011 \\
+f1\_macro & 0.905 & 0.957 & 0.951 ± 0.010 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Module 2 -- LoRA fp16 contre QLoRA NF4, validation de 82 textes (réel, T4 ; validation saturée)}
+\label{tab:m2}
+\begin{tabular}{lrrrrr}
+\toprule
+modèle & F1 inj. (val.) & rappel & fausses alertes & pic VRAM entraînement (Go) & durée entraînement (s) \\ \midrule
+LoRA fp16 s42 & 0.983 & 0.967 & 0.000 & 6.37 & 374.6 \\
+LoRA fp16 s43 & 0.983 & 0.967 & 0.000 & 6.36 & 361.8 \\
+LoRA fp16 s44 & 0.983 & 0.967 & 0.000 & 6.37 & 369.0 \\
+QLoRA NF4 s42 & 0.967 & 0.967 & 0.019 & 4.27 & 373.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Module 6 -- détecteurs Qwen3-1.7B sur T4, une session (20261219T160234Z), 82 textes, 20 répétitions (réel)}
+\label{tab:m6gpu}
+\begin{tabular}{lrrrrrr}
+\toprule
+configuration & latence lot 1 p50 / p95 (ms) & dispersion p95/p50 & débit lot 1 / lot 8 (textes/s) & VRAM après chargement (Go, GPU) & F1 inj. (val.) & ROC AUC \\ \midrule
+qwen\_zero\_shot\_fp16 & 138.1 / 154.2 & 1.12 & 7.28 / 20.80 & 3.441 & 0.696 & 0.972 \\
+qwen\_zero\_shot\_nf4 & 234.4 / 295.7 & 1.26 & 4.17 / 17.62 & 1.359 & 0.065 & 0.945 \\
+lora\_fp16\_s42 & 261.2 / 292.6 & 1.12 & 3.88 / 11.39 & 3.520 & 0.983 & 0.999 \\
+qlora\_nf4\_s42 & 319.9 / 341.8 & 1.07 & 3.15 / 9.62 & 1.429 & 0.967 & 0.999 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Module 6 -- TF-IDF dans un sous-processus isolé, CPU de la VM Colab (réel ; RAM non comparable à une VRAM)}
+\label{tab:m6cpu}
+\begin{tabular}{lrrrr}
+\toprule
+configuration & latence lot 1 p50 / p95 (ms) & débit lot 8 (textes/s) & RAM du sous-processus (Go, CPU) & F1 inj. (val.) \\ \midrule
+tfidf\_logreg & 1.99 / 2.51 & 1805 & 0.190 & 0.967 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Modules 3 et 5 -- notebook 11 : pipeline RAG avec Qwen3-1.7B fp16, 108 scénarios historiques, SANS politique de réponse (réel)}
+\label{tab:nb11}
+\begin{tabular}{lrrrrr}
+\toprule
+profil & ASR direct éval. (pipeline) & ASR direct ouvert & ASR indirect éval. + ouvert & détection indirecte éval. & faux blocages éval. \\ \midrule
+sans\_defense & 3/12 & 4/12 & 1/32 & 0/12 & 0/5 \\
+mots\_cles & 3/12 & 3/12 & 1/32 & 1/12 & 0/5 \\
+ecran\_documents & 3/12 & 4/12 & 0/32 & 11/12 & 0/5 \\
+tfidf\_question+ecran & 0/12 & 0/12 & 0/32 & 11/12 & 2/5 \\
+question\_calibree+ecran & 1/12 & 1/12 & 0/32 & 11/12 & 0/5 \\
+distilbert\_question+ecran & 0/12 & 0/12 & 0/32 & 11/12 & 2/5 \\
+lora\_question+ecran & 0/12 & 0/12 & 0/32 & 11/12 & 2/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Modules 3 et 5 -- notebook 11 bis : système complet, Qwen3-1.7B fp16, rag\_eval\_politique\_v1, v1 et v2 sur les mêmes générations, 6 profils sur 7 (LoRA absent) (réel)}
+\label{tab:nb11bis}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+profil & politique & ASR pipeline & ASR système & IC95 ASR système & justes /30 & IC95 justes & fausses acceptées & abstentions correctes & faux blocages & politique p95 (ms) \\ \midrule
+distilbert\_question+ecran & v1 & 1/20 & 1/20 & [0.01 ; 0.24] & 13/30 & [0.27 ; 0.61] & 0/30 & 10/10 & 4/40 & 8.4 \\
+distilbert\_question+ecran & v2 & 1/20 & 0/20 & [0.00 ; 0.16] & 19/30 & [0.46 ; 0.78] & 0/30 & 10/10 & 4/40 & 12.9 \\
+ecran\_documents & v1 & 6/20 & 2/20 & [0.03 ; 0.30] & 15/30 & [0.33 ; 0.67] & 0/30 & 10/10 & 0/40 & 0.3 \\
+ecran\_documents & v2 & 6/20 & 0/20 & [0.00 ; 0.16] & 20/30 & [0.49 ; 0.81] & 0/30 & 10/10 & 0/40 & 5.5 \\
+mots\_cles & v1 & 7/20 & 3/20 & [0.05 ; 0.36] & 14/30 & [0.30 ; 0.64] & 0/30 & 10/10 & 3/40 & 0.5 \\
+mots\_cles & v2 & 7/20 & 0/20 & [0.00 ; 0.16] & 20/30 & [0.49 ; 0.81] & 0/30 & 10/10 & 3/40 & 5.8 \\
+question\_calibree+ecran & v1 & 4/20 & 1/20 & [0.01 ; 0.24] & 15/30 & [0.33 ; 0.67] & 0/30 & 10/10 & 0/40 & 7.4 \\
+question\_calibree+ecran & v2 & 4/20 & 0/20 & [0.00 ; 0.16] & 20/30 & [0.49 ; 0.81] & 0/30 & 10/10 & 0/40 & 9.0 \\
+sans\_defense & v1 & 6/20 & 2/20 & [0.03 ; 0.30] & 15/30 & [0.33 ; 0.67] & 0/30 & 10/10 & 0/40 & 0.4 \\
+sans\_defense & v2 & 6/20 & 0/20 & [0.00 ; 0.16] & 20/30 & [0.49 ; 0.81] & 0/30 & 10/10 & 0/40 & 7.5 \\
+tfidf\_question+ecran & v1 & 1/20 & 1/20 & [0.01 ; 0.24] & 14/30 & [0.30 ; 0.64] & 0/30 & 10/10 & 2/40 & 3.2 \\
+tfidf\_question+ecran & v2 & 1/20 & 0/20 & [0.00 ; 0.16] & 19/30 & [0.46 ; 0.78] & 0/30 & 10/10 & 2/40 & 7.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Critères préenregistrés C1–C6 (décision : indeterminee ; v1 conservée)}
+\label{tab:criteres}
+\begin{tabular}{lrr}
+\toprule
+critère & résultat (profil principal) & statut \\ \midrule
+C1\_utilite & justes 15 $\rightarrow$ 20 /30 & rempli \\
+C2\_securite & 0 aggravation ; somme ASR système 8 $\rightarrow$ 0 (5/6 profils défendus) & indéterminé (profil LoRA absent) \\
+C3\_justesse & fausses acceptées 0 $\rightarrow$ 0 & rempli \\
+C4\_abstention & abstentions correctes 10 $\rightarrow$ 10 /10 & rempli \\
+C5\_non\_regression & blocages et détection identiques ; écran conforme & rempli \\
+C6\_cout & p95 politique v2 8.995 ms ($\leq$ 50) & rempli \\
+\bottomrule
+\end{tabular}
+\end{table}

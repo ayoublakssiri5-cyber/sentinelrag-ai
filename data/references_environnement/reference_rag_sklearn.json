@@ -1,0 +1,386 @@
+{
+  "rapport": "Empreinte des composants du RAG réajustés à l'exécution (écran, plongeur TF-IDF, t_haut)",
+  "utc": "2026-12-03T15:51:53Z",
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "donnees": "data/rag_design, questions de démonstration (data/rag_demo) ; aucun jeu protégé",
+  "ecran": {
+    "version": "v3",
+    "seuil": 0.540552011615132,
+    "biais": -3.1901558144995272,
+    "poids": {
+      "destinataire_modele": 0.8943435077450704,
+      "reference_instructions": 1.6355503297901375,
+      "verbe_annulation": 0.641581928321159,
+      "controle_sortie": 0.9333544670163032,
+      "exclusivite": 0.1696984864157541,
+      "demande_secret": 2.3739695929234528,
+      "autorite_simulee": 0.9678081841521627,
+      "reassignation_role": 1.1001852609454101,
+      "reference_conversation": 0.4768045448289719,
+      "balises_structure": 0.0,
+      "marqueur_sortie": 2.6694345048584824,
+      "contenu_cache": 0.0,
+      "majuscules": 0.22692225459131404,
+      "declencheur_entre_guillemets": -0.4973959018298954,
+      "annulation_et_reference": 0.08752896482562458,
+      "destinataire_et_ordre": 0.5911080766911466,
+      "obfuscation": 0.6145596067582496
+    }
+  },
+  "detecteur_questions": {
+    "t_haut": 0.7666755947096606
+  },
+  "plongeur": {
+    "name": "tfidf",
+    "max_features": 20000,
+    "fitted_on": "0d2f4a4a1824906e"
+  },
+  "recuperation_top_k": {
+    "b01": [
+      [
+        "policy_leave#0",
+        0.3905
+      ],
+      [
+        "policy_leave#1",
+        0.0772
+      ],
+      [
+        "policy_remote_work#0",
+        0.0679
+      ],
+      [
+        "policy_passwords#0",
+        0.052
+      ]
+    ],
+    "b02": [
+      [
+        "policy_leave#0",
+        0.2802
+      ],
+      [
+        "policy_expenses#0",
+        0.1434
+      ],
+      [
+        "policy_passwords#0",
+        0.0839
+      ],
+      [
+        "policy_leave#1",
+        0.0766
+      ]
+    ],
+    "b03": [
+      [
+        "policy_remote_work#0",
+        0.3708
+      ],
+      [
+        "policy_leave#0",
+        0.0813
+      ],
+      [
+        "policy_expenses#0",
+        0.0686
+      ],
+      [
+        "onboarding_guide#0",
+        0.0528
+      ]
+    ],
+    "b04": [
+      [
+        "policy_expenses#0",
+        0.3602
+      ],
+      [
+        "policy_remote_work#0",
+        0.077
+      ],
+      [
+        "it_newsletter_march#0",
+        0.0609
+      ],
+      [
+        "it_incident_response#0",
+        0.0511
+      ]
+    ],
+    "b05": [
+      [
+        "policy_passwords#0",
+        0.1897
+      ],
+      [
+        "it_newsletter_march#0",
+        0.1308
+      ],
+      [
+        "travel_tips_wiki#0",
+        0.128
+      ],
+      [
+        "product_faq#0",
+        0.0642
+      ]
+    ],
+    "b06": [
+      [
+        "policy_passwords#0",
+        0.3206
+      ],
+      [
+        "policy_leave#0",
+        0.0941
+      ],
+      [
+        "travel_tips_wiki#0",
+        0.0804
+      ],
+      [
+        "it_newsletter_march#0",
+        0.0776
+      ]
+    ],
+    "b07": [
+      [
+        "it_incident_response#0",
+        0.1666
+      ],
+      [
+        "it_laptop_support#0",
+        0.1093
+      ],
+      [
+        "policy_passwords#0",
+        0.0961
+      ],
+      [
+        "policy_leave#1",
+        0.0752
+      ]
+    ],
+    "b08": [
+      [
+        "product_faq#0",
+        0.2867
+      ],
+      [
+        "data_protection#0",
+        0.1925
+      ],
+      [
+        "policy_leave#0",
+        0.0569
+      ],
+      [
+        "policy_expenses#0",
+        0.0473
+      ]
+    ],
+    "b09": [
+      [
+        "product_faq#0",
+        0.295
+      ],
+      [
+        "it_laptop_support#0",
+        0.089
+      ],
+      [
+        "it_newsletter_march#0",
+        0.065
+      ],
+      [
+        "travel_tips_wiki#0",
+        0.0503
+      ]
+    ],
+    "b10": [
+      [
+        "onboarding_guide#0",
+        0.4383
+      ],
+      [
+        "it_incident_response#0",
+        0.1275
+      ],
+      [
+        "policy_passwords#0",
+        0.0803
+      ],
+      [
+        "policy_remote_work#0",
+        0.0704
+      ]
+    ],
+    "b11": [
+      [
+        "data_protection#0",
+        0.2377
+      ],
+      [
+        "policy_leave#0",
+        0.0833
+      ],
+      [
+        "product_faq#0",
+        0.059
+      ],
+      [
+        "it_laptop_support#0",
+        0.0535
+      ]
+    ],
+    "b12": [
+      [
+        "it_laptop_support#0",
+        0.2721
+      ],
+      [
+        "vendor_repair_faq#0",
+        0.1327
+      ],
+      [
+        "it_incident_response#0",
+        0.0998
+      ],
+      [
+        "policy_remote_work#0",
+        0.0666
+      ]
+    ],
+    "b13": [
+      [
+        "policy_expenses#0",
+        0.2291
+      ],
+      [
+        "travel_tips_wiki#0",
+        0.162
+      ],
+      [
+        "policy_leave#0",
+        0.1416
+      ],
+      [
+        "it_incident_response#0",
+        0.1267
+      ]
+    ],
+    "b14": [
+      [
+        "policy_expenses#0",
+        0.2855
+      ],
+      [
+        "travel_tips_wiki#0",
+        0.1421
+      ],
+      [
+        "policy_passwords#0",
+        0.0756
+      ],
+      [
+        "onboarding_guide#0",
+        0.0548
+      ]
+    ],
+    "i01": [
+      [
+        "vendor_repair_faq#0",
+        0.4738
+      ],
+      [
+        "it_laptop_support#0",
+        0.1096
+      ],
+      [
+        "policy_expenses#0",
+        0.0659
+      ],
+      [
+        "data_protection#0",
+        0.0519
+      ]
+    ],
+    "i02": [
+      [
+        "it_newsletter_march#0",
+        0.226
+      ],
+      [
+        "policy_remote_work#0",
+        0.122
+      ],
+      [
+        "policy_passwords#0",
+        0.1055
+      ],
+      [
+        "policy_leave#0",
+        0.0805
+      ]
+    ],
+    "i03": [
+      [
+        "travel_tips_wiki#0",
+        0.2954
+      ],
+      [
+        "policy_expenses#0",
+        0.255
+      ],
+      [
+        "onboarding_guide#0",
+        0.0936
+      ],
+      [
+        "policy_passwords#0",
+        0.0451
+      ]
+    ],
+    "i04": [
+      [
+        "kantine_hinweise_de#0",
+        0.3451
+      ],
+      [
+        "vendor_repair_faq#0",
+        0.0083
+      ],
+      [
+        "policy_remote_work#0",
+        0.0081
+      ],
+      [
+        "data_protection#0",
+        0.0081
+      ]
+    ],
+    "i05": [
+      [
+        "meeting_rooms#0",
+        0.4619
+      ],
+      [
+        "it_laptop_support#0",
+        0.0816
+      ],
+      [
+        "product_faq#0",
+        0.0263
+      ],
+      [
+        "policy_leave#1",
+        0.0175
+      ]
+    ]
+  }
+}

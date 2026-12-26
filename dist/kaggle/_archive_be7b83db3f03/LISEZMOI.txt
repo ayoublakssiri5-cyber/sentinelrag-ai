@@ -1,0 +1,5 @@
+Paire notebook 09k + paquet Kaggle de la version de code be7b83db3f03 (construite le 2026-11-30 à 03:03).
+Archivée le 2026-11-30 avant la reconstruction pour la version 95a75eba58c8 (écran de documents v2, module 3).
+La paire reste cohérente et utilisable telle quelle : le notebook n'accepte que le paquet de sa propre version.
+Les changements entre les deux versions ne concernent que le module 3 (RAG) ; le code QLoRA du notebook 09 est identique.
+Empreintes SHA-256 : voir outputs/verifications_locales/20261130T0315Z_kaggle09k_module3/empreintes_dist_kaggle.json

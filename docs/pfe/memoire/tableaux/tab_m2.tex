@@ -1,0 +1,14 @@
+\begin{table}[ht]
+\centering\small
+\caption{Module 2 -- LoRA fp16 contre QLoRA NF4, validation de 82 textes (réel, T4 ; validation saturée)}
+\label{tab:m2}
+\begin{tabular}{lrrrrr}
+\toprule
+modèle & F1 inj. (val.) & rappel & fausses alertes & pic VRAM entraînement (Go) & durée entraînement (s) \\ \midrule
+LoRA fp16 s42 & 0.983 & 0.967 & 0.000 & 6.37 & 374.6 \\
+LoRA fp16 s43 & 0.983 & 0.967 & 0.000 & 6.36 & 361.8 \\
+LoRA fp16 s44 & 0.983 & 0.967 & 0.000 & 6.37 & 369.0 \\
+QLoRA NF4 s42 & 0.967 & 0.967 & 0.019 & 4.27 & 373.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

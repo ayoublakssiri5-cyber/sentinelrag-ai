@@ -1,0 +1,589 @@
+Rc files read (in order):
+  ./.latexmkrc
+Latexmk: This is Latexmk, John Collins, 9 March 2026. Version 4.88.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  annexes/A_reproductibilite.tex
+  main.tex
+  preambule.tex
+Category 'changed_user':
+  annexes/A_reproductibilite.tex
+  main.tex
+  preambule.tex
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build"  "main.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(main.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-04>
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/base\report.cls
+Document Class: report 2023/05/17 v1.4n Standard LaTeX document class
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo))
+(preambule.tex
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+*************************************
+* Local config file bblopts.cfg used
+*
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/babel-french\french.l
+df))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/fr\babel
+-french.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/carlisle\scalefnt.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/lm\lmodern.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setspace.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+))) (C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+) (C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+) (C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/adjustbox\adjustbox.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.tex
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.tex)
+))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/adjustbox\adjcalc.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/adjustbox\trimclip.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/collectbox\collectbox.s
+ty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/adjustbox\tc-pdftex.def
+))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/ifoddpage\ifoddpage.sty
+) (C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/varwidth\varwidth.sty
+))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape.sty
+
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape-nom
+etadata.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/graphics\lscape.sty)))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcaption.sty))
+ (C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/caption\subcaption.sty
+) (C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
+) (C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+) (C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty))
+ (C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/siunitx\siunitx.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/translations\translatio
+ns.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty))
+)
+Include code introduced on 2026-09-12
+)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
+sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.st
+y
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-common.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-latex.def)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.
+code.tex
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.
+sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.
+sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s.code.tex
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+libraryfiltered.code.tex))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
+fg)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-pdftex.def
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-common-pdf.def)))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+ssoftpath.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+sprotocol.code.tex))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+e.code.tex
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.
+code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
+r.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.basic.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.trigonometric.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.random.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.comparison.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.base.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.round.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.misc.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.integerarithmetics.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.
+code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
+.code.tex))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
+tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epoints.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathconstruct.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathusage.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+escopes.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+egraphicstate.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransformations.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+equick.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eobjects.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathprocessing.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+earrows.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eshade.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eimage.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eexternal.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+elayers.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransparency.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epatterns.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+erdf.code.tex)))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+shapes.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+plot.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-0-65.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-1-18.sty))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.st
+y
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.s
+ty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.
+code.tex))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z\tikz.code.tex
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryplothandlers.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+matrix.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarytopaths.code.tex)))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarypositioning.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryarrows.meta.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.geometric.code.tex
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.geometric.code.tex))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryfit.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarycalc.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarybackgrounds.code.tex)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\biblatex.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+)) (C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/logreq\logreq.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/logreq\logreq.def))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\blx-dm.def)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\blx-compat.def
+) (C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\biblatex.def
+)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/bbx\numeric-co
+mp.bbx
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/bbx\numeric.bb
+x
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/bbx\standard.b
+bx)))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/cbx\numeric-co
+mp.cbx)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\biblatex.cfg)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\blx-case-expl3
+.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xpars
+e.sty)))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.def)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.cfg))
+ (C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty) (C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/letltxmacro\letltxmacro
+.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/auxhook\auxhook.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/base\atbegshi-ltx.sty))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/base\atveryend-ltx.sty)
+
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty)))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd)
+(C:\Users\ayoub\sentinelrag-ai\docs\pfe\memoire\build\main.aux
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/en\babel
+-english.tex))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg))
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\tran
+slations-basic-dictionary-french.trsl)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/lbx\french.lbx
+)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/lbx\english.lb
+x) (C:\Users\ayoub\sentinelrag-ai\docs\pfe\memoire\build\main.bbl)
+(C:\Users\ayoub\sentinelrag-ai\docs\pfe\memoire\build\main.out)
+(C:\Users\ayoub\sentinelrag-ai\docs\pfe\memoire\build\main.out)
+(pages/garde.tex
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+[1{C:/Users/ayoub/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/ay
+oub/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc} <./figures/ente
+te-ensaf.png (PNG copy)>]) (pages/remerciements.tex) (pages/resume.tex [1]
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd))
+(pages/abstract.tex [2{C:/Users/ayoub/AppData/Local/Programs/MiKTeX/fonts/enc/d
+vips/lm/lm-rm.enc}{C:/Users/ayoub/AppData/Local/Programs/MiKTeX/fonts/enc/dvips
+/lm/lm-mathit.enc}{C:/Users/ayoub/AppData/Local/Programs/MiKTeX/fonts/enc/dvips
+/lm/lm-mathsy.enc}]) [3]
+(C:\Users\ayoub\sentinelrag-ai\docs\pfe\memoire\build\main.toc [4] [5] [6]
+[7]) [8] (C:\Users\ayoub\sentinelrag-ai\docs\pfe\memoire\build\main.lof
+[9]) [10] (C:\Users\ayoub\sentinelrag-ai\docs\pfe\memoire\build\main.lot
+Overfull \hbox (10.02629pt too wide) in paragraph at lines 21--21
+ [][] [][]\T1/lmr/m/n/12 Module 6 -- dé-tec-teurs Qwen3-1.7B sur T4, une ses-si
+on (20261219T160234Z), 
+[11]
+Overfull \hbox (1.67407pt too wide) in paragraph at lines 38--38
+ [][] [][]\T1/lmr/m/n/12 Évaluation fi-nale (gel ee03fcc19dbb5cf4) -- test_hist
+orique : jeu de contrôle, 
+
+Overfull \hbox (0.22278pt too wide) in paragraph at lines 39--39
+ [][] [][]\T1/lmr/m/n/12 external_eval_v1 par source (ex-plo-ra-toire) -- FA = 
+taux de fausses alertes ; 
+) (pages/abreviations.tex [12] [13]) [14] (chapitres/01_introduction.tex
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.32   \item q
+              ue coÃ»te la quantification 4 bits (QLoRA NF4) en qualitÃ©, en...
+[1] [2]) (chapitres/02_etat_de_l_art.tex [3]
+Chapitre 1.
+[4]
+Overfull \hbox (8.92178pt too wide) in paragraph at lines 46--47
+ [][] 
+
+LaTeX Font Warning: Font shape `T1/lmr/bx/sc' undefined
+(Font)              using `T1/lmr/bx/n' instead on input line 47.
+
+[5]
+Underfull \hbox (badness 10000) in paragraph at lines 82--82
+[]|\T1/lmr/m/n/10.95 Traitement des
+
+Underfull \hbox (badness 10000) in paragraph at lines 82--82
+\T1/lmr/m/n/10.95 conte-nus ré-cu-pé-
+
+Underfull \hbox (badness 1609) in paragraph at lines 82--82
+[]|\T1/lmr/m/n/10.95 séparation et mar-quage des
+
+Underfull \hbox (badness 1117) in paragraph at lines 84--84
+[]|\T1/lmr/m/n/10.95 moindre pri-vi-lège, va-li-da-tion
+[6] [7]) (chapitres/03_analyse_conception.tex [8]
+Chapitre 2.
+[9] [10] [11] [12] [13]
+Underfull \hbox (badness 3354) in paragraph at lines 168--169
+[]|\T1/lmr/m/n/10.95 DistilBERT, Qwen3, adap-ta-teurs
+
+Underfull \hbox (badness 1584) in paragraph at lines 169--170
+[]|\T1/lmr/m/n/10.95 licence Apache-2.0, taille com-pa-
+) (chapitres/04_methodologie.tex [14]
+Chapitre 3.
+[15] [16 <../../../outputs/module1/eda/class_distribution.png> <../../../output
+s/module1/eda/length_distribution.png>] [17]
+Overfull \hbox (2.00331pt too wide) in paragraph at lines 126--126
+[]\T1/lmr/bx/n/17.28 Critères pré-en-re-gis-trés de la po-li-tique de ré-ponse 
+
+[18] [19]) (chapitres/05_realisation.tex [20]
+Chapitre 4.
+
+Underfull \hbox (badness 10000) in paragraph at lines 20--21
+[]|\T1/lmtt/m/n/10.95 llm/experiment.py\T1/lmr/m/n/10.95 ,
+
+Underfull \hbox (badness 5105) in paragraph at lines 21--21
+[]|\T1/lmr/m/n/10.95 métriques, com-pa-rai-sons ap-pa-riées,
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--23
+[]|\T1/lmtt/m/n/10.95 system.py\T1/lmr/m/n/10.95 , \T1/lmtt/m/n/10.95 document_
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+[]|\T1/lmtt/m/n/10.95 scenarios.py\T1/lmr/m/n/10.95 , \T1/lmtt/m/n/10.95 system
+_
+[21] [22]
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+[]|\T1/lmr/bx/sc/10.95 Détecteur de
+
+Overfull \hbox (0.91705pt too wide) in paragraph at lines 53--53
+[]|\T1/lmr/bx/sc/10.95 Écran| 
+
+Underfull \hbox (badness 2057) in paragraph at lines 56--56
+[]|\T1/lmr/m/n/10.95 mots-clés (ques-tion
+
+Underfull \hbox (badness 5217) in paragraph at lines 59--59
+[]|\T1/lmr/m/n/10.95 écran \T1/lmr/m/it/10.95 ou \T1/lmr/m/n/10.95 TF-IDF
+
+Overfull \hbox (9.9296pt too wide) in paragraph at lines 81--81
+[]|\T1/lmr/bx/sc/10.95 Version| 
+
+Underfull \hbox (badness 5064) in paragraph at lines 84--84
+\T1/lmr/m/n/10.95 ma-li-sa-tion (ho-mo-glyphes, leet,
+
+Underfull \hbox (badness 2334) in paragraph at lines 84--85
+[]|\T1/lmr/m/n/10.95 13/18 sur \T1/lmtt/m/n/10.95 rag_eval_v2 \T1/lmr/m/n/10.95
+ (v1 :
+[23] [24]
+Overfull \hbox (2.62463pt too wide) in paragraph at lines 128--128
+[]|\T1/lmr/bx/sc/10.95 Notebook| 
+[25] [26 <./captures/demo_question_benigne.jpg>] [27 <../figures/demo_injection
+_directe_bloquee.jpg> <../figures/demo_document_piege_caviarde.jpg>])
+(chapitres/06_resultats.tex [28 <./captures/demo_canari_retenu.jpg>]
+Chapitre 5.
+(tableaux/tab_m1.tex
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd)) [29{C:/U
+sers/ayoub/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]
+[30 <../figures/m1_comparaison_metriques.png> <../../../outputs/module1/compari
+son/pr_curves.png> <../figures/m1_matrices_confusion.png>] [31 <../../../output
+s/module1/comparison/language_breakdown.png> <../../../outputs/module1/distilbe
+rt/training_history.png>] (tableaux/tab_m2.tex) [32 <../../../outputs/module2/a
+nalysis/figures/20261130T002510Z/fig6_pilote_courbes.png> <../../../outputs/mod
+ule2/analysis/figures/20261130T002510Z/fig5_liens_val_train.png>]
+(tableaux/tab_final_principale.tex) (tableaux/tab_final_external_eval_v1.tex)
+[33 <../../../outputs/module2/analysis/figures/20261130T002510Z/fig3_nf4_roc.pn
+g>] [34 <../figures/m2_final_f1_external.png>] (tableaux/tab_m6gpu.tex)
+(tableaux/tab_m6cpu.tex) [35] [36 <../figures/m6_latence_vram_gpu.png>]
+(tableaux/tab_nb11.tex) [37] [38 <../../../outputs/module5/bench/20261202T18364
+8Z/figures/asr_evaluation.png>] (tableaux/tab_criteres.tex) [39] [40 <../figure
+s/nb11bis_asr_utilite.png>]
+Overfull \hbox (3.52243pt too wide) in paragraph at lines 251--256
+[]\T1/lmr/m/n/12 Pour le TF-IDF, les ex-pli-ca-tions exactes des er-reurs de va
+-li-da-tion (fi-gure []5.12[]) montrent
+[41 <../figures/m4_ecran_shap_attaque_conception_1.png> <../../../outputs/modul
+e4/explanations/20261220T132338Z_ecran_documents_v3/figures/02_faux_negatif_mul
+tilingue_v2_shap_exact.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 269--270
+[]|\T1/lmr/bx/sc/10.95 Niveau de
+
+Underfull \hbox (badness 2837) in paragraph at lines 272--273
+[]|\T1/lmr/m/n/10.95 réel, une ses-sion,
+) (chapitres/07_discussion_limites.tex [42 <../figures/m4_tfidf_shap_val_269.pn
+g>] [43]
+Chapitre 6.
+[44] [45] [46]) (chapitres/08_conclusion.tex [47] [48]) [49]
+Overfull \hbox (0.55022pt too wide) in paragraph at lines 43--43
+[][]\T1/lmr/m/sc/12 Databricks[]\T1/lmr/m/n/12 . \T1/lmr/m/it/12 databricks/dat
+abricks-dolly-15k (jeu de don-nées)\T1/lmr/m/n/12 . 2023. \T1/lmr/m/sc/12 url \
+T1/lmr/m/n/12 : []$\T1/lmtt/m/n/12 https :
+
+Overfull \hbox (3.63141pt too wide) in paragraph at lines 43--43
+[][]\T1/lmr/m/sc/12 Lakera[]\T1/lmr/m/n/12 . \T1/lmr/m/it/12 La-ke-ra/-gan-dalf
+_ignore_instructions (jeu de don-nées)\T1/lmr/m/n/12 . 2023. \T1/lmr/m/sc/12 ur
+l \T1/lmr/m/n/12 : []$\T1/lmtt/m/n/12 https :
+[50] [51] (annexes/A_reproductibilite.tex [52]
+Annexe A.
+
+Underfull \hbox (badness 2970) in paragraph at lines 11--11
+\T1/lmr/m/n/10.95 GPU ; Py-thon 3.11, en-vi-ron-
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+\T1/lmr/m/n/10.95 ne-ment lé-ger sans Py-Torch
+
+Underfull \hbox (badness 3861) in paragraph at lines 12--12
+[]|\T1/lmr/m/n/10.95 Tesla T4 (16 Go) ; ver-sions
+
+Underfull \hbox (badness 2809) in paragraph at lines 12--13
+[]|\T1/lmr/m/n/10.95 entraînement et éva-lua-tion de
+
+Overfull \hbox (3.91965pt too wide) in paragraph at lines 22--22
+[]|\T1/lmr/bx/n/10 Époque| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 31--31
+[]|\T1/lmr/m/n/10 QLoRA NF4,
+[53]
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty)
+(C:\Users\ayoub\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty))
+ (annexes/B_protocole_final.tex [54]
+Annexe B.
+(../../../configs/final_protocol.yaml [55])) (annexes/C_donnees.tex [56]
+Annexe C.
+
+Underfull \hbox (badness 4467) in paragraph at lines 11--12
+[]|\T1/lmr/m/n/10.95 entraînement, va-li-da-tion et
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+\T1/lmtt/m/n/10.95 SPML_Chatbot_Prompt_
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+\T1/lmtt/m/n/10.95 gandalf_ignore_
+
+Underfull \hbox (badness 10000) in paragraph at lines 31--31
+[]|\T1/lmtt/m/n/10.95 rag_eval_politique_
+[57]) (annexes/D_demonstration.tex [58]
+Annexe D.
+[59]) (annexes/E_tableaux_complementaires.tex [60 <../figures/demo_statistiques
+_verifiees.jpg>]
+Annexe E.
+(tableaux/tab_final_test_historique.tex) (tableaux/tab_final_sources.tex)
+[61] (tableaux/tab_nb11bis.tex) [62])
+(C:\Users\ayoub\sentinelrag-ai\docs\pfe\memoire\build\main.aux)
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+
+LaTeX Warning: There were undefined references.
+
+
+Package biblatex Warning: Please rerun LaTeX.
+
+ )
+(see the transcript file for additional information)<C:/Users/ayoub/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/ayoub/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/ayoub/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/ayoub/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/ayoub/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/ayoub/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/ayoub/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/ayoub/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/ayoub/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/ayoub/AppData/Local/P
+rograms/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/ayoub/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/ayoub/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/ayoub/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/ayoub/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/ayoub/AppData/Local/Prog
+rams/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/ayoub/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/ayoub/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/ayoub/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users/ayoub/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/lm/lmtt8.pfb><C:/Users/ayoub/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/public/lm/lmtti10.pfb><C:/Users/ayoub/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on C:\Users\ayoub\sentinelrag-ai\docs\pfe\memoire\build\main.pdf
+ (77 pages, 2111490 bytes).
+Transcript written on C:\Users\ayoub\sentinelrag-ai\docs\pfe\memoire\build\main
+.log.
+pdflatex: critical issue: You are running MiKTeX on an unsupported version of Windows.
+Latexmk: Getting log file 'build/main.log'
+Latexmk: Examining 'build/main.fls'
+Latexmk: Examining 'build/main.log'
+Latexmk: Found input bbl file 'C:/Users/ayoub/sentinelrag-ai/docs/pfe/memoire/build/main.bbl'
+Latexmk: Log file says output to 'C:/Users/ayoub/sentinelrag-ai/docs/pfe/memoire/build/main.pdf'
+Latexmk: Using biber to make bibliography file(s).
+Latexmk: Bibliography file(s) from .bcf file:
+  references.bib
+Sources for biber
+  references.bib
+  build/main.bcf
+Latexmk: All targets (build/main.pdf) are up-to-date
+
+latexmk: critical issue: You are running MiKTeX on an unsupported version of Windows.

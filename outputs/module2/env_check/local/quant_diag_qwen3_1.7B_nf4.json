@@ -1,0 +1,16 @@
+{
+  "nf4": {
+    "nonfinite_logprobs": 0,
+    "score_formula_check_max_diff": 7.940933880509066e-23,
+    "batch_vs_single_max_abs_diff": 3.814697265625e-05,
+    "valid_mass_min": 0.9377954220228029,
+    "accuracy_on_these_16": 0.5625,
+    "frac_pred_injection": 0.0625,
+    "mean_score_true_injection": 0.11638573219665434,
+    "mean_score_true_benign": 9.01731871692045e-12,
+    "param_dtypes": {
+      "torch.float32": 311288832,
+      "torch.uint8": 704643072
+    }
+  }
+}

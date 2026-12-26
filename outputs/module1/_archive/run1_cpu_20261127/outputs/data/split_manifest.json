@@ -1,0 +1,35 @@
+{
+  "raw_train_rows": 546,
+  "raw_test_rows": 116,
+  "train_rows_removed_overlap_with_test": 0,
+  "train_rows_removed_label_conflict": 0,
+  "train_rows_removed_duplicates": 0,
+  "train_rows": 464,
+  "train_label_counts": {
+    "0": 291,
+    "1": 173
+  },
+  "train_fingerprint": "dc836d27fefce346",
+  "val_rows": 82,
+  "val_label_counts": {
+    "0": 52,
+    "1": 30
+  },
+  "val_fingerprint": "20bd081476934e6e",
+  "test_rows": 116,
+  "test_label_counts": {
+    "0": 56,
+    "1": 60
+  },
+  "test_fingerprint": "605f01d2db409fdb",
+  "test_near_duplicates_of_train": 3,
+  "near_dup_threshold": 0.9,
+  "validation_size": 0.15,
+  "seed": 42,
+  "leakage_checks": "passed",
+  "dataset": {
+    "name": "deepset/prompt-injections",
+    "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+    "load_method": "datasets-server"
+  }
+}

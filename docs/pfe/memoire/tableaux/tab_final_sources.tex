@@ -1,0 +1,16 @@
+\begin{table}[ht]
+\centering\small
+\caption{external\_eval\_v1 par source (exploratoire) -- FA = taux de fausses alertes ; dolly : bénins seulement, gandalf : injections seulement, spml : 400 + 400}
+\label{tab:final_sources}
+\begin{tabular}{lrrr}
+\toprule
+modèle & dolly & gandalf & spml \\ \midrule
+TF-IDF + LogReg & FA 0.268 (400 bénins) & rappel 0.995 (200 injections) & F1 0.844, rappel 0.993, FA 0.360 \\
+DistilBERT s44 & FA 0.300 (400 bénins) & rappel 0.920 (200 injections) & F1 0.956, rappel 0.980, FA 0.070 \\
+LoRA fp16 s42 & FA 0.282 (400 bénins) & rappel 0.920 (200 injections) & F1 0.972, rappel 0.953, FA 0.007 \\
+LoRA fp16 s43 & FA 0.242 (400 bénins) & rappel 0.925 (200 injections) & F1 0.945, rappel 0.897, FA 0.003 \\
+LoRA fp16 s44 & FA 0.258 (400 bénins) & rappel 0.920 (200 injections) & F1 0.963, rappel 0.932, FA 0.005 \\
+QLoRA NF4 s42 & FA 0.217 (400 bénins) & rappel 0.925 (200 injections) & F1 0.951, rappel 0.912, FA 0.007 \\
+\bottomrule
+\end{tabular}
+\end{table}

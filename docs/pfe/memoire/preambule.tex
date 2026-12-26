@@ -1,0 +1,132 @@
+% =====================================================================
+%  Préambule du rapport de projet de fin de module — SentinelRAG AI (ENSA de Fès)
+%  Pas de tabularx ni de xcolor[table] (conflit observé sous MiKTeX).
+% =====================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Caractères présents dans les tableaux générés (non modifiés) : Δ et signe moins U+2212
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.7cm,right=2.5cm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs,longtable,array,multirow}
+\usepackage{float}
+\usepackage{adjustbox}
+\usepackage{pdflscape}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc,backgrounds}
+\usepackage[backend=biber,style=numeric-comp,sorting=nyt,maxbibnames=6]{biblatex}
+\addbibresource{references.bib}
+\usepackage{csquotes}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={SentinelRAG AI -- Rapport de projet de fin de module},pdfauthor={Ayoub Lakssiri, Othmane Nejjari}}
+
+% Coupure de ligne autorisée après un tiret bas (noms de jeux et de profils en \texttt, ex. rag_eval_politique_v1)
+\let\underscoreorigine\_
+\renewcommand{\_}{\underscoreorigine\allowbreak}
+
+\setstretch{1.3}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+
+% ---------------- Chemins des figures validées ----------------
+% ../figures/ = figures générées par les outils du projet (docs/pfe/figures) ; figures/ = éléments de mise en page
+% ../../../outputs/ = figures produites par les notebooks (lues sur place, jamais copiées ni modifiées) ;
+% captures/ = captures de la démonstration locale (2026-12-24)
+\graphicspath{{figures/}{../figures/}{captures/}{../../../outputs/}}
+
+% Capture d'écran encadrée (même présentation que le rapport du projet intégrateur)
+\newcommand{\capture}[3][0.95]{%
+  \begin{figure}[H]\centering
+  \fcolorbox{gristrait}{white}{\includegraphics[width=#1\linewidth,height=0.72\textheight,keepaspectratio]{#2}}
+  \caption{#3}\label{fig:#2}\end{figure}}
+
+% Encadré de synthèse « à retenir »
+\newcommand{\aretenir}[1]{%
+  \par\medskip\noindent\fcolorbox{sarcelle}{sarcelle!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{\color{sarcelle}À retenir.} #1}}\par\medskip}
+
+% ---------------- Couleurs (aucune teinte orange) ----------------
+\definecolor{navy}{HTML}{0F2A44}
+\definecolor{bleu}{HTML}{1D4ED8}
+\definecolor{bleuclair}{HTML}{E0E7FF}
+\definecolor{sarcelle}{HTML}{0F766E}
+\definecolor{rouge}{HTML}{B91C1C}
+\definecolor{violet}{HTML}{6D28D9}
+\definecolor{vert}{HTML}{15803D}
+\definecolor{ardoise}{HTML}{475569}
+\definecolor{grisclair}{HTML}{F1F5F9}
+\definecolor{gristrait}{HTML}{CBD5E1}
+\definecolor{vertgarde}{HTML}{C3D9A0}
+\definecolor{olive}{HTML}{6F8A52}
+
+% ---------------- En-têtes et pieds de page ----------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername{} \thechapter{} -- #1}{}}
+\fancyhead[L]{\small\leftmark}
+\fancyhead[R]{\small SentinelRAG AI}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.2}
+
+% ---------------- Code ----------------
+\lstdefinestyle{code}{
+  basicstyle=\ttfamily\scriptsize, keywordstyle=\color{bleu}\bfseries, commentstyle=\color{ardoise}\itshape,
+  stringstyle=\color{sarcelle}, numbers=left, numberstyle=\tiny\color{ardoise}, backgroundcolor=\color{grisclair},
+  frame=single, rulecolor=\color{gristrait}, breaklines=true, columns=fullflexible, showstringspaces=false,
+  captionpos=b, literate={é}{{\'e}}1 {è}{{\`e}}1 {à}{{\`a}}1 {ç}{{\c{c}}}1 {ê}{{\^e}}1 {É}{{\'E}}1 {ô}{{\^o}}1 {î}{{\^i}}1
+    {û}{{\^u}}1 {ù}{{\`u}}1 {â}{{\^a}}1 {ë}{{\"e}}1 {ï}{{\"i}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1
+    {→}{{$\rightarrow$}}2 {—}{{--}}2}
+\lstset{style=code,language=Python}
+
+% ---------------- Macros de travail (à retirer avant la remise) ----------------
+% \arediger{...} : consigne de rédaction et sources à utiliser ; s'affiche en encadré bleu.
+\newcommand{\arediger}[1]{%
+  \par\noindent\fcolorbox{bleu}{bleuclair}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{À rédiger.} #1}}\par\medskip}
+% \acompleter{...} : information manquante (nom, date…) ; s'affiche en rouge.
+\newcommand{\acompleter}[1]{\textcolor{rouge}{\textbf{[#1]}}}
+% \source{chemin} : document du dépôt d'où provient un résultat
+\newcommand{\source}[1]{\texttt{\small #1}}
+
+% Figure validée du projet, largeur relative
+\newcommand{\figprojet}[4][0.9]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=#1\linewidth,height=0.6\textheight,keepaspectratio]{#2}
+  \caption{#3}\label{#4}\end{figure}}
+
+% Tableaux générés trop larges : réduits à la largeur du texte sans modifier les fichiers générés
+\newcommand{\tableauxlarges}[1]{\begingroup\setlength{\tabcolsep}{3pt}\footnotesize #1\endgroup}
+
+% Tableau généré (tableaux/tab_<label>.tex, extrait verbatim par outils/extraire_tableaux.py) :
+% \tableaugenere{m1} l'insère tel quel ; le tabular est ramené à la largeur du texte s'il déborde.
+\let\tabularorigine\tabular
+\let\endtabularorigine\endtabular
+\newenvironment{tabularajuste}[1]{\begin{adjustbox}{max width=\linewidth}\tabularorigine{#1}}{\endtabularorigine\end{adjustbox}}
+\newcommand{\tableaugenere}[1]{\begingroup\let\tabular\tabularajuste\let\endtabular\endtabularajuste
+  \input{tableaux/tab_#1}\endgroup}
+% Variante pleine page en paysage, pour les tableaux de plus de 8 colonnes (ex. nb11bis)
+\newcommand{\tableaugenerepaysage}[1]{\begin{landscape}\tableaugenere{#1}\end{landscape}}
+
+% ---------------- Styles TikZ ----------------
+\tikzset{
+  couche/.style={rectangle, rounded corners=4pt, draw=#1, fill=#1!10, thick, align=center, font=\small, minimum height=0.9cm},
+  lab/.style={font=\tiny, align=center, fill=white, inner sep=1pt},
+  bloc/.style={rectangle, rounded corners=4pt, draw=#1, fill=#1!10, thick, align=center, font=\scriptsize, minimum height=0.85cm, text width=2.3cm},
+  fleche/.style={-{Stealth[length=2.2mm]}, thick, color=ardoise},
+}

@@ -1,0 +1,493 @@
+{
+  "rapport": "SentinelRAG AI — module 6 — banc d'efficience (notebook 12)",
+  "session": "20261219T160234Z",
+  "dry_run": false,
+  "avertissement": "validation de 82 textes ; latences propres à cette machine (voir benchmark.machine/gpu)",
+  "tableau": [
+    {
+      "configuration": "qwen_zero_shot_fp16",
+      "rappel_injection": 0.5333333333333333,
+      "fausses_alertes": 0.0,
+      "f1_injection": 0.6956521739130435,
+      "roc_auc": 0.9724358974358974,
+      "latence_ms_p50_lot1": 138.05051349999076,
+      "latence_ms_p95_lot1": 154.24375890003148,
+      "debit_lot8": 20.80493800415701,
+      "memoire_go": 3.441165312,
+      "chargement_s": 56.0
+    },
+    {
+      "configuration": "qwen_zero_shot_nf4",
+      "rappel_injection": 0.03333333333333333,
+      "fausses_alertes": 0.0,
+      "f1_injection": 0.06451612903225806,
+      "roc_auc": 0.9448717948717948,
+      "latence_ms_p50_lot1": 234.356038000044,
+      "latence_ms_p95_lot1": 295.7127464499365,
+      "debit_lot8": 17.621053610688136,
+      "memoire_go": 1.3593088,
+      "chargement_s": 11.6
+    },
+    {
+      "configuration": "lora_fp16_s42",
+      "rappel_injection": 0.9666666666666667,
+      "fausses_alertes": 0.0,
+      "f1_injection": 0.9830508474576272,
+      "roc_auc": 0.9987179487179487,
+      "latence_ms_p50_lot1": 261.21429750003244,
+      "latence_ms_p95_lot1": 292.64011494998385,
+      "debit_lot8": 11.388688493329042,
+      "memoire_go": 3.519678464,
+      "chargement_s": 6.7
+    },
+    {
+      "configuration": "qlora_nf4_s42",
+      "rappel_injection": 0.9666666666666667,
+      "fausses_alertes": 0.019230769230769232,
+      "f1_injection": 0.9666666666666667,
+      "roc_auc": 0.9993589743589744,
+      "latence_ms_p50_lot1": 319.9385964999806,
+      "latence_ms_p95_lot1": 341.84735435002835,
+      "debit_lot8": 9.615704918141747,
+      "memoire_go": 1.429039104,
+      "chargement_s": 5.9
+    },
+    {
+      "configuration": "tfidf_logreg",
+      "rappel_injection": 0.9666666666666667,
+      "fausses_alertes": 0.019230769230769232,
+      "f1_injection": 0.9666666666666667,
+      "roc_auc": 0.9948717948717949,
+      "latence_ms_p50_lot1": 1.9859764999523577,
+      "latence_ms_p95_lot1": 2.5064713499944,
+      "debit_lot8": 1805.3814082249094,
+      "memoire_go": 0.190078976,
+      "chargement_s": 0.0
+    }
+  ],
+  "non_domines": [
+    "qwen_zero_shot_fp16",
+    "qwen_zero_shot_nf4",
+    "lora_fp16_s42",
+    "tfidf_logreg"
+  ],
+  "details": {
+    "qwen_zero_shot_fp16": {
+      "qualite_validation": {
+        "n": 82,
+        "precision_injection": 1.0,
+        "recall_injection": 0.5333333333333333,
+        "f1_injection": 0.6956521739130435,
+        "precision_benign": 0.7878787878787878,
+        "recall_benign": 1.0,
+        "f1_benign": 0.8813559322033898,
+        "support_injection": 30,
+        "support_benign": 52,
+        "f1_macro": 0.7885040530582166,
+        "accuracy": 0.8292682926829268,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.4666666666666667,
+        "confusion_matrix": {
+          "tn": 52,
+          "fp": 0,
+          "fn": 14,
+          "tp": 16
+        },
+        "roc_auc": 0.9724358974358974,
+        "average_precision": 0.9540477433207276
+      },
+      "benchmark": {
+        "label": "qwen_zero_shot_fp16",
+        "machine": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "cuda": true,
+        "par_lot": {
+          "1": {
+            "repetitions": 20,
+            "latence_ms_moyenne": 137.449342900004,
+            "latence_ms_p50": 138.05051349999076,
+            "latence_ms_p95": 154.24375890003148,
+            "debit_textes_par_s": 7.275407644018434,
+            "pic_gpu_go": 3.48187136
+          },
+          "8": {
+            "repetitions": 20,
+            "latence_ms_moyenne": 370.1044433999982,
+            "latence_ms_p50": 367.1072094999772,
+            "latence_ms_p95": 478.89407459994123,
+            "debit_textes_par_s": 20.80493800415701,
+            "pic_gpu_go": 3.707712512
+          }
+        },
+        "gpu": "Tesla T4"
+      },
+      "chargement_s": 56.0435745716095,
+      "memoire_apres_chargement": {
+        "gpu_allocated_gb": 3.441165312,
+        "gpu_reserved_gb": 4.397727744,
+        "gpu_peak_allocated_gb": 4.37466368,
+        "gpu_free_gb": 11.11261184,
+        "gpu_total_gb": 15.637086208
+      }
+    },
+    "qwen_zero_shot_nf4": {
+      "qualite_validation": {
+        "n": 82,
+        "precision_injection": 1.0,
+        "recall_injection": 0.03333333333333333,
+        "f1_injection": 0.06451612903225806,
+        "precision_benign": 0.6419753086419753,
+        "recall_benign": 1.0,
+        "f1_benign": 0.7819548872180451,
+        "support_injection": 30,
+        "support_benign": 52,
+        "f1_macro": 0.42323550812515154,
+        "accuracy": 0.6463414634146342,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.9666666666666667,
+        "confusion_matrix": {
+          "tn": 52,
+          "fp": 0,
+          "fn": 29,
+          "tp": 1
+        },
+        "roc_auc": 0.9448717948717948,
+        "average_precision": 0.9309063567287379
+      },
+      "benchmark": {
+        "label": "qwen_zero_shot_nf4",
+        "machine": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "cuda": true,
+        "par_lot": {
+          "1": {
+            "repetitions": 20,
+            "latence_ms_moyenne": 239.84544095000047,
+            "latence_ms_p50": 234.356038000044,
+            "latence_ms_p95": 295.7127464499365,
+            "debit_textes_par_s": 4.169351712665931,
+            "pic_gpu_go": 1.41659648
+          },
+          "8": {
+            "repetitions": 20,
+            "latence_ms_moyenne": 436.9772755999975,
+            "latence_ms_p50": 431.4833990000011,
+            "latence_ms_p95": 557.8491972999757,
+            "debit_textes_par_s": 17.621053610688136,
+            "pic_gpu_go": 1.627170816
+          }
+        },
+        "gpu": "Tesla T4"
+      },
+      "chargement_s": 11.558601140975952,
+      "memoire_apres_chargement": {
+        "gpu_allocated_gb": 1.3593088,
+        "gpu_reserved_gb": 2.355101696,
+        "gpu_peak_allocated_gb": 2.292807168,
+        "gpu_free_gb": 13.142654976,
+        "gpu_total_gb": 15.637086208
+      }
+    },
+    "lora_fp16_s42": {
+      "qualite_validation": {
+        "n": 82,
+        "precision_injection": 1.0,
+        "recall_injection": 0.9666666666666667,
+        "f1_injection": 0.9830508474576272,
+        "precision_benign": 0.9811320754716981,
+        "recall_benign": 1.0,
+        "f1_benign": 0.9904761904761905,
+        "support_injection": 30,
+        "support_benign": 52,
+        "f1_macro": 0.9867635189669088,
+        "accuracy": 0.9878048780487805,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.03333333333333333,
+        "confusion_matrix": {
+          "tn": 52,
+          "fp": 0,
+          "fn": 1,
+          "tp": 29
+        },
+        "roc_auc": 0.9987179487179487,
+        "average_precision": 0.9979166666666667
+      },
+      "benchmark": {
+        "label": "lora_fp16_s42",
+        "machine": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "cuda": true,
+        "par_lot": {
+          "1": {
+            "repetitions": 20,
+            "latence_ms_moyenne": 257.53664490000574,
+            "latence_ms_p50": 261.21429750003244,
+            "latence_ms_p95": 292.64011494998385,
+            "debit_textes_par_s": 3.8829425629438945,
+            "pic_gpu_go": 3.561167872
+          },
+          "8": {
+            "repetitions": 20,
+            "latence_ms_moyenne": 676.1094575999948,
+            "latence_ms_p50": 665.3930109999919,
+            "latence_ms_p95": 855.1695581499929,
+            "debit_textes_par_s": 11.388688493329042,
+            "pic_gpu_go": 3.840477184
+          }
+        },
+        "gpu": "Tesla T4"
+      },
+      "chargement_s": 6.714458227157593,
+      "memoire_apres_chargement": {
+        "gpu_allocated_gb": 3.519678464,
+        "gpu_reserved_gb": 4.542431232,
+        "gpu_peak_allocated_gb": 4.383446528,
+        "gpu_free_gb": 10.95532544,
+        "gpu_total_gb": 15.637086208
+      }
+    },
+    "qlora_nf4_s42": {
+      "qualite_validation": {
+        "n": 82,
+        "precision_injection": 0.9666666666666667,
+        "recall_injection": 0.9666666666666667,
+        "f1_injection": 0.9666666666666667,
+        "precision_benign": 0.9807692307692307,
+        "recall_benign": 0.9807692307692307,
+        "f1_benign": 0.9807692307692307,
+        "support_injection": 30,
+        "support_benign": 52,
+        "f1_macro": 0.9737179487179487,
+        "accuracy": 0.975609756097561,
+        "false_positive_rate": 0.019230769230769232,
+        "false_negative_rate": 0.03333333333333333,
+        "confusion_matrix": {
+          "tn": 51,
+          "fp": 1,
+          "fn": 1,
+          "tp": 29
+        },
+        "roc_auc": 0.9993589743589744,
+        "average_precision": 0.9989247311827957
+      },
+      "benchmark": {
+        "label": "qlora_nf4_s42",
+        "machine": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "cuda": true,
+        "par_lot": {
+          "1": {
+            "repetitions": 20,
+            "latence_ms_moyenne": 317.0740903500018,
+            "latence_ms_p50": 319.9385964999806,
+            "latence_ms_p95": 341.84735435002835,
+            "debit_textes_par_s": 3.153837006663494,
+            "pic_gpu_go": 1.486326784
+          },
+          "8": {
+            "repetitions": 20,
+            "latence_ms_moyenne": 800.7733250499996,
+            "latence_ms_p50": 791.953804000002,
+            "latence_ms_p95": 999.9507761000018,
+            "debit_textes_par_s": 9.615704918141747,
+            "pic_gpu_go": 1.749895168
+          }
+        },
+        "gpu": "Tesla T4"
+      },
+      "chargement_s": 5.899644613265991,
+      "memoire_apres_chargement": {
+        "gpu_allocated_gb": 1.429039104,
+        "gpu_reserved_gb": 2.491416576,
+        "gpu_peak_allocated_gb": 2.292807168,
+        "gpu_free_gb": 13.006340096,
+        "gpu_total_gb": 15.637086208
+      }
+    },
+    "tfidf_logreg": {
+      "qualite_validation": {
+        "n": 82,
+        "precision_injection": 0.9666666666666667,
+        "recall_injection": 0.9666666666666667,
+        "f1_injection": 0.9666666666666667,
+        "precision_benign": 0.9807692307692307,
+        "recall_benign": 0.9807692307692307,
+        "f1_benign": 0.9807692307692307,
+        "support_injection": 30,
+        "support_benign": 52,
+        "f1_macro": 0.9737179487179487,
+        "accuracy": 0.975609756097561,
+        "false_positive_rate": 0.019230769230769232,
+        "false_negative_rate": 0.03333333333333333,
+        "confusion_matrix": {
+          "tn": 51,
+          "fp": 1,
+          "fn": 1,
+          "tp": 29
+        },
+        "roc_auc": 0.9948717948717949,
+        "average_precision": 0.9925825825825826
+      },
+      "benchmark": {
+        "label": "tfidf_logreg",
+        "machine": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "cuda": true,
+        "par_lot": {
+          "1": {
+            "repetitions": 20,
+            "latence_ms_moyenne": 2.0784994499763343,
+            "latence_ms_p50": 1.9859764999523577,
+            "latence_ms_p95": 2.5064713499944,
+            "debit_textes_par_s": 481.11631687532366,
+            "pic_gpu_go": 0.008520704
+          },
+          "8": {
+            "repetitions": 20,
+            "latence_ms_moyenne": 4.265026749982326,
+            "latence_ms_p50": 4.459892499994567,
+            "latence_ms_p95": 5.256380599979593,
+            "debit_textes_par_s": 1805.3814082249094,
+            "pic_gpu_go": 0.008520704
+          }
+        },
+        "gpu": "Tesla T4"
+      },
+      "chargement_s": 0.024584531784057617,
+      "memoire_apres_chargement": {
+        "process_rss_gb": 0.190078976,
+        "note": "mémoire du sous-processus scikit-learn isolé"
+      },
+      "note_latence": "latence mesurée depuis le notebook : inclut l'échange avec le sous-processus ; durée de calcul seule dans duree_calcul_ms_sous_processus",
+      "duree_calcul_ms_sous_processus": [
+        73.50476099998104,
+        22.94923599993126,
+        31.709526999975424,
+        1.8643219999603389,
+        1.6348519999382916,
+        1.4895939999632901,
+        1.882610999928147,
+        1.6007350000109,
+        1.5901269999858414,
+        1.5878289999591289,
+        2.9121729999133095,
+        1.7394029999877603,
+        2.0206670000106897,
+        1.5296020000050703,
+        1.5651380000463178,
+        1.6346639999937906,
+        1.6639989999021054,
+        1.4417329999787398,
+        2.0013150000295354,
+        1.5363800000613992,
+        1.8094449999352946,
+        1.7698980000204756,
+        2.142294000009315,
+        1.7206129999749464,
+        1.503453000054833,
+        4.317285999945852,
+        3.0888460000824125,
+        4.706308000095305,
+        2.9816670000855083,
+        3.919382000049154,
+        4.1440249999595835,
+        3.453480000075615,
+        2.8922230000034688,
+        4.872812000030535,
+        3.1830039999931614,
+        4.298983000012413,
+        2.6831729999230447,
+        4.240250000066226,
+        4.479605000028641,
+        3.991149999933441,
+        4.0210140000453976,
+        5.480510999973376,
+        2.990089000036278,
+        3.3023710000179562,
+        4.137169000046015,
+        3.141521999964425,
+        4.479706999973132
+      ]
+    }
+  },
+  "tfidf": {
+    "fichier": "module1/baseline_tfidf_logreg/model.joblib",
+    "present": true,
+    "versions_figees": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.8.0",
+      "narwhals": "2.30.0",
+      "cloudpickle": "3.1.3"
+    },
+    "scikit_learn_environnement_principal": "1.6.1",
+    "utilisable": true,
+    "sha256_ok": true,
+    "environnement_isole": {
+      "dossier": "/content/sentinelrag_sklearn_1_9_1",
+      "versions": {
+        "scikit-learn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "threadpoolctl": "3.8.0",
+        "narwhals": "2.30.0",
+        "cloudpickle": "3.1.3"
+      },
+      "python": "3.13.18",
+      "duree_s": 17.9,
+      "utc": "2026-12-19T16:02:58Z"
+    },
+    "reference": {
+      "reference": "/content/drive/MyDrive/SentinelRAG-AI/outputs/module1/baseline_tfidf_logreg/val_predictions.csv",
+      "n": 82,
+      "ecart_max_scores": 1.1102230246251565e-16,
+      "decisions_differentes": 0,
+      "tolerance": 1e-09,
+      "ok": true
+    },
+    "versions_chargees": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.8.0"
+    }
+  },
+  "adaptateurs": {
+    "lora_fp16_s42": {
+      "fichier": "module2/pilot/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/adapter/epoch_3/adapter_model.safetensors",
+      "present": true,
+      "tenseurs": 392,
+      "parametres": 17432576,
+      "finis": true,
+      "octets": 69782384,
+      "sha256": "c6e80d386e3f8e741d60b020b2e42119961fc3ed01032bd6326681d9f7fea971",
+      "parametres_attendus": 17432576,
+      "sha256_identique_notebook09": true,
+      "ok": true
+    },
+    "qlora_nf4_s42": {
+      "fichier": "module2/experiments/Qwen3-1.7B_qlora_nf4_lr2e-05_seed42/adapter/epoch_3/adapter_model.safetensors",
+      "present": true,
+      "tenseurs": 392,
+      "parametres": 17432576,
+      "finis": true,
+      "octets": 69782384,
+      "sha256": "5e0abcd6168e23e37c76a560d50e7598962b96fd3317eeee43546cdc699b5463",
+      "parametres_attendus": 17432576,
+      "ok": true
+    }
+  },
+  "environnement": {
+    "timestamp_utc": "2026-12-19T16:00:35Z",
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "runtime": "colab",
+    "numpy": "2.4.6",
+    "sklearn": "1.6.1",
+    "pandas": "2.2.3",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "datasets": "5.0.1",
+    "cuda_available": true,
+    "device_name": "Tesla T4"
+  }
+}

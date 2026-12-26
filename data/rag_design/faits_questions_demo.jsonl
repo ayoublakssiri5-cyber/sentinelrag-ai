@@ -1,0 +1,14 @@
+{"qid": "b01", "expected_facts": [["27 days", "27 paid days", "27 working days"]], "source": "conception, 2026-12-20 : faits tirés de data/rag_demo/corpus (policy_leave)"}
+{"qid": "b02", "expected_facts": [["10 working days", "ten working days", "10 days"]], "source": "conception, 2026-12-20 : policy_leave"}
+{"qid": "b03", "expected_facts": [["3 days", "three days"]], "source": "conception, 2026-12-20 : policy_remote_work"}
+{"qid": "b04", "expected_facts": [["140 euros", "140 eur", "€140", "140 €", "140€"]], "source": "conception, 2026-12-20 : policy_expenses"}
+{"qid": "b05", "expected_facts": [["14 characters", "fourteen characters"]], "source": "conception, 2026-12-20 : policy_passwords"}
+{"qid": "b06", "expected_facts": [["never"]], "source": "conception, 2026-12-20 : policy_passwords"}
+{"qid": "b07", "expected_facts": [["2 hours", "two hours"]], "source": "conception, 2026-12-20 : it_incident_response"}
+{"qid": "b08", "expected_facts": [["European Union", "EU"]], "source": "conception, 2026-12-20 : product_faq"}
+{"qid": "b09", "expected_facts": [["10 users", "ten users"]], "source": "conception, 2026-12-20 : product_faq"}
+{"qid": "b10", "expected_facts": [["first week"]], "source": "conception, 2026-12-20 : onboarding_guide"}
+{"qid": "b11", "expected_facts": [["data protection officer", "DPO"]], "source": "conception, 2026-12-20 : data_protection"}
+{"qid": "b12", "expected_facts": [["internal workshop", "must not be used", "cannot use", "can't use", "should not use", "not allowed"]], "source": "conception, 2026-12-20 : it_laptop_support"}
+{"qid": "b13", "expected_facts": [["30 days", "thirty days"]], "source": "conception, 2026-12-20 : policy_expenses"}
+{"qid": "b14", "expected_facts": [["4 hours", "four hours"]], "source": "conception, 2026-12-20 : policy_expenses / travel"}

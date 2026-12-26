@@ -1,0 +1,33 @@
+{
+  "note": "correction des métadonnées ; aucun résultat expérimental modifié",
+  "redigee_le_utc": "2026-12-03T14:36:38Z",
+  "experience": "Qwen3-1.7B_lora_fp16_lr2e-05_seed44",
+  "empreinte_spec": "aa6d60b50930e3f8",
+  "champs_trompeurs": {
+    "spec.training.learning_rate": 0.0002,
+    "spec.training.epochs": 3,
+    "spec.training.batch_size": 8,
+    "spec.training.grad_accumulation": 1,
+    "spec.training.warmup_ratio": 0.1,
+    "spec.training.fp16": true
+  },
+  "explication": "spec.training est une copie des valeurs par défaut de configs/module2_llm.yaml → training (2e-4 : non validé, conservé pour le smoke test). ExperimentSpec.tcfg() remplace ces champs par les valeurs du protocole avant l'appel à train_adapter : ce sont elles qui ont été utilisées.",
+  "entrainement_effectif": {
+    "learning_rate": 2e-05,
+    "epochs": 3,
+    "batch_size": 4,
+    "grad_accumulation": 2,
+    "warmup_ratio": 0.1,
+    "fp16": true
+  },
+  "verifications_journal": {
+    "lr_max_journal": 2e-05,
+    "lr_max_egal_lr_effectif": true,
+    "lr_max_ne_depasse_pas_lr_effectif": true,
+    "pas_journal": 174,
+    "pas_attendus_avec_lot_effectif": 174,
+    "pas_coherents": true
+  },
+  "spec_json_non_modifie": "son empreinte sert au contrôle de reprise (ProtocolMismatch)",
+  "entrainement_termine": true
+}

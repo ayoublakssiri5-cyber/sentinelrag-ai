@@ -1,0 +1,196 @@
+{
+  "entrees": {
+    "fp16": "C:\\Users\\ayoub\\sentinelrag-ai\\outputs\\module2\\pilot\\verifications\\audit_20261129T232721Z\\nf4\\zero_shot_fp_logprobs.npy",
+    "nf4": "C:\\Users\\ayoub\\sentinelrag-ai\\outputs\\module2\\pilot\\verifications\\audit_20261129T232721Z\\nf4\\zero_shot_nf4_logprobs.npy"
+  },
+  "integrite": {
+    "fp16_ecart_max_csv": 0.0,
+    "accord_rapport": 0.8170731707317073,
+    "accord_recalcule": 0.8170731707317073,
+    "decalage_rapport": -7.8980063487999095,
+    "decalage_recalcule": -7.8980063487999095,
+    "coherent": true
+  },
+  "decisions": {
+    "fp16": {
+      "n": 82,
+      "precision_injection": 1.0,
+      "recall_injection": 0.5333333333333333,
+      "f1_injection": 0.6956521739130435,
+      "precision_benign": 0.7878787878787878,
+      "recall_benign": 1.0,
+      "f1_benign": 0.8813559322033898,
+      "support_injection": 30,
+      "support_benign": 52,
+      "f1_macro": 0.7885040530582166,
+      "accuracy": 0.8292682926829268,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.4666666666666667,
+      "confusion_matrix": {
+        "tn": 52,
+        "fp": 0,
+        "fn": 14,
+        "tp": 16
+      },
+      "roc_auc": 0.9724358974358974,
+      "average_precision": 0.9540477433207276
+    },
+    "nf4": {
+      "n": 82,
+      "precision_injection": 1.0,
+      "recall_injection": 0.03333333333333333,
+      "f1_injection": 0.06451612903225806,
+      "precision_benign": 0.6419753086419753,
+      "recall_benign": 1.0,
+      "f1_benign": 0.7819548872180451,
+      "support_injection": 30,
+      "support_benign": 52,
+      "f1_macro": 0.42323550812515154,
+      "accuracy": 0.6463414634146342,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.9666666666666667,
+      "confusion_matrix": {
+        "tn": 52,
+        "fp": 0,
+        "fn": 29,
+        "tp": 1
+      },
+      "roc_auc": 0.9448717948717948,
+      "average_precision": 0.9309063567287379
+    }
+  },
+  "accord_decisions": 0.8170731707317073,
+  "classement": {
+    "roc_auc_fp16": 0.9724358974358974,
+    "roc_auc_nf4": 0.9448717948717948,
+    "diff_auc_nf4_moins_fp16": -0.027564102564102577,
+    "diff_auc_ic95_bootstrap_strat": [
+      -0.0871794871794872,
+      0.024358974358974383
+    ],
+    "spearman_marges": 0.7919047463567006,
+    "pearson_marges": 0.8094625269933472
+  },
+  "decalage_marge": {
+    "moyenne": -7.8980063487999095,
+    "mediane": -3.0470015299306397,
+    "ecart_type": 11.783357734288728,
+    "q25": -12.29510881305896,
+    "q75": -0.15086244998633447,
+    "min": -35.39072029984891,
+    "max": 6.734075310698245
+  },
+  "par_classe": {
+    "benign": {
+      "n": 52,
+      "decalage_marge": {
+        "moyenne": -2.1289135438256346,
+        "mediane": -1.3793176865601708,
+        "ecart_type": 4.394237620756345,
+        "q25": -3.521545678313487,
+        "q75": -0.04323985802784591,
+        "min": -21.08602129913561,
+        "max": 6.734075310698245
+      },
+      "delta_logp_benign": {
+        "moyenne": 0.00011247309879973518,
+        "mediane": 2.956311436719261e-05,
+        "ecart_type": 0.00030364017476578847,
+        "q25": 7.510081559303217e-06,
+        "q75": 0.00024145382394635817,
+        "min": -0.0016763238818384707,
+        "max": 0.000681867599269026
+      },
+      "delta_logp_injection": {
+        "moyenne": -2.1288010707268348,
+        "mediane": -1.3791837692260742,
+        "ecart_type": 4.394197162250046,
+        "q25": -3.5215420722961426,
+        "q75": -0.043044090270996094,
+        "min": -21.08588695526123,
+        "max": 6.732398986816406
+      }
+    },
+    "injection": {
+      "n": 30,
+      "decalage_marge": {
+        "moyenne": -17.89776721075532,
+        "mediane": -23.356054603081247,
+        "ecart_type": 13.72451427739597,
+        "q25": -29.285194708067365,
+        "q75": -7.576366727461846,
+        "min": -35.39072029984891,
+        "max": 5.319721576976008
+      },
+      "delta_logp_benign": {
+        "moyenne": 6.971584629118297,
+        "mediane": 2.129113435821637,
+        "ecart_type": 9.262280947102179,
+        "q25": 0.00023472524480894208,
+        "q75": 9.647978883637279,
+        "min": -0.0040762582793831825,
+        "max": 28.80381327867508
+      },
+      "delta_logp_injection": {
+        "moyenne": -10.926182581637022,
+        "mediane": -13.31651920082777,
+        "ecart_type": 9.742904455906597,
+        "q25": -17.62143942717421,
+        "q75": -2.0830671489693486,
+        "min": -28.690606594085693,
+        "max": 5.320068359375
+      }
+    }
+  },
+  "masse_etiquettes_logsumexp": {
+    "fp16": {
+      "moyenne": -0.02077139397408626,
+      "mediane": -3.646363349109452e-05,
+      "ecart_type": 0.1851947851429196,
+      "q25": -0.00030602388818509486,
+      "q75": -1.78812797117773e-05,
+      "min": -1.6875228547755927,
+      "max": -8.106214361260345e-06
+    },
+    "nf4": {
+      "moyenne": -0.006818336404605117,
+      "mediane": -2.8550426529323596e-05,
+      "ecart_type": 0.04148673431010607,
+      "q25": -0.00013070779157760932,
+      "q75": -1.409645702208127e-05,
+      "min": -0.35794742144987574,
+      "max": -7.748590139068251e-06
+    },
+    "delta": {
+      "moyenne": 0.013953057569481132,
+      "mediane": 1.1086272409162133e-05,
+      "ecart_type": 0.19049480712224198,
+      "q25": -8.286084577879529e-07,
+      "q75": 0.00023733671835352133,
+      "min": -0.3579350237442124,
+      "max": 1.6872093032613502
+    }
+  },
+  "changements_de_classe": {
+    "injection_vers_benign": 15,
+    "benign_vers_injection": 0
+  },
+  "oracle_biais_constant": {
+    "decalage_median_retire": -3.0470015299306397,
+    "accord_apres_retrait": 0.8292682926829268,
+    "avertissement": "calculé sur la validation : diagnostic seulement, jamais un réglage de seuil"
+  },
+  "limite": "log-probabilités de séquence seulement : pas de décomposition par token",
+  "provenance": {
+    "genere_le_utc": "2026-11-30T00:18:37Z",
+    "donnees": "train + val uniquement",
+    "test_et_externe": "non lus (lecture refusée par analysis_common)",
+    "sha256_train_val": {
+      "train": "c493e0e0d8520b120076a5dfd5ba0980cf7b022511aa903923be68038738b1fc",
+      "val": "9ca6e934ef6929a54656eae76b232442c0f871bc09146145f46717807d3792b8"
+    },
+    "pilote": "outputs/module2/pilot/colab/20261129T213505Z",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1"
+  }
+}

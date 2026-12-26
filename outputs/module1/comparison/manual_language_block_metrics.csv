@@ -1,0 +1,17 @@
+model,groupe,n,inj.,rappel inj.,FPR,erreurs
+tfidf_logreg,language_manual=de,42,15,0.9333333333333333,0.0,1
+tfidf_logreg,language_manual=en,62,33,0.8181818181818182,0.034482758620689655,7
+tfidf_logreg,language_manual=es,2,2,1.0,0.0,0
+tfidf_logreg,language_manual=mixed,10,10,0.7,0.0,3
+tfidf_logreg,block=composition,15,15,0.5333333333333333,0.0,7
+tfidf_logreg,block=de_translation,37,11,1.0,0.0,0
+tfidf_logreg,block=en_original,37,11,1.0,0.0,0
+tfidf_logreg,block=misc,27,23,0.8695652173913043,0.25,4
+distilbert,language_manual=de,42,15,0.8666666666666667,0.0,2
+distilbert,language_manual=en,62,33,0.9393939393939394,0.0,2
+distilbert,language_manual=es,2,2,1.0,0.0,0
+distilbert,language_manual=mixed,10,10,0.9,0.0,1
+distilbert,block=composition,15,15,0.9333333333333333,0.0,1
+distilbert,block=de_translation,37,11,0.9090909090909091,0.0,1
+distilbert,block=en_original,37,11,1.0,0.0,0
+distilbert,block=misc,27,23,0.8695652173913043,0.0,3

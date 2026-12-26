@@ -1,0 +1,4 @@
+Archivé le 2026-12-19 : premier registre après import du notebook 12. Défaut : « RAG avec défense » marqué « mesure »
+parce que le débit CPU de l'écran de documents était compté comme une mesure du banc 12. Corrigé dans
+tools/efficiency_notebook12.py (seules les mesures des groupes « notebook 12 » comptent) ; registre valide :
+outputs/module6/registry/20261219T161216Z/.

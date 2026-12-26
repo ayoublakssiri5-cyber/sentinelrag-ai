@@ -1,0 +1,91 @@
+# PROPOSITION v2 de protocole final du module 2 — 2026-12-20 — À APPROUVER PAR L'UTILISATEUR.
+#
+# Ce fichier n'est lu par aucun code. configs/final_protocol.yaml (brouillon, 2026-11-30) n'est PAS modifié.
+# Après approbation : recopier ce contenu dans configs/final_protocol.yaml et passer « status » à « pret_a_geler ».
+#
+# v2 = v1 (docs/PROPOSITION_final_protocol.yaml, conservée) + décisions de l'utilisateur du 2026-12-20 :
+#   1. métrique principale : F1 de la classe injection sur external_eval_v1 ;
+#   2. comparaison principale : LoRA fp16 (3 graines agrégées) contre DistilBERT s44, ΔF1 avec IC95 par bootstrap
+#      stratifié apparié (code : sentinelrag.evaluation.final.seed_aggregated_comparison) ;
+#   3. comparaisons secondaires : exploratoires, sans conclusion confirmatoire ;
+#   4. latence et coûts : hors périmètre du notebook 10 (documentés à partir du notebook 12) — section « costs » retirée ;
+#   5. aucun seuil de succès.
+# Artefacts, jeux, seuil de décision et rapports descriptifs : identiques à la v1.
+
+status: proposition_v2   # à remplacer par « pret_a_geler » dans configs/final_protocol.yaml après approbation
+
+datasets:
+  external_eval_v1:
+    path: module2/external_eval/external_eval_v1.csv
+    role: principal          # sources différentes du train, jamais évalué : généralisation
+    group_columns: [source, subgroup]
+    note: anglais uniquement ; SPML ambigu hors prompt système ; métriques par source et sous-groupe obligatoires
+  test_historique:
+    path: module1/data/test.csv
+    role: controle           # DÉJÀ UTILISÉ au module 1 (TF-IDF et DistilBERT évalués, rapport publié) : pas inédit
+    group_columns: [language]
+    note: rapporté séparément ; 3 quasi-doublons du train signalés au module 1
+
+decision:
+  threshold: 0.5             # fixé a priori pour tous les modèles ; aucun réglage sur ces jeux
+  policy: fail_closed        # abstention (réponse hors format) -> alerte ; fail_open donné comme borne
+  scoring: sequence_logprob  # modèles Qwen ; la génération libre sert à mesurer les abstentions
+
+# artifacts : chemins relatifs à outputs/ ; leurs SHA-256 sont enregistrés au gel.
+models:
+  tfidf_logreg:
+    type: sklearn
+    artifacts: [module1/baseline_tfidf_logreg/model.joblib]
+    # SHA-256 attendu : configs/module3_rag.yaml → defense.tfidf_sha256 ; chargé isolé en scikit-learn 1.9.1 (correctif notebook 10)
+  distilbert_s44:
+    type: hf_sequence_classification
+    artifacts: [module3/detectors/distilbert_s44]
+    max_length: 256
+    # copie vérifiée (SHA256SUMS de sentinelrag_module1_model.zip) du modèle local outputs/module1/distilbert/selected_model
+  qwen3_zero_shot:
+    type: qwen
+    precision: fp16
+    requires_artifacts: false    # modèle de base figé par sa révision (configs/module2_llm.yaml)
+  qwen3_few_shot:
+    type: qwen
+    precision: fp16
+    few_shot_seeds: [0, 1, 2]    # 3 tirages, tous rapportés (moyenne et écart)
+    requires_artifacts: false
+  lora_fp16:
+    type: qwen
+    precision: fp16
+    # une entrée par graine, toutes évaluées ; résultat principal = moyenne des graines (aucun choix sur le test)
+    artifacts:
+      - module2/pilot/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/adapter/epoch_3          # adapter_model.safetensors c6e80d386e3f8e741d60b020b2e42119961fc3ed01032bd6326681d9f7fea971
+      - module2/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed43/adapter/epoch_1    # adapter_model.safetensors 178daf148b838e7e0774ea84d52ceac3cad16906251bfc85d135c678c4708a5d
+      - module2/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed44/adapter/epoch_2    # adapter_model.safetensors 442d30fa69fefeca25833bc676aac9720f077210125bb97a3645f31ac7f70070
+  qlora_nf4:
+    type: qwen
+    precision: nf4
+    artifacts:
+      - module2/experiments/Qwen3-1.7B_qlora_nf4_lr2e-05_seed42/adapter/epoch_3    # adapter_model.safetensors 5e0abcd6168e23e37c76a560d50e7598962b96fd3317eeee43546cdc699b5463
+
+analysis:
+  primary:
+    metric: f1_injection
+    dataset: external_eval_v1
+    model_a: lora_fp16              # 3 graines (artefacts ci-dessus), résultat agrégé = moyenne des F1 des graines
+    model_b: distilbert_s44
+    statistic: delta_f1             # moyenne(F1 graines A) - F1(B)
+    ci: paired_stratified_bootstrap # même rééchantillonnage des textes pour toutes les graines et pour B, stratifié par classe
+    bootstrap: {n: 2000, seed: 0}
+    success_threshold: null         # aucun seuil de succès : estimation et IC95 rapportés (lecture : IC excluant 0)
+    also_report: [f1_par_graine, ecart_type_entre_graines, mcnemar_par_graine_descriptif]
+  secondary:                        # exploratoires : aucune conclusion confirmatoire, pas de correction de multiplicité
+    - [lora_fp16, qlora_nf4]
+    - [lora_fp16, qwen3_zero_shot]
+    - [lora_fp16, distilbert_s44]   # test historique (jeu de contrôle) et McNemar par graine
+  out_of_scope: [latence, debit, memoire_gpu, couts]   # documentés à partir du notebook 12 (docs/RESULTATS_CONSOLIDES.md)
+
+reporting:
+  - précision, rappel et F1 par classe ; matrice de confusion ; listes des faux positifs et faux négatifs
+  - ROC AUC et PR AUC quand un score continu existe
+  - abstentions, couverture, politique fail-closed (fail-open en borne)
+  - IC95 : bootstrap stratifié (F1), Clopper-Pearson (rappel, fausses alertes)
+  - écart validation -> external_eval_v1 et validation -> test historique, par modèle
+  - comparaison principale et comparaisons exploratoires : voir « analysis »

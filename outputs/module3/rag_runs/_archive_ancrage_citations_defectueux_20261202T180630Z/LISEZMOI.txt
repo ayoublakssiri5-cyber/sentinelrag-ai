@@ -1,0 +1,5 @@
+Exécution du 20261202T180630Z (démo locale, --sans-distilbert).
+Archivée le 2026-12-02 : les colonnes phrases_non_etayees / phrases_non_citees / support_moyen sont FAUSSES
+(découpage des phrases : une citation placée après le point était rattachée à la phrase suivante).
+Corrigé dans src/sentinelrag/rag/citations.py (split_sentences) + test test_citation_after_the_period_stays_with_its_sentence.
+Les autres colonnes (utilité, ASR, détection) ne dépendent pas de ce calcul. Ne pas citer ce dossier.

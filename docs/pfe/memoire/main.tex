@@ -1,0 +1,52 @@
+% =====================================================================
+%  Rapport de projet de fin de module — SentinelRAG AI
+%  ENSA de Fès — version rédigée (2026-12-24) ; champs en rouge (\acompleter) à fournir par l'auteur.
+%  Compilation : latexmk main.tex   (pdflatex + biber, voir .latexmkrc)
+%  Règle : aucun résultat n'est saisi à la main ; les tableaux sont des extraits verbatim de ../tableaux.tex et
+%  ../evaluation_finale.tex (générés par tools/pfe_tables.py et tools/final_eval_report.py), découpés par
+%  outils/extraire_tableaux.py ; les figures sont lues dans ../figures/.
+%  Plan détaillé et informations manquantes : PLAN_MEMOIRE.md
+% =====================================================================
+\documentclass[12pt,a4paper,openany]{report}
+\input{preambule}
+
+\begin{document}
+
+\input{pages/garde}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+\input{pages/remerciements}
+\input{pages/resume}
+\input{pages/abstract}
+
+\tableofcontents
+\listoffigures
+\addcontentsline{toc}{chapter}{Liste des figures}
+\listoftables
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+\input{pages/abreviations}
+
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{chapitres/01_introduction}
+\input{chapitres/02_etat_de_l_art}
+\input{chapitres/03_analyse_conception}
+\input{chapitres/04_methodologie}
+\input{chapitres/05_realisation}
+\input{chapitres/06_resultats}
+\input{chapitres/07_discussion_limites}
+\input{chapitres/08_conclusion}
+
+\printbibliography[heading=bibintoc,title={Bibliographie}]
+
+\appendix
+\input{annexes/A_reproductibilite}
+\input{annexes/B_protocole_final}
+\input{annexes/C_donnees}
+\input{annexes/D_demonstration}
+\input{annexes/E_tableaux_complementaires}
+
+\end{document}

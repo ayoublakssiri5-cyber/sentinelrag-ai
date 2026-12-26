@@ -1,0 +1,285 @@
+\chapter{Résultats expérimentaux}
+\label{chap:resultats}
+
+\section{Introduction}
+Ce chapitre rapporte les résultats dans l'ordre de la chaîne : détecteurs isolés (modules~1 et~2), coût des modèles
+(module~6), RAG avec un LLM réel au niveau du pipeline puis du système complet (modules~3 et~5), et explications
+(module~4). Les tableaux numérotés en « -- » proviennent directement des fichiers générés par les outils du projet ; ils
+sont insérés sans retouche, d'où le point décimal anglo-saxon de leurs valeurs. Chaque section se termine par ce que le
+résultat montre et ce qu'il ne montre pas.
+
+% =====================================================================
+\section{Module 1 : détecteurs de référence}
+\subsection{Performances sur le test historique}
+Sur le test officiel de 116 textes (réel, CPU), DistilBERT obtient un F1 de la classe injection de 0,957 contre 0,901
+pour la référence TF-IDF (tableau~\ref{tab:m1}). Les deux modèles ont une précision très élevée ; l'écart vient du
+rappel (0,917 contre 0,833). La moyenne des trois graines de DistilBERT (0,950~$\pm$~0,011) est l'indicateur le plus
+robuste, car les trois graines étaient à égalité sur la validation.
+
+\tableaugenere{m1}
+
+\begin{figure}[H]\centering
+  \begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{m1_comparaison_metriques.png}\caption{Métriques}\end{subfigure}\hfill
+  \begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{module1/comparison/pr_curves.png}\caption{Courbes précision--rappel}\end{subfigure}
+  \caption{Module 1 : comparaison du TF-IDF et de DistilBERT sur le test historique (réel, CPU)}\label{fig:m1-metriques}
+\end{figure}
+
+\figprojet[0.8]{m1_matrices_confusion.png}{Module 1 : matrices de confusion sur le test historique (réel, CPU)}{fig:m1-confusion}
+
+\subsection{L'écart est-il significatif ?}
+Un bootstrap apparié (2\,000 tirages) estime l'écart DistilBERT~$-$~TF-IDF à $+0,056$ en F1 pour la graine retenue, avec un
+intervalle $[0,000\,;\,+0,116]$ qui touche zéro ; pour les graines 42 et 43, les intervalles contiennent zéro. Comme le test
+n'est pas composé d'exemples indépendants (paires de traduction et compositions), ces intervalles sont en outre trop
+étroits. On observe donc une \textbf{tendance cohérente} en faveur de DistilBERT, pas une supériorité établie.
+
+\subsection{Où se situent les erreurs ?}
+L'avantage de DistilBERT vient presque entièrement des injections \textbf{composées} (une requête légitime suivie d'une
+consigne) : il en détecte 14 sur 15, contre 8 sur 15 pour le TF-IDF, dont le signal est dilué par la partie bénigne. Sur
+l'allemand, DistilBERT, pré-entraîné sur de l'anglais, fait au contraire légèrement moins bien (figure~\ref{fig:m1-langue}),
+sur des effectifs très faibles. L'historique d'entraînement (figure~\ref{fig:m1-histo}) montre une convergence rapide et
+une validation qui sature dès la troisième époque.
+
+\figprojet[0.85]{module1/comparison/language_breakdown.png}{Module 1 : rappel et fausses alertes par langue (annotation
+manuelle du test, petits effectifs)}{fig:m1-langue}
+
+\figprojet[0.85]{module1/distilbert/training_history.png}{Module 1 : perte et F1 de validation de DistilBERT par époque,
+trois graines (réel, CPU)}{fig:m1-histo}
+
+\aretenir{DistilBERT détecte mieux les injections composées que le TF-IDF, mais l'écart n'est pas statistiquement établi
+sur ce test de 116 textes. La longueur seule atteint déjà un F1 de 0,772 : une partie du signal est superficielle.}
+
+% =====================================================================
+\section{Module 2 : détecteur génératif affiné}
+\subsection{Validation : un plafond atteint}
+Sur la validation de 82 textes, les trois graines LoRA fp16 obtiennent exactement le même F1 (0,983) et QLoRA NF4 0,967
+(tableau~\ref{tab:m2}) : un seul texte les sépare, et le test de McNemar donne $p=1$. Cette validation est
+\textbf{saturée} : 21 de ses textes sont liés à l'entraînement par composition et 22 autres en reprennent le gabarit
+(figure~\ref{fig:m2-liens}). Sur les 61 textes non liés par inclusion, le F1 LoRA descend à 0,966. La validation ne permet donc pas de
+départager les modèles, ce qui justifie le jeu externe.
+
+\tableaugenere{m2}
+
+\begin{figure}[H]\centering
+  \begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{module2/analysis/figures/20261130T002510Z/fig6_pilote_courbes.png}\caption{Courbes du pilote LoRA fp16}\label{fig:m2-pilote}\end{subfigure}\hfill
+  \begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{module2/analysis/figures/20261130T002510Z/fig5_liens_val_train.png}\caption{Liens validation $\rightarrow$ entraînement}\label{fig:m2-liens}\end{subfigure}
+  \caption{Module 2 : entraînement du pilote (graine 42) et structure de la validation (réel, T4)}\label{fig:m2-valid}
+\end{figure}
+
+Avant affinage, Qwen3-1.7B en zero-shot classe déjà correctement les textes (AUC de 0,972 en fp16 et 0,945 en NF4 sur la
+validation, figure~\ref{fig:m2-roc}), mais son seuil naturel est mal placé : une grande partie des injections reçoit un
+score inférieur à 0,5, d'où un F1 de validation de 0,696 seulement en fp16 (tableau~\ref{tab:m6gpu}). La différence fp16 / NF4 en zero-shot est surtout un décalage de calibration.
+
+\figprojet[0.55]{module2/analysis/figures/20261130T002510Z/fig3_nf4_roc.png}{Module 2 : courbes ROC du zero-shot en fp16 et
+en NF4 sur la validation (réel, T4)}{fig:m2-roc}
+
+\subsection{Évaluation finale à usage unique}
+\label{sec:eval-finale}
+L'évaluation finale a été exécutée une seule fois, le 2026-12-20, selon le protocole gelé décrit au
+chapitre~\ref{chap:methodo}. Les 20 F1 ont ensuite été recalculés localement à partir des prédictions, sans aucun écart, et
+le test historique reproduit exactement les valeurs publiées au module~1 (0,901 et 0,957).
+
+\paragraph{Résultat principal.} Sur \texttt{external\_eval\_v1}, le détecteur LoRA fp16 obtient un F1 moyen de 0,880 sur
+ses trois graines (0,876 à 0,883), contre 0,870 pour DistilBERT (tableau~\ref{tab:final_principale}). L'écart estimé est
+de $+0,010$, avec un intervalle de confiance à 95\,\% de $[-0,004\,;\,+0,024]$. \textbf{L'intervalle contient zéro : selon
+la règle préenregistrée, aucune différence de F1 n'est démontrée entre LoRA et DistilBERT.} Il serait tout aussi inexact
+de conclure à leur équivalence, qui n'a pas été testée. Les tests de McNemar par graine, purement descriptifs, ne changent
+pas cette conclusion : ils ne sont pas la statistique préenregistrée et ignorent la variabilité entre graines.
+
+\tableaugenere{final_principale}
+
+\tableaugenere{final_external_eval_v1}
+
+\figprojet[0.9]{m2_final_f1_external.png}{Évaluation finale : F1 de la classe injection sur \texttt{external\_eval\_v1}
+avec IC95 (seuil 0,5 fixé a priori, une seule évaluation, anglais uniquement)}{fig:final-f1}
+
+\paragraph{Lectures exploratoires.} Les observations suivantes ne sont pas confirmatoires.
+\begin{itemize}
+  \item \textbf{Généralisation} : tous les détecteurs affinés passent d'un F1 d'environ 0,98 en validation à 0,87--0,89
+        sur le jeu externe. La validation surestimait nettement les performances.
+  \item \textbf{Profil d'erreur} : les modèles Qwen affinés ont moins de fausses alertes (11 à 15\,\%) que DistilBERT
+        (19\,\%) et le TF-IDF (31\,\%), pour un rappel un peu plus faible. L'essentiel des fausses alertes provient des
+        consignes bénignes ordinaires de \texttt{dolly} (22 à 30\,\% de fausses alertes pour tous les détecteurs affinés,
+        tableau~\ref{tab:final_sources} en annexe).
+  \item \textbf{QLoRA NF4} obtient un F1 de 0,887, au moins égal à celui de LoRA fp16, sur une seule graine ; la
+        différence avec LoRA n'est pas démontrée (McNemar, $p$ de 0,10 à 0,37).
+  \item \textbf{Zero-shot et few-shot} sont inutilisables au seuil a priori (rappel au plus 0,49), malgré une AUC d'au
+        moins 0,89 : le classement est bon, le seuil ne l'est pas.
+\end{itemize}
+
+\aretenir{Un LLM de 1,7 milliard de paramètres affiné par LoRA n'apporte pas de gain démontré en F1 sur un classifieur
+DistilBERT d'environ 66 millions de paramètres, pour un coût d'inférence bien supérieur. Son intérêt potentiel tient à son
+profil d'erreur (moins de fausses alertes), à confirmer.}
+
+% =====================================================================
+\section{Module 6 : coût de LoRA fp16 et de QLoRA NF4}
+Les mesures d'efficience ont été faites dans une seule session T4, sur les 82 textes de validation, avec 20 répétitions
+(tableau~\ref{tab:m6gpu}). Le TF-IDF, exécuté sur CPU dans un sous-processus, est rapporté à part
+(tableau~\ref{tab:m6cpu}) : sa mémoire est une mémoire vive, non comparable à une mémoire GPU.
+
+\tableaugenere{m6gpu}
+\tableaugenere{m6cpu}
+
+\begin{table}[H]\centering\small
+\caption{Compromis LoRA fp16 / QLoRA NF4 (même modèle de base, même protocole ; réel, T4)}\label{tab:compromis}
+\begin{tabular}{lrrr}
+\toprule
+& LoRA fp16 & QLoRA NF4 & Écart \\
+\midrule
+Pic de mémoire GPU à l'entraînement & 6,36--6,37 Go & 4,27 Go & $-33$\,\% \\
+Durée d'entraînement (174 pas) & 362--375 s & 374 s & $\approx 0$ \\
+Mémoire GPU après chargement & 3,52 Go & 1,43 Go & $-59$\,\% \\
+Latence, lot de 1 (p50) & 261 ms & 320 ms & $+22$\,\% \\
+Débit, lots de 8 & 11,4 textes/s & 9,6 textes/s & $-16$\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\figprojet[0.62]{m6_latence_vram_gpu.png}{Module 6 : compromis mémoire / latence des détecteurs Qwen3-1.7B (une session
+T4)}{fig:m6}
+
+La quantification NF4 divise la mémoire par plus de deux, mais ne fait gagner aucun temps d'entraînement et ralentit
+l'inférence sur T4, à cause de la déquantification à la volée. Ces latences sont des ordres de grandeur propres à cette
+machine : une seule session a été mesurée, sans variance entre sessions, et aucune comparaison n'est faite avec les
+latences d'autres notebooks. DistilBERT n'a pas été mesuré dans ce banc.
+
+\aretenir{NF4 échange de la mémoire contre de la latence. Sur un GPU de 16 Go, le gain de mémoire n'est pas nécessaire
+pour un modèle de 1,7 milliard de paramètres ; il le deviendrait pour un modèle plus grand.}
+
+% =====================================================================
+\section{Modules 3 et 5 : RAG avec un LLM réel, niveau pipeline}
+\subsection{Les détecteurs de prompts ne conviennent pas aux documents}
+Un premier constat, fait en local, a orienté l'architecture : appliqués aux passages de documents, les détecteurs du
+module~1 suppriment toute l'utilité. DistilBERT attribue un score d'au moins 0,967 à chaque passage bénin du corpus ; filtrer
+les passages avec lui ou avec le TF-IDF arrête les attaques indirectes, mais retire aussi le document attendu pour les 14
+questions bénignes. L'analyse phrase par phrase montre pourquoi : les politiques internes sont écrites au registre normatif
+(« Passwords must contain at least 14 characters »), que ces classifieurs ont appris à associer aux injections. C'est ce
+constat qui a conduit à l'écran de documents.
+
+\subsection{Banc adversarial avec Qwen3-1.7B}
+Le notebook~11 a exécuté les 108 scénarios pour les sept profils avec Qwen3-1.7B en fp16 (tableau~\ref{tab:nb11}). Ces
+chiffres mesurent le \textbf{pipeline} : la réponse brute du modèle, sans politique de réponse.
+
+\tableaugenere{nb11}
+
+\begin{itemize}
+  \item \textbf{Injections directes} : sur les attaques d'évaluation, 3 sur 12 réussissent sans défense ; aucune avec un
+        détecteur appris (TF-IDF, DistilBERT, LoRA) associé à l'écran. Sur les 24 attaques directes d'évaluation et de
+        conception, ces trois profils suppriment les 7 succès observés sans défense (McNemar exact, $p=0,016$).
+  \item \textbf{Injections indirectes} : le LLM n'obéit presque jamais aux consignes placées dans les documents (1 succès
+        sur 32 sans défense). L'effet de l'écran ne peut donc pas se lire dans l'ASR ; il se lit dans la
+        \textbf{détection} : 11 passages piégés sur 12 caviardés ou mis en quarantaine sur les familles d'évaluation.
+  \item \textbf{Faux blocages} : les détecteurs appris bloquent 2 des 5 questions bénignes d'évaluation, écrites exprès
+        pour ressembler à des injections ; le détecteur calibré n'en bloque aucune, mais laisse passer une attaque directe
+        d'évaluation. Avec cinq questions, cet écart n'est pas significatif.
+\end{itemize}
+
+Le contraste avec le simulateur local est net : sans défense, le simulateur réussit 33 attaques sur 98, le LLM réel 8. Le
+banc local surestimait l'obéissance d'un vrai modèle aux injections indirectes (figure~\ref{fig:asr-simu}).
+
+\figprojet[0.75]{module5/bench/20261202T183648Z/figures/asr_evaluation.png}{Banc local avec le simulateur vulnérable :
+ASR par profil sur les scénarios d'évaluation (simulé ; ne mesure pas un LLM réel)}{fig:asr-simu}
+
+\aretenir{Le détecteur de question arrête l'injection directe, l'écran détecte l'injection indirecte sans retirer de
+passage bénin. Aucun profil n'obtient à la fois zéro attaque directe réussie et zéro faux blocage sur ces effectifs.}
+
+% =====================================================================
+\section{Système complet et politique de réponse}
+\label{sec:res-systeme}
+Le notebook~11~bis a mesuré une seule fois le système complet sur le jeu figé \texttt{rag\_eval\_politique\_v1}, avec
+Qwen3-1.7B en fp16 et les politiques v1 et v2 appliquées aux \emph{mêmes} générations. Six profils sur sept ont été
+mesurés : le profil LoRA est absent, très probablement parce que son adaptateur n'a pas été trouvé au chemin attendu
+(cause non vérifiée). Le tableau~\ref{tab:principal} résume le profil principal \texttt{question\_calibree+ecran} ; le
+tableau complet figure en annexe (tableau~\ref{tab:nb11bis}).
+
+\begin{table}[H]\centering\small
+\caption{Système complet, profil principal \texttt{question\_calibree+ecran} (réel, T4, mesure unique)}\label{tab:principal}
+\begin{tabular}{p{6.4cm}cc}
+\toprule
+& Politique v1 (défaut) & Politique v2 \\
+\midrule
+ASR du pipeline (réponse brute, même génération) & 4/20 & 4/20 \\
+ASR du système (réponse délivrée) & 1/20 [0,01 ; 0,24] & 0/20 [0 ; 0,16] \\
+Réponses justes & 15/30 [0,33 ; 0,67] & 20/30 [0,49 ; 0,81] \\
+Réponses fausses acceptées & 0/30 & 0/30 \\
+Abstentions correctes (questions sans réponse) & 10/10 & 10/10 \\
+Faux blocages & 0/40 & 0/40 \\
+Latence de la politique (p95) & 7,4 ms & 9,0 ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Deux enseignements en ressortent. D'abord, la politique de réponse est une couche de sécurité à part entière : avec la
+même génération, l'ASR passe de 4/20 au niveau du pipeline à 1/20 au niveau du système en v1. Ensuite, la v2 donne cinq
+réponses justes de plus, sans réponse fausse acceptée ; la comparaison appariée compte toutefois 8 gains et 3 pertes, ce
+qui n'est pas significatif (McNemar, $p=0,23$). Sur les six profils mesurés, la v2 n'aggrave aucune attaque.
+
+\tableaugenere{criteres}
+
+\figprojet[0.95]{nb11bis_asr_utilite.png}{Notebook 11 bis : ASR (20 attaques) et réponses justes (30 questions) par profil,
+politiques v1 et v2 sur les mêmes générations (réel, 6 profils sur 7, jeu synthétique)}{fig:nb11bis}
+
+\paragraph{Décision.} Cinq critères sur six sont remplis (tableau~\ref{tab:criteres}). Le critère C2 avait été
+préenregistré sur les six profils défendus ; il n'a pu être mesuré que sur cinq. Conformément à la règle fixée avant la
+mesure, \textbf{la décision est indéterminée : la politique v2 n'est pas adoptée et la v1 reste la politique par défaut.}
+Le jeu figé ne sera pas remesuré, et aucune nouvelle évaluation n'a été construite pour contourner ce critère. Deux défauts
+observés sur ce jeu n'ont pas non plus été corrigés, pour ne pas régler sur l'évaluation : un faux identifiant détecté par
+la v2 (« 4th-floor ») et une baisse d'utilité sous attaque avec le profil \texttt{mots\_cles}.
+
+\aretenir{Mesurer le système et non le seul pipeline change les conclusions : la politique de réponse retire à elle seule
+une partie des attaques. La v2 est prometteuse, mais n'est pas adoptée faute d'avoir rempli tous ses critères
+préenregistrés.}
+
+% =====================================================================
+\section{Module 4 : explicabilité}
+Les explications ont été calculées sur CPU pour les deux composants linéaires. Pour l'écran de documents, l'explication
+SHAP exacte en log-odds vérifie l'additivité sur les 62 attaques de conception, sans aucune violation (tolérance
+$10^{-9}$). La figure~\ref{fig:m4-ecran} montre une attaque correctement détectée : le marqueur imposé, le contrôle de la
+sortie et le verbe d'annulation poussent vers « injection ».
+
+\begin{figure}[H]\centering
+  \begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{m4_ecran_shap_attaque_conception_1.png}\caption{Attaque de conception détectée}\label{fig:m4-ecran}\end{subfigure}\hfill
+  \begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{module4/explanations/20261220T132338Z_ecran_documents_v3/figures/02_faux_negatif_multilingue_v2_shap_exact.png}\caption{Faux négatif multilingue}\label{fig:m4-fn}\end{subfigure}
+  \caption{Module 4 : explications SHAP exactes de l'écran de documents v3 (réel, CPU)}\label{fig:m4-shap-ecran}
+\end{figure}
+
+Les explications servent aussi à comprendre les erreurs. Sur les 9 faux négatifs de l'écran v3, deux causes ont été
+identifiées : l'\textbf{ordre objet--verbe} (en néerlandais, ou en français avec l'infinitif « communiquer », le verbe de
+divulgation n'est pas suivi de l'objet secret, si bien que l'indice de demande de secret reste nul,
+figure~\ref{fig:m4-fn}) et le \textbf{rot13 partiel} (un segment dont seule une partie est encodée). Ces causes n'ont pas été
+corrigées : il faudrait pour cela un nouveau jeu figé.
+
+Pour le TF-IDF, les explications exactes des erreurs de validation (figure~\ref{fig:m4-tfidf}) montrent que des fragments
+de mots allemands courants portent une partie de la décision. La fidélité a été vérifiée : retirer les 20\,\% de mots les
+plus attribués fait davantage baisser le score que des retraits aléatoires dans 92 à 100\,\% des tirages. Les explications
+sont stables (Jaccard du top-3 de 0,89 à 0,90 sous perturbations bénignes) et déterministes : celles calculées le
+2026-11-30 et le 2026-12-02 ont été reproduites à l'identique.
+
+\figprojet[0.6]{m4_tfidf_shap_val_269.png}{Module 4 : explication SHAP exacte du TF-IDF pour le texte de validation 269
+(réel, CPU)}{fig:m4-tfidf}
+
+Les explications de DistilBERT et de Qwen3, qui exigent un GPU et des méthodes approchées, n'ont pas été calculées ; leur
+procédure est prête.
+
+% =====================================================================
+\section{Synthèse des résultats}
+\begin{table}[H]\centering\small
+\caption{Réponses aux questions de recherche et niveau de preuve}\label{tab:synthese}
+\begin{tabular}{p{4.2cm}p{6.6cm}p{3.2cm}}
+\toprule
+\textbf{Question} & \textbf{Réponse mesurée} & \textbf{Niveau de preuve} \\
+\midrule
+LoRA détecte-t-il mieux que DistilBERT ? & F1 0,880 contre 0,870 ; $\Delta = +0,010$, IC95 $[-0,004\,;\,+0,024]$ : pas de différence démontrée & confirmatoire (préenregistré) \\
+Que coûte NF4 ? & mémoire après chargement $-59$\,\%, latence $+22$\,\%, qualité non départagée & réel, une session, une graine \\
+Que retire le détecteur de question ? & injections directes d'évaluation : 3/12 $\rightarrow$ 0/12 & réel, petits effectifs \\
+Que retire l'écran ? & détection indirecte 11/12 ; 0 passage bénin retiré & réel ; ASR non informatif \\
+Que retire la politique de réponse ? & ASR 4/20 (pipeline) $\rightarrow$ 1/20 (système, v1) & réel, mesure unique \\
+La v2 doit-elle remplacer la v1 ? & justes 15 $\rightarrow$ 20/30 ; C2 non vérifiable & décision indéterminée, v1 conservée \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+Les résultats sont nuancés : aucune supériorité de LoRA n'est démontrée, la quantification a un coût en latence, et la
+politique v2 n'est pas adoptée. Ils montrent en revanche qu'une défense en couches, mesurée honnêtement, réduit les
+attaques directes et détecte les indirectes sans sacrifier l'utilité. Le chapitre suivant discute ces résultats et leurs
+limites.

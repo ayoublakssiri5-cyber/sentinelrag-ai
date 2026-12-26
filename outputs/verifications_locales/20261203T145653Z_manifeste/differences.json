@@ -1,0 +1,33 @@
+{
+ "reference": "20261202T185442Z_manifeste",
+ "ajoutes": [
+  "docs/RESULTATS_NOTEBOOK09_QLORA.md"
+ ],
+ "retires": [],
+ "modifies": [
+  "configs/module3_rag.yaml",
+  "docs/API.md",
+  "docs/BILAN_SESSION_AUTONOME_20261202.md",
+  "docs/ETAT_DU_PROJET.md",
+  "docs/GUIDE_REPRISE.md",
+  "docs/JOURNAL_EXPERIENCES.md",
+  "docs/LIMITATIONS_SCIENTIFIQUES.md",
+  "docs/ORDRE_EXECUTION_COLAB.md",
+  "docs/PFE_SENTINELRAG.md",
+  "docs/ROADMAP_FINALISATION.md",
+  "notebooks/05_llm_colab_env_check.ipynb",
+  "notebooks/06_llm_pilot_lora_fp16.ipynb",
+  "notebooks/07_audit_checkpoints_drive_cpu.ipynb",
+  "notebooks/08_lora_fp16_graines_43_44.ipynb",
+  "notebooks/09_qlora_nf4_vs_lora.ipynb",
+  "notebooks/10_evaluation_finale_VERROUILLEE.ipynb",
+  "notebooks/11_rag_securise_llm_banc_adversarial.ipynb",
+  "notebooks/12_benchmark_efficience_fp16_nf4.ipynb",
+  "src/sentinelrag/efficiency/registry.py",
+  "src/sentinelrag/rag/system.py",
+  "tests/test_efficiency_registry.py",
+  "tests/test_rag_system.py",
+  "tools/build_colab_upload.py",
+  "tools/notebook11_12.py"
+ ]
+}

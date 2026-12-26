@@ -1,0 +1,51 @@
+{
+  "session": "20261203T143554Z",
+  "parametres_attendus": 17432576,
+  "adaptateurs": [
+    {
+      "graine": 42,
+      "experience": "Qwen3-1.7B_lora_fp16_lr2e-05_seed42",
+      "evaluation_presente": true,
+      "epoque_retenue": 3,
+      "fichier": "module2/pilot/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/adapter/epoch_3/adapter_model.safetensors",
+      "present": true,
+      "tenseurs": 392,
+      "parametres": 17432576,
+      "finis": true,
+      "octets": 69782384,
+      "sha256": "c6e80d386e3f8e741d60b020b2e42119961fc3ed01032bd6326681d9f7fea971",
+      "last_termine": true,
+      "ok": true
+    },
+    {
+      "graine": 43,
+      "experience": "Qwen3-1.7B_lora_fp16_lr2e-05_seed43",
+      "evaluation_presente": true,
+      "epoque_retenue": 1,
+      "fichier": "module2/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed43/adapter/epoch_1/adapter_model.safetensors",
+      "present": true,
+      "tenseurs": 392,
+      "parametres": 17432576,
+      "finis": true,
+      "octets": 69782384,
+      "sha256": "178daf148b838e7e0774ea84d52ceac3cad16906251bfc85d135c678c4708a5d",
+      "last_termine": true,
+      "ok": true
+    },
+    {
+      "graine": 44,
+      "experience": "Qwen3-1.7B_lora_fp16_lr2e-05_seed44",
+      "evaluation_presente": true,
+      "epoque_retenue": 2,
+      "fichier": "module2/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed44/adapter/epoch_2/adapter_model.safetensors",
+      "present": true,
+      "tenseurs": 392,
+      "parametres": 17432576,
+      "finis": true,
+      "octets": 69782384,
+      "sha256": "442d30fa69fefeca25833bc676aac9720f077210125bb97a3645f31ac7f70070",
+      "last_termine": true,
+      "ok": true
+    }
+  ]
+}

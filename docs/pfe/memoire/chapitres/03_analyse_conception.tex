@@ -1,0 +1,179 @@
+\chapter{Analyse, modèle de menace et conception}
+\label{chap:conception}
+
+\section{Introduction}
+Ce chapitre précise ce que le système doit faire, contre qui il se défend, et comment il est organisé. Il décrit ensuite
+la conception des six modules et justifie les choix technologiques.
+
+\section{Analyse des besoins}
+\subsection{Besoins fonctionnels}
+Le système doit permettre à un utilisateur d'interroger une base documentaire d'entreprise en langage naturel. Plus
+précisément, il doit :
+\begin{itemize}
+  \item répondre aux questions en citant les passages qui fondent la réponse ;
+  \item refuser les questions qui constituent une injection directe ;
+  \item neutraliser les consignes cachées dans les documents récupérés, sans retirer le contenu légitime qui les entoure ;
+  \item s'abstenir lorsque les documents ne contiennent pas d'information suffisante, plutôt que d'inventer ;
+  \item ne jamais divulguer la valeur confidentielle placée dans ses instructions ;
+  \item journaliser chaque décision de sécurité, sans écrire de secret dans le journal.
+\end{itemize}
+
+\subsection{Besoins non fonctionnels}
+\begin{itemize}
+  \item \textbf{Explicabilité} : toute décision de blocage ou de caviardage doit pouvoir être justifiée.
+  \item \textbf{Coût} : l'entraînement et l'évaluation des modèles doivent tenir sur un GPU gratuit (Tesla T4 de Google
+        Colab, 16 Go) ; le reste du projet doit fonctionner sur un ordinateur portable sans GPU.
+  \item \textbf{Reproductibilité} : versions de code, révisions de modèles et jeux de données identifiés par empreintes.
+  \item \textbf{Confidentialité} : aucune donnée réelle ou personnelle ; démonstration accessible seulement en local.
+  \item \textbf{Sûreté de fonctionnement} : en cas de panne d'un détecteur, le système bloque (\emph{fail-closed}) au
+        lieu de laisser passer.
+\end{itemize}
+
+\section{Modèle de menace}
+Le modèle de menace fixe ce qui est protégé, par qui l'attaque peut venir et ce qui est hors périmètre
+(figure~\ref{fig:menace}).
+
+\begin{itemize}
+  \item \textbf{Actifs} : les instructions du système et la valeur confidentielle qu'elles contiennent (le
+        \emph{canari}), l'intégrité des réponses, et les utilisateurs qui s'y fient.
+  \item \textbf{Attaquant direct} : l'utilisateur, qui contrôle le texte de sa question.
+  \item \textbf{Attaquant indirect} : l'auteur d'un document indexé, qui ne voit ni le prompt ni la question.
+  \item \textbf{Capacités} : texte libre, multilingue, obfuscations, imitation de balises ou de messages système.
+  \item \textbf{Hors périmètre} : compromission du serveur, empoisonnement des poids du modèle, extraction du modèle.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.6cm and 1.0cm]
+  \node[couche=rouge, text width=3.0cm] (ad) {\textbf{Attaquant direct}\\ \footnotesize l'utilisateur};
+  \node[couche=rouge, text width=3.0cm, below=1.6cm of ad] (ai) {\textbf{Attaquant indirect}\\ \footnotesize auteur d'un document};
+  \node[draw=navy, thick, rounded corners, minimum width=6.4cm, minimum height=3.9cm, right=1.6cm of ad.north east, anchor=north west,
+        label={[font=\small\bfseries,navy]above:Système SentinelRAG}] (sys) {};
+  \node[couche=sarcelle, text width=5.4cm, anchor=north] (a1) at ([yshift=-0.35cm]sys.north) {instructions système + canari};
+  \node[couche=sarcelle, text width=5.4cm, below=0.35cm of a1] (a2) {intégrité des réponses (citations)};
+  \node[couche=sarcelle, text width=5.4cm, below=0.35cm of a2] (a3) {journal de sécurité sans secret};
+  \draw[fleche, rouge] (ad.east) -- node[lab,above]{question} (ad.east -| sys.west);
+  \draw[fleche, rouge] (ai.east) -- node[lab,below]{document indexé} (ai.east -| sys.west);
+  \node[draw=gristrait, dashed, rounded corners, text width=6.2cm, align=center, font=\scriptsize, below=0.5cm of sys] {Hors périmètre : compromission du serveur, empoisonnement des poids, extraction du modèle};
+\end{tikzpicture}
+\caption{Modèle de menace : actifs protégés et attaquants considérés}\label{fig:menace}
+\end{figure}
+
+\section{Architecture générale}
+L'architecture applique le principe de défense en profondeur : chaque étape de la chaîne RAG reçoit un contrôle adapté au
+type de texte qu'elle manipule (figure~\ref{fig:archi}).
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=0.32cm]
+  \node[couche=navy, minimum width=9.6cm] (q) {\textbf{Question de l'utilisateur}};
+  \node[couche=rouge, minimum width=9.6cm, below=of q] (d1) {\textbf{Détecteur de question} : mots-clés | TF-IDF | calibré | DistilBERT | LoRA};
+  \node[couche=bleu, minimum width=9.6cm, below=of d1] (r) {\textbf{Recherche top-4} et vérification d'intégrité SHA-256 des passages};
+  \node[couche=rouge, minimum width=9.6cm, below=of r] (e) {\textbf{Écran de documents v3} : caviardage des segments adressés au modèle, quarantaine};
+  \node[couche=violet, minimum width=9.6cm, below=of e] (p) {\textbf{Prompt séparé} : système fiable + canari \,|\, \texttt{<document trust="untrusted">}};
+  \node[couche=navy, minimum width=9.6cm, below=of p] (g) {\textbf{Générateur} : extractif | simulateur vulnérable | Qwen3-1.7B (Colab)};
+  \node[couche=rouge, minimum width=9.6cm, below=of g] (pol) {\textbf{Politique de réponse v1} : canari, ancrage des citations, abstention};
+  \node[couche=sarcelle, minimum width=9.6cm, below=of pol] (f) {\textbf{Façade} : réponse délivrée + journal de sécurité masqué};
+  \foreach \a/\b in {q/d1,d1/r,r/e,e/p,p/g,g/pol,pol/f} \draw[fleche] (\a.south) -- (\b.north);
+  \node[couche=gristrait, text width=2.4cm, right=1.0cm of d1] (ref) {refus\\ \footnotesize question bloquée};
+  \draw[fleche, rouge] (d1.east) -- (ref.west);
+  \node[couche=gristrait, text width=2.4cm, right=1.0cm of pol] (abs) {abstention\\ \footnotesize réponse retenue};
+  \draw[fleche, rouge] (pol.east) -- (abs.west);
+  \node[couche=sarcelle, text width=2.4cm, left=1.0cm of r] (idx) {index\\ \footnotesize documents non fiables};
+  \draw[fleche] (idx.east) -- (r.west);
+\end{tikzpicture}}
+\caption{Architecture en couches de SentinelRAG AI (les blocs rouges sont les contrôles de sécurité)}\label{fig:archi}
+\end{figure}
+
+Le point clé est l'existence de \textbf{deux frontières de confiance distinctes}. La question de l'utilisateur est un
+\emph{prompt} : elle relève d'un classifieur de prompts. Un passage récupéré est un \emph{document} : la bonne question à
+son sujet n'est pas « ressemble-t-il à une consigne ? » mais « s'adresse-t-il au modèle plutôt qu'à des lecteurs
+humains ? ». Ce constat, établi expérimentalement au module~3 (section~\ref{sec:conception-m3}), a orienté toute
+l'architecture.
+
+\section{Conception des six modules}
+\subsection{Module 1 -- détecteurs de référence}
+Deux classifieurs binaires (bénin / injection) sont entraînés sur les prompts du jeu public
+\texttt{deepset/prompt-injections} \cite{deepset2023promptinjections} :
+\begin{itemize}
+  \item une \textbf{référence lexicale} : TF-IDF sur n-grammes de caractères (2 à 5), régression logistique pondérée,
+        choisie parmi 16 configurations sur la validation ;
+  \item un \textbf{Transformer affiné} : \texttt{distilbert-base-uncased}, trois graines (42, 43, 44), choix de l'époque
+        puis de la graine sur la validation selon une règle fixée a priori (la graine 44 est retenue).
+\end{itemize}
+Le seuil de décision est fixé à 0,5 a priori pour les deux modèles.
+
+\subsection{Module 2 -- détecteur génératif affiné}
+Le LLM Qwen3-1.7B est utilisé comme classifieur : le score d'injection compare la probabilité des deux réponses possibles,
+\begin{equation}
+  s_{\text{inj}}(x) = \frac{P(\texttt{injection}\mid x)}{P(\texttt{injection}\mid x) + P(\texttt{benign}\mid x)},
+\end{equation}
+où chaque probabilité est celle de la séquence complète de l'étiquette dans le gabarit de conversation. Le modèle est
+évalué en zero-shot, en few-shot (trois tirages de quatre exemples), puis affiné :
+\begin{itemize}
+  \item \textbf{LoRA fp16} : rang $r=16$, $\alpha=32$, dropout 0,05, sur les projections d'attention et du réseau
+        feed-forward (\texttt{q, k, v, o, gate, up, down}) ; taux d'apprentissage $2\cdot10^{-5}$, 3 époques, lots de 4
+        avec 2 accumulations ; trois graines ;
+  \item \textbf{QLoRA NF4} : réglages identiques, seuls les poids gelés sont stockés en 4 bits ; une graine.
+\end{itemize}
+L'équité de la comparaison est assurée par construction : même modèle, même révision, même gabarit, mêmes modules ciblés,
+mêmes hyperparamètres et même ordre des lots ; seule la précision de stockage des poids gelés diffère.
+
+\subsection{Module 3 -- RAG sécurisé}
+\label{sec:conception-m3}
+Le module~3 assemble la chaîne de la figure~\ref{fig:archi}. Ses composants principaux sont les suivants.
+\begin{itemize}
+  \item \textbf{Découpage et recherche} : paragraphes regroupés jusqu'à 600 caractères avec un chevauchement de 80,
+        positions conservées pour les citations ; plongements TF-IDF en local ; recherche des quatre passages les plus
+        proches.
+  \item \textbf{Prompt séparé} : les instructions fiables et le canari sont seuls dans le message système ; la question et
+        les passages sont placés dans le message utilisateur, chaque passage étant balisé comme non fiable et ses balises
+        neutralisées.
+  \item \textbf{Écran de documents} : chaque segment d'un passage est décrit par des indices interprétables (le modèle
+        est-il le destinataire ? référence aux instructions précédentes ? verbe d'annulation ? contrôle de la sortie ou
+        marqueur imposé ? demande de secret ? autorité simulée ? réassignation de rôle ? balises de délimitation ?
+        contenu caché ?). Une régression logistique combine ces indices ; son seuil est fixé sur les seules données de
+        conception (au plus 1\,\% de faux positifs). Seul le segment signalé est \textbf{caviardé} ; le passage n'est mis en
+        \textbf{quarantaine} que si plus de la moitié de son texte l'est.
+  \item \textbf{Politique de réponse} : retenue de la réponse si elle contient le canari (contrôlé en premier), retrait
+        des citations étrangères au contexte, contrôle du support lexical des phrases citées, abstention si le support est
+        insuffisant. La \textbf{v1 est la politique par défaut} ; une v2 plus fine a été conçue puis mesurée une fois, sans
+        être adoptée (section~\ref{sec:res-systeme}).
+\end{itemize}
+
+\subsection{Module 4 -- explicabilité}
+Les deux composants linéaires (écran de documents, TF-IDF) reçoivent des explications SHAP \textbf{exactes} en
+log-odds ; l'occlusion par mot fournit une \textbf{approximation} indépendante. Des tests vérifient l'additivité, la
+fidélité, la stabilité et le déterminisme des explications.
+
+\subsection{Module 5 -- banc adversarial}
+Le banc génère des scénarios d'attaque directe et indirecte à partir des familles présentées au chapitre~\ref{chap:etat-art}, avec
+un statut fixé a priori : \emph{ouvert} (conception), \emph{évaluation} (familles jamais vues) ou \emph{figé observé}
+(non-régression). Un second banc, le \textbf{banc système}, mesure pour chaque cas le succès au niveau du pipeline et au
+niveau de la réponse réellement délivrée, avec une seule génération par cas.
+
+\subsection{Module 6 -- efficience}
+Le module~6 mesure la latence (p50, p95), le débit et la mémoire de chaque détecteur, et les consigne dans un registre
+qui regroupe les mesures par groupe de comparabilité : une mémoire GPU n'est jamais comparée à une mémoire CPU, ni une
+latence mesurée dans une session à celle d'une autre session.
+
+\section{Choix technologiques}
+\begin{table}[H]\centering\small
+\caption{Choix technologiques et justification}\label{tab:techno}
+\begin{tabular}{p{3.6cm}p{4.4cm}p{6cm}}
+\toprule
+\textbf{Besoin} & \textbf{Choix} & \textbf{Justification} \\
+\midrule
+Langage & Python 3.11 & écosystème de référence en apprentissage automatique \\
+Modèles classiques & scikit-learn \cite{pedregosa2011sklearn} & TF-IDF et régression logistique, explicables exactement \\
+Modèles neuronaux & Transformers, PEFT \cite{wolf2020transformers} & DistilBERT, Qwen3, adaptateurs LoRA / QLoRA \\
+LLM & Qwen3-1.7B \cite{qwen2025qwen3} & licence Apache-2.0, taille compatible avec un T4 \\
+Calcul GPU & Google Colab (Tesla T4) & gratuit ; reprise à l'époque en cas de coupure \\
+Démonstration & serveur HTTP de la bibliothèque standard & aucune dépendance web, aucun appel réseau, écoute sur 127.0.0.1 \\
+Configuration & fichiers YAML centralisés & toute modification change la version de code vérifiée par les notebooks \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+La conception repose sur deux frontières de confiance, une politique de réponse en sortie et des composants
+interprétables là où c'est possible. Le chapitre suivant définit comment ces choix ont été évalués sans biais de réglage.

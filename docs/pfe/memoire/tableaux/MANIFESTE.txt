@@ -1,0 +1,15 @@
+# Extraits verbatim des tableaux générés — ne pas éditer ; relancer outils/extraire_tableaux.py
+tableaux.tex  sha256=e2d0b70bdac023dbd3ddb67de65dd4e3e227f424c242cb16e6685b7dba2142dc
+evaluation_finale.tex  sha256=4987b63e0bc39477df44ce446c3c6fe251a32a1eb89cba2e3edc4ee927099a42
+
+tab_m1.tex  <- tableaux.tex  sha256=9677629687b44eb7c3b295f0fcca841b3ed0808e8cdd6b9e6b2183f2d7b176cd
+tab_m2.tex  <- tableaux.tex  sha256=7145f6261682e169e10e5b327041305909ecb29ebca97e9f6801b15f9eaf621b
+tab_m6gpu.tex  <- tableaux.tex  sha256=9e82b9b3ee55ce3d6b40b80d571433607695ec25eb8602cdf8e80395867e1bf5
+tab_m6cpu.tex  <- tableaux.tex  sha256=e97e1b6e74740bc8289b977a8a44bd2efef20560aaf3b41e22b30b6ce5cdd9ea
+tab_nb11.tex  <- tableaux.tex  sha256=503a479859b6cec10ee0bcc7429767febe7843d97fed0dd8ce3e87b6a370df0f
+tab_nb11bis.tex  <- tableaux.tex  sha256=514c38bcc304d5e8ad47500b34ffd40bb86268fe0b6dc0f1e69b563304bbac23
+tab_criteres.tex  <- tableaux.tex  sha256=9d20e4f2c9d97ae65f703157b108f89c9f936b14064ebb0f150b7edd8c9e7330
+tab_final_external_eval_v1.tex  <- evaluation_finale.tex  sha256=7ce649f465bfd9827f3954c755cd9f37e9fe58937c2940abbd31b5ff10846578
+tab_final_test_historique.tex  <- evaluation_finale.tex  sha256=bd9d76677d105476faae240957b7ff20d8809a9312e9d00474d35333c4961943
+tab_final_principale.tex  <- evaluation_finale.tex  sha256=4802dd8e771939448ca4e78386dc3118e84961fff872cd6baf92ee6f634f040f
+tab_final_sources.tex  <- evaluation_finale.tex  sha256=df552abb7393baca0b312972304b10ff0caf6ac259aba0cc4e06780f8c8d4892

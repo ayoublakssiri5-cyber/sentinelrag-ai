@@ -1,0 +1,17 @@
+{
+ "reference": "20261202T185200Z_manifeste",
+ "ajoutes": [
+  "docs/API.md",
+  "docs/ETAT_DU_PROJET.md",
+  "docs/GUIDE_REPRISE.md",
+  "docs/LIMITATIONS_SCIENTIFIQUES.md",
+  "docs/ROADMAP_FINALISATION.md"
+ ],
+ "retires": [],
+ "modifies": [
+  "app/static/index.html",
+  "docs/CONCEPTION_MODULE3_RAG.md",
+  "docs/JOURNAL_EXPERIENCES.md",
+  "docs/PFE_SENTINELRAG.md"
+ ]
+}

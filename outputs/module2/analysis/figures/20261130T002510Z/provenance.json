@@ -1,0 +1,30 @@
+{
+  "entrees": {
+    "nf4": "C:\\Users\\ayoub\\sentinelrag-ai\\outputs\\module2\\analysis\\nf4\\20261130T002334Z",
+    "compare_val": "C:\\Users\\ayoub\\sentinelrag-ai\\outputs\\module2\\analysis\\compare_val\\20261129T221538Z",
+    "val_train_links": "C:\\Users\\ayoub\\sentinelrag-ai\\outputs\\module2\\analysis\\val_train_links\\20261129T221053Z",
+    "fn_269": "C:\\Users\\ayoub\\sentinelrag-ai\\outputs\\module2\\analysis\\fn_269\\20261129T221404Z"
+  },
+  "pilote": "C:\\Users\\ayoub\\sentinelrag-ai\\outputs\\module2\\pilot\\colab\\20261129T213505Z",
+  "figures": [
+    "fig1_nf4_marges.png",
+    "fig2_nf4_distributions.png",
+    "fig3_nf4_roc.png",
+    "fig4_comparaison_f1.png",
+    "fig5_liens_val_train.png",
+    "fig6_pilote_courbes.png",
+    "fig7_fn269_scores.png"
+  ],
+  "provenance": {
+    "genere_le_utc": "2026-11-30T00:25:13Z",
+    "donnees": "train + val uniquement",
+    "test_et_externe": "non lus (lecture refusée par analysis_common)",
+    "sha256_train_val": {
+      "train": "c493e0e0d8520b120076a5dfd5ba0980cf7b022511aa903923be68038738b1fc",
+      "val": "9ca6e934ef6929a54656eae76b232442c0f871bc09146145f46717807d3792b8"
+    },
+    "pilote": "outputs/module2/pilot/colab/20261129T213505Z",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1"
+  }
+}

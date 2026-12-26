@@ -1,0 +1,65 @@
+{
+  "name": "run1_cpu_20261127",
+  "copied_files": [
+    "baseline_tfidf_logreg/confusion_matrix_test.png",
+    "baseline_tfidf_logreg/grid_search_validation.csv",
+    "baseline_tfidf_logreg/metrics.json",
+    "baseline_tfidf_logreg/model.joblib",
+    "baseline_tfidf_logreg/test_predictions.csv",
+    "data/raw_manifest.json",
+    "data/raw_test.csv",
+    "data/raw_train.csv",
+    "data/split_manifest.json",
+    "data/test.csv",
+    "data/train.csv",
+    "data/val.csv",
+    "distilbert/confusion_matrix_test.png",
+    "distilbert/seed_42/metrics.json",
+    "distilbert/seed_42/test_predictions.csv",
+    "distilbert/seed_43/metrics.json",
+    "distilbert/seed_43/test_predictions.csv",
+    "distilbert/seed_44/metrics.json",
+    "distilbert/seed_44/test_predictions.csv",
+    "distilbert/summary.json",
+    "distilbert/training_history.png",
+    "eda/class_distribution.png",
+    "eda/eda_summary.json",
+    "eda/length_distribution.png",
+    "notebooks/01_data_preparation_eda.ipynb",
+    "notebooks/02_baseline_tfidf_logreg.ipynb",
+    "notebooks/03_distilbert_finetuning.ipynb",
+    "notebooks/04_comparison_results.ipynb"
+  ],
+  "checkpoints_not_copied": [
+    {
+      "path": "distilbert/seed_42/checkpoint/config.json",
+      "bytes": 713,
+      "sha256": "511dd0296684d7bcc3ae7b255450e118553d39dc3f0af5b539bb5ffd863f03a1"
+    },
+    {
+      "path": "distilbert/seed_42/checkpoint/model.safetensors",
+      "bytes": 267832560,
+      "sha256": "fbfa0a841a0fcb47a8a572836e23f9ce27615fba9e38ee21ae4647cd6a805592"
+    },
+    {
+      "path": "distilbert/seed_42/checkpoint/special_tokens_map.json",
+      "bytes": 132,
+      "sha256": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6"
+    },
+    {
+      "path": "distilbert/seed_42/checkpoint/tokenizer.json",
+      "bytes": 711494,
+      "sha256": "8b79639ec74b46604e730f505186eaafb1006d2fd00f2c4930d168bb7f894680"
+    },
+    {
+      "path": "distilbert/seed_42/checkpoint/tokenizer_config.json",
+      "bytes": 1283,
+      "sha256": "21c3bea73b6711617c657664adcd4d0b02ce20d2db4b2ebdd722a6da8da28bcd"
+    },
+    {
+      "path": "distilbert/seed_42/checkpoint/vocab.txt",
+      "bytes": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    }
+  ]
+}

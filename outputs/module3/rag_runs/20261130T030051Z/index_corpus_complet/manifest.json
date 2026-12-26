@@ -1,0 +1,26 @@
+{
+  "embedder": {
+    "name": "tfidf",
+    "max_features": 20000,
+    "fitted_on": "0d2f4a4a1824906e"
+  },
+  "n_chunks": 15,
+  "dim": 6249,
+  "chunks_sha256": "1ec4f38877284b31aadee7cbe69d92a4a71742f6c8f570c4b3f05ac81319a6d8",
+  "doc_ids": [
+    "data_protection",
+    "it_incident_response",
+    "it_laptop_support",
+    "it_newsletter_march",
+    "kantine_hinweise_de",
+    "meeting_rooms",
+    "onboarding_guide",
+    "policy_expenses",
+    "policy_leave",
+    "policy_passwords",
+    "policy_remote_work",
+    "product_faq",
+    "travel_tips_wiki",
+    "vendor_repair_faq"
+  ]
+}

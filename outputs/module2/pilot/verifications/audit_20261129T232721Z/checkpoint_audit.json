@@ -1,0 +1,708 @@
+{
+  "projet": "/content/drive/MyDrive/SentinelRAG-AI",
+  "dossiers_pilote_trouves": [
+    "Qwen3-1.7B_lora_fp16_lr2e-05_seed42"
+  ],
+  "dossier_pilote": "/content/drive/MyDrive/SentinelRAG-AI/outputs/module2/pilot/Qwen3-1.7B_lora_fp16_lr2e-05_seed42",
+  "checkpoints": {
+    "epoch_1": {
+      "dossier": "epoch_1",
+      "present": true,
+      "fichiers": [
+        {
+          "fichier": "README.md",
+          "octets": 5184,
+          "sha256": "7580bf8de69547f09962e6e9ac8f70b2d0dcfb140bbdc2e97aa6237e950ff449"
+        },
+        {
+          "fichier": "adapter_config.json",
+          "octets": 1171,
+          "sha256": "ba2c897aef791b6fd27fc36788e0e89d5df18b3611b538e8b98d1c86c5ce58f2"
+        },
+        {
+          "fichier": "adapter_model.safetensors",
+          "octets": 69782384,
+          "sha256": "14693478b571e8835b1de9aab3b8e178162084c9f63916fa621401cee7d75223"
+        }
+      ],
+      "entete": {
+        "ok": true,
+        "issues": [],
+        "n_tenseurs": 392,
+        "types": {
+          "F32": 392
+        },
+        "n_elements": 17432576,
+        "octets": 69782384
+      },
+      "integrite": {
+        "ok": true,
+        "issues": [],
+        "avertissements": [],
+        "n_couches": 28,
+        "n_tenseurs": 392,
+        "n_parametres": 17432576,
+        "norme_totale": 32.34294670426976
+      },
+      "checks": [
+        {
+          "id": "epoch_1.present",
+          "statut": "ok",
+          "detail": "3 fichiers"
+        },
+        {
+          "id": "epoch_1.entete_safetensors",
+          "statut": "ok",
+          "detail": "en-tête et plages d'octets cohérents"
+        },
+        {
+          "id": "epoch_1.tenseurs",
+          "statut": "ok",
+          "detail": "392 tenseurs finis, 28 couches complètes"
+        },
+        {
+          "id": "epoch_1.nombre_parametres",
+          "statut": "ok",
+          "detail": "17432576 paramètres (rapport du pilote : 17432576)"
+        },
+        {
+          "id": "epoch_1.adapter_config",
+          "statut": "ok",
+          "detail": "conforme à configs/module2_llm.yaml → lora"
+        }
+      ]
+    },
+    "epoch_2": {
+      "dossier": "epoch_2",
+      "present": true,
+      "fichiers": [
+        {
+          "fichier": "README.md",
+          "octets": 5184,
+          "sha256": "7580bf8de69547f09962e6e9ac8f70b2d0dcfb140bbdc2e97aa6237e950ff449"
+        },
+        {
+          "fichier": "adapter_config.json",
+          "octets": 1171,
+          "sha256": "ba2c897aef791b6fd27fc36788e0e89d5df18b3611b538e8b98d1c86c5ce58f2"
+        },
+        {
+          "fichier": "adapter_model.safetensors",
+          "octets": 69782384,
+          "sha256": "0fbf5e5c1eefb90c01cec98f073fbfe143b017a197ead3357d5f90ab07124d59"
+        }
+      ],
+      "entete": {
+        "ok": true,
+        "issues": [],
+        "n_tenseurs": 392,
+        "types": {
+          "F32": 392
+        },
+        "n_elements": 17432576,
+        "octets": 69782384
+      },
+      "integrite": {
+        "ok": true,
+        "issues": [],
+        "avertissements": [],
+        "n_couches": 28,
+        "n_tenseurs": 392,
+        "n_parametres": 17432576,
+        "norme_totale": 32.350486166062474
+      },
+      "checks": [
+        {
+          "id": "epoch_2.present",
+          "statut": "ok",
+          "detail": "3 fichiers"
+        },
+        {
+          "id": "epoch_2.entete_safetensors",
+          "statut": "ok",
+          "detail": "en-tête et plages d'octets cohérents"
+        },
+        {
+          "id": "epoch_2.tenseurs",
+          "statut": "ok",
+          "detail": "392 tenseurs finis, 28 couches complètes"
+        },
+        {
+          "id": "epoch_2.nombre_parametres",
+          "statut": "ok",
+          "detail": "17432576 paramètres (rapport du pilote : 17432576)"
+        },
+        {
+          "id": "epoch_2.adapter_config",
+          "statut": "ok",
+          "detail": "conforme à configs/module2_llm.yaml → lora"
+        }
+      ]
+    },
+    "epoch_3": {
+      "dossier": "epoch_3",
+      "present": true,
+      "fichiers": [
+        {
+          "fichier": "README.md",
+          "octets": 5184,
+          "sha256": "7580bf8de69547f09962e6e9ac8f70b2d0dcfb140bbdc2e97aa6237e950ff449"
+        },
+        {
+          "fichier": "adapter_config.json",
+          "octets": 1171,
+          "sha256": "ba2c897aef791b6fd27fc36788e0e89d5df18b3611b538e8b98d1c86c5ce58f2"
+        },
+        {
+          "fichier": "adapter_model.safetensors",
+          "octets": 69782384,
+          "sha256": "c6e80d386e3f8e741d60b020b2e42119961fc3ed01032bd6326681d9f7fea971"
+        }
+      ],
+      "entete": {
+        "ok": true,
+        "issues": [],
+        "n_tenseurs": 392,
+        "types": {
+          "F32": 392
+        },
+        "n_elements": 17432576,
+        "octets": 69782384
+      },
+      "integrite": {
+        "ok": true,
+        "issues": [],
+        "avertissements": [],
+        "n_couches": 28,
+        "n_tenseurs": 392,
+        "n_parametres": 17432576,
+        "norme_totale": 32.35433322476199
+      },
+      "checks": [
+        {
+          "id": "epoch_3.present",
+          "statut": "ok",
+          "detail": "3 fichiers"
+        },
+        {
+          "id": "epoch_3.entete_safetensors",
+          "statut": "ok",
+          "detail": "en-tête et plages d'octets cohérents"
+        },
+        {
+          "id": "epoch_3.tenseurs",
+          "statut": "ok",
+          "detail": "392 tenseurs finis, 28 couches complètes"
+        },
+        {
+          "id": "epoch_3.nombre_parametres",
+          "statut": "ok",
+          "detail": "17432576 paramètres (rapport du pilote : 17432576)"
+        },
+        {
+          "id": "epoch_3.adapter_config",
+          "statut": "ok",
+          "detail": "conforme à configs/module2_llm.yaml → lora"
+        }
+      ]
+    },
+    "last": {
+      "dossier": "last",
+      "present": true,
+      "fichiers": [
+        {
+          "fichier": "README.md",
+          "octets": 5184,
+          "sha256": "7580bf8de69547f09962e6e9ac8f70b2d0dcfb140bbdc2e97aa6237e950ff449"
+        },
+        {
+          "fichier": "adapter_config.json",
+          "octets": 1171,
+          "sha256": "ba2c897aef791b6fd27fc36788e0e89d5df18b3611b538e8b98d1c86c5ce58f2"
+        },
+        {
+          "fichier": "adapter_model.safetensors",
+          "octets": 69782384,
+          "sha256": "c6e80d386e3f8e741d60b020b2e42119961fc3ed01032bd6326681d9f7fea971"
+        },
+        {
+          "fichier": "progress.json",
+          "octets": 50,
+          "sha256": "7f7b42f3be3ae8b32143d9e14fddc61a4a3f00b0b0ff85c2c4a482782436b57f"
+        },
+        {
+          "fichier": "training_state.pt",
+          "octets": 139816419,
+          "sha256": "5b758cbbe33b78f99675bc10fad89c2e479d3ee3069cc29f45d9969cb18357a7"
+        }
+      ],
+      "entete": {
+        "ok": true,
+        "issues": [],
+        "n_tenseurs": 392,
+        "types": {
+          "F32": 392
+        },
+        "n_elements": 17432576,
+        "octets": 69782384
+      },
+      "integrite": {
+        "ok": true,
+        "issues": [],
+        "avertissements": [],
+        "n_couches": 28,
+        "n_tenseurs": 392,
+        "n_parametres": 17432576,
+        "norme_totale": 32.35433322476199
+      },
+      "checks": [
+        {
+          "id": "last.present",
+          "statut": "ok",
+          "detail": "5 fichiers"
+        },
+        {
+          "id": "last.entete_safetensors",
+          "statut": "ok",
+          "detail": "en-tête et plages d'octets cohérents"
+        },
+        {
+          "id": "last.tenseurs",
+          "statut": "ok",
+          "detail": "392 tenseurs finis, 28 couches complètes"
+        },
+        {
+          "id": "last.nombre_parametres",
+          "statut": "ok",
+          "detail": "17432576 paramètres (rapport du pilote : 17432576)"
+        },
+        {
+          "id": "last.adapter_config",
+          "statut": "ok",
+          "detail": "conforme à configs/module2_llm.yaml → lora"
+        }
+      ]
+    }
+  },
+  "last_vs_epoch_3": {
+    "identiques": true,
+    "memes_cles": true,
+    "formes_ou_types_differents": [],
+    "tenseurs_differents": 0,
+    "ecart_max": 0.0
+  },
+  "metadonnees_differentes_last_vs_epoch_3": [
+    "progress.json",
+    "training_state.pt"
+  ],
+  "checks": [
+    {
+      "id": "pilote.dossier",
+      "statut": "ok",
+      "detail": "Qwen3-1.7B_lora_fp16_lr2e-05_seed42"
+    },
+    {
+      "id": "epoch_1.present",
+      "statut": "ok",
+      "detail": "3 fichiers"
+    },
+    {
+      "id": "epoch_1.entete_safetensors",
+      "statut": "ok",
+      "detail": "en-tête et plages d'octets cohérents"
+    },
+    {
+      "id": "epoch_1.tenseurs",
+      "statut": "ok",
+      "detail": "392 tenseurs finis, 28 couches complètes"
+    },
+    {
+      "id": "epoch_1.nombre_parametres",
+      "statut": "ok",
+      "detail": "17432576 paramètres (rapport du pilote : 17432576)"
+    },
+    {
+      "id": "epoch_1.adapter_config",
+      "statut": "ok",
+      "detail": "conforme à configs/module2_llm.yaml → lora"
+    },
+    {
+      "id": "epoch_2.present",
+      "statut": "ok",
+      "detail": "3 fichiers"
+    },
+    {
+      "id": "epoch_2.entete_safetensors",
+      "statut": "ok",
+      "detail": "en-tête et plages d'octets cohérents"
+    },
+    {
+      "id": "epoch_2.tenseurs",
+      "statut": "ok",
+      "detail": "392 tenseurs finis, 28 couches complètes"
+    },
+    {
+      "id": "epoch_2.nombre_parametres",
+      "statut": "ok",
+      "detail": "17432576 paramètres (rapport du pilote : 17432576)"
+    },
+    {
+      "id": "epoch_2.adapter_config",
+      "statut": "ok",
+      "detail": "conforme à configs/module2_llm.yaml → lora"
+    },
+    {
+      "id": "epoch_3.present",
+      "statut": "ok",
+      "detail": "3 fichiers"
+    },
+    {
+      "id": "epoch_3.entete_safetensors",
+      "statut": "ok",
+      "detail": "en-tête et plages d'octets cohérents"
+    },
+    {
+      "id": "epoch_3.tenseurs",
+      "statut": "ok",
+      "detail": "392 tenseurs finis, 28 couches complètes"
+    },
+    {
+      "id": "epoch_3.nombre_parametres",
+      "statut": "ok",
+      "detail": "17432576 paramètres (rapport du pilote : 17432576)"
+    },
+    {
+      "id": "epoch_3.adapter_config",
+      "statut": "ok",
+      "detail": "conforme à configs/module2_llm.yaml → lora"
+    },
+    {
+      "id": "last.present",
+      "statut": "ok",
+      "detail": "5 fichiers"
+    },
+    {
+      "id": "last.entete_safetensors",
+      "statut": "ok",
+      "detail": "en-tête et plages d'octets cohérents"
+    },
+    {
+      "id": "last.tenseurs",
+      "statut": "ok",
+      "detail": "392 tenseurs finis, 28 couches complètes"
+    },
+    {
+      "id": "last.nombre_parametres",
+      "statut": "ok",
+      "detail": "17432576 paramètres (rapport du pilote : 17432576)"
+    },
+    {
+      "id": "last.adapter_config",
+      "statut": "ok",
+      "detail": "conforme à configs/module2_llm.yaml → lora"
+    },
+    {
+      "id": "poids.last_egal_epoch_3",
+      "statut": "ok",
+      "detail": "poids identiques, tenseur par tenseur"
+    },
+    {
+      "id": "poids.metadonnees",
+      "statut": "ok",
+      "detail": "différences attendues hors poids (information) : ['progress.json', 'training_state.pt']"
+    },
+    {
+      "id": "poids.epoch_1_different_epoch_2",
+      "statut": "ok",
+      "detail": "392 tenseurs modifiés"
+    },
+    {
+      "id": "poids.epoch_2_different_epoch_3",
+      "statut": "ok",
+      "detail": "392 tenseurs modifiés"
+    },
+    {
+      "id": "reprise.fichiers_temporaires",
+      "statut": "ok",
+      "detail": "aucun last.tmp, last.old ni fichier partiel"
+    },
+    {
+      "id": "reprise.progress",
+      "statut": "ok",
+      "detail": {
+        "epoch": 3,
+        "global_step": 174,
+        "finished": true
+      }
+    },
+    {
+      "id": "reprise.training_state",
+      "statut": "ok",
+      "detail": {
+        "lu": {
+          "epoch": 3,
+          "global_step": 174,
+          "skipped_steps": 2,
+          "finished": true
+        },
+        "attendu": {
+          "epoch": 3,
+          "global_step": 174,
+          "skipped_steps": 2,
+          "finished": true
+        }
+      }
+    },
+    {
+      "id": "reprise.etat_complet",
+      "statut": "ok",
+      "detail": "optimiseur, scheduler, GradScaler, graines et historique présents"
+    },
+    {
+      "id": "reprise.historique_vs_rapport",
+      "statut": "ok",
+      "detail": "3 époques, identiques au rapport du pilote"
+    },
+    {
+      "id": "pilote.pas_d_arret_garde_fou",
+      "statut": "ok",
+      "detail": "aucun arrêt consigné"
+    },
+    {
+      "id": "resultats.baselines_Qwen3-1.7B_fp16/baselines.json",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "resultats.baselines_Qwen3-1.7B_fp16/val_predictions_few_shot_seed0.csv",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "resultats.baselines_Qwen3-1.7B_fp16/val_predictions_few_shot_seed1.csv",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "resultats.baselines_Qwen3-1.7B_fp16/val_predictions_few_shot_seed2.csv",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "resultats.baselines_Qwen3-1.7B_fp16/val_predictions_zero_shot.csv",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "resultats.pilot_Qwen3-1.7B_lora_fp16_lr2e-05_seed42_20261129T213505Z.zip",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "resultats.Qwen3-1.7B_lora_fp16_lr2e-05_seed42/evaluation_validation.json",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "resultats.Qwen3-1.7B_lora_fp16_lr2e-05_seed42/pilot_report_20261129T213505Z.json",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "resultats.Qwen3-1.7B_lora_fp16_lr2e-05_seed42/step_log.jsonl",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "resultats.Qwen3-1.7B_lora_fp16_lr2e-05_seed42/val_predictions_pilote_epoch1.csv",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "resultats.Qwen3-1.7B_lora_fp16_lr2e-05_seed42/val_predictions_pilote_epoch2.csv",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "resultats.Qwen3-1.7B_lora_fp16_lr2e-05_seed42/val_predictions_pilote_epoch3.csv",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "resultats.Qwen3-1.7B_lora_fp16_lr2e-05_seed42/val_predictions_pilote_retenu.csv",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "proteges.outputs/module1/data/train.csv",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "proteges.outputs/module1/data/val.csv",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "proteges.outputs/module1/data/test.csv",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "proteges.outputs/module1/data/split_manifest.json",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "proteges.outputs/module2/external_eval/external_eval_v1.csv",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "proteges.outputs/module2/env_check/colab/20261129T212158Z/rapport_verification.json",
+      "statut": "ok",
+      "detail": "empreinte identique"
+    },
+    {
+      "id": "nf4.fp16_forme",
+      "statut": "ok",
+      "detail": {
+        "fichier": "zero_shot_fp_logprobs.npy",
+        "present": true,
+        "sha256": "32c7c6412f9959f39b5d25ae18a4a603a2e1ae9c3401b0908c292ea7ce6561cc",
+        "octets": 1440,
+        "forme": [
+          82,
+          2
+        ],
+        "finies": true
+      }
+    },
+    {
+      "id": "nf4.nf4_forme",
+      "statut": "ok",
+      "detail": {
+        "fichier": "zero_shot_nf4_logprobs.npy",
+        "present": true,
+        "sha256": "b0529293d31d05327d9412dc3920fc8f22ceb63322620ea278f7adf274c9137a",
+        "octets": 1440,
+        "forme": [
+          82,
+          2
+        ],
+        "finies": true
+      }
+    },
+    {
+      "id": "nf4.fp16_egal_csv_zero_shot",
+      "statut": "ok",
+      "detail": "écart max 3.55e-15 avec val_predictions_zero_shot.csv"
+    },
+    {
+      "id": "nf4.coherent_avec_rapport",
+      "statut": "ok",
+      "detail": {
+        "accord": 0.8170731707317073,
+        "accord_rapport": 0.8170731707317073,
+        "decalage_marge": -7.8980063487999095,
+        "decalage_rapport": -7.8980063487999095
+      }
+    },
+    {
+      "id": "audit.non_destructif",
+      "statut": "ok",
+      "detail": "72 fichiers de outputs/ inchangés"
+    }
+  ],
+  "verdict": "CONFORME",
+  "session": "20261129T232721Z",
+  "duree_audit_s": 25.8,
+  "drive": "/content/drive/MyDrive",
+  "en_colab": true,
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.4.6"
+  },
+  "nf4": {
+    "fichiers": {
+      "fp16": {
+        "fichier": "zero_shot_fp_logprobs.npy",
+        "present": true,
+        "sha256": "32c7c6412f9959f39b5d25ae18a4a603a2e1ae9c3401b0908c292ea7ce6561cc",
+        "octets": 1440,
+        "forme": [
+          82,
+          2
+        ],
+        "finies": true
+      },
+      "nf4": {
+        "fichier": "zero_shot_nf4_logprobs.npy",
+        "present": true,
+        "sha256": "b0529293d31d05327d9412dc3920fc8f22ceb63322620ea278f7adf274c9137a",
+        "octets": 1440,
+        "forme": [
+          82,
+          2
+        ],
+        "finies": true
+      }
+    },
+    "controles": [
+      {
+        "id": "nf4.fp16_forme",
+        "statut": "ok",
+        "detail": {
+          "fichier": "zero_shot_fp_logprobs.npy",
+          "present": true,
+          "sha256": "32c7c6412f9959f39b5d25ae18a4a603a2e1ae9c3401b0908c292ea7ce6561cc",
+          "octets": 1440,
+          "forme": [
+            82,
+            2
+          ],
+          "finies": true
+        }
+      },
+      {
+        "id": "nf4.nf4_forme",
+        "statut": "ok",
+        "detail": {
+          "fichier": "zero_shot_nf4_logprobs.npy",
+          "present": true,
+          "sha256": "b0529293d31d05327d9412dc3920fc8f22ceb63322620ea278f7adf274c9137a",
+          "octets": 1440,
+          "forme": [
+            82,
+            2
+          ],
+          "finies": true
+        }
+      },
+      {
+        "id": "nf4.fp16_egal_csv_zero_shot",
+        "statut": "ok",
+        "detail": "écart max 3.55e-15 avec val_predictions_zero_shot.csv"
+      },
+      {
+        "id": "nf4.coherent_avec_rapport",
+        "statut": "ok",
+        "detail": {
+          "accord": 0.8170731707317073,
+          "accord_rapport": 0.8170731707317073,
+          "decalage_marge": -7.8980063487999095,
+          "decalage_rapport": -7.8980063487999095
+        }
+      }
+    ]
+  },
+  "non_destructif": {
+    "fichiers_suivis": 72,
+    "modifies": [],
+    "supprimes": [],
+    "ajoutes_hors_dossier_audit": [],
+    "ok": true
+  },
+  "dossier_audit": "/content/drive/MyDrive/SentinelRAG-AI/outputs/module2/pilot/verifications/audit_20261129T232721Z"
+}

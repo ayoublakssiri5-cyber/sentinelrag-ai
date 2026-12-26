@@ -1,0 +1,2 @@
+Exécution fautive (2026-12-03) : les rapports des graines 43/44 recopiés dans l'archive du notebook 09 étaient comptés deux fois.
+Corrigé dans efficiency/registry.py (dédoublonnage) ; exécution valide : 20261203T145258Z.

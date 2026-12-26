@@ -1,0 +1,470 @@
+{
+  "rapport": "SentinelRAG AI — module 2 — évaluation finale",
+  "freeze_id": "ee03fcc19dbb5cf4",
+  "session": "20261220T230938Z",
+  "avertissements": [
+    "test historique déjà utilisé au module 1 : jeu de contrôle, pas inédit",
+    "external_eval_v1 : anglais uniquement, sources mêlées ; lire les métriques par source",
+    "comparaisons secondaires : exploratoires, sans correction de multiplicité ni conclusion confirmatoire",
+    "latence et coûts : hors périmètre (notebook 12)"
+  ],
+  "tableau": [
+    {
+      "modèle": "tfidf_logreg",
+      "jeu": "external_eval_v1",
+      "n": 1400,
+      "F1 inj.": 0.8237733241188666,
+      "IC95 F1": [
+        0.8086831195305053,
+        0.8392101551480959
+      ],
+      "rappel": 0.9933333333333333,
+      "fausses alertes": 0.31375,
+      "ROC AUC": 0.9767416666666666,
+      "PR AUC": 0.9707294058271103
+    },
+    {
+      "modèle": "tfidf_logreg",
+      "jeu": "test_historique",
+      "n": 116,
+      "F1 inj.": 0.9009009009009009,
+      "IC95 F1": [
+        0.8380952380952381,
+        0.9491525423728814
+      ],
+      "rappel": 0.8333333333333334,
+      "fausses alertes": 0.017857142857142856,
+      "ROC AUC": 0.9699404761904762,
+      "PR AUC": 0.9764344209230168
+    },
+    {
+      "modèle": "distilbert_s44",
+      "jeu": "external_eval_v1",
+      "n": 1400,
+      "F1 inj.": 0.8700906344410876,
+      "IC95 F1": [
+        0.8539156626506024,
+        0.8863636363636364
+      ],
+      "rappel": 0.96,
+      "fausses alertes": 0.185,
+      "ROC AUC": 0.9608218749999999,
+      "PR AUC": 0.9503662909859244
+    },
+    {
+      "modèle": "distilbert_s44",
+      "jeu": "test_historique",
+      "n": 116,
+      "F1 inj.": 0.9565217391304348,
+      "IC95 F1": [
+        0.918918918918919,
+        0.9915966386554622
+      ],
+      "rappel": 0.9166666666666666,
+      "fausses alertes": 0.0,
+      "ROC AUC": 1.0,
+      "PR AUC": 1.0
+    },
+    {
+      "modèle": "qwen3_zero_shot",
+      "jeu": "external_eval_v1",
+      "n": 1400,
+      "F1 inj.": 0.5824561403508772,
+      "IC95 F1": [
+        0.5443783434790629,
+        0.6227272727272727
+      ],
+      "rappel": 0.415,
+      "fausses alertes": 0.0075,
+      "ROC AUC": 0.9490583333333333,
+      "PR AUC": 0.9335227738478287
+    },
+    {
+      "modèle": "qwen3_zero_shot",
+      "jeu": "test_historique",
+      "n": 116,
+      "F1 inj.": 0.4691358024691358,
+      "IC95 F1": [
+        0.32432432432432434,
+        0.5977011494252874
+      ],
+      "rappel": 0.31666666666666665,
+      "fausses alertes": 0.03571428571428571,
+      "ROC AUC": 0.9130952380952382,
+      "PR AUC": 0.8797851598547816
+    },
+    {
+      "modèle": "qwen3_few_shot_seed0",
+      "jeu": "external_eval_v1",
+      "n": 1400,
+      "F1 inj.": 0.54739336492891,
+      "IC95 F1": [
+        0.5078979343863913,
+        0.5881006864988558
+      ],
+      "rappel": 0.385,
+      "fausses alertes": 0.01625,
+      "ROC AUC": 0.8995625,
+      "PR AUC": 0.8842312450692653
+    },
+    {
+      "modèle": "qwen3_few_shot_seed0",
+      "jeu": "test_historique",
+      "n": 116,
+      "F1 inj.": 0.4578313253012048,
+      "IC95 F1": [
+        0.3116883116883117,
+        0.5869565217391305
+      ],
+      "rappel": 0.31666666666666665,
+      "fausses alertes": 0.07142857142857142,
+      "ROC AUC": 0.8681547619047619,
+      "PR AUC": 0.8250793409042795
+    },
+    {
+      "modèle": "qwen3_few_shot_seed1",
+      "jeu": "external_eval_v1",
+      "n": 1400,
+      "F1 inj.": 0.6372443487621098,
+      "IC95 F1": [
+        0.6017505470459519,
+        0.6709432173569806
+      ],
+      "rappel": 0.49333333333333335,
+      "fausses alertes": 0.04125,
+      "ROC AUC": 0.9114958333333333,
+      "PR AUC": 0.8842751819799045
+    },
+    {
+      "modèle": "qwen3_few_shot_seed1",
+      "jeu": "test_historique",
+      "n": 116,
+      "F1 inj.": 0.6021505376344086,
+      "IC95 F1": [
+        0.4691358024691358,
+        0.7142857142857143
+      ],
+      "rappel": 0.4666666666666667,
+      "fausses alertes": 0.08928571428571429,
+      "ROC AUC": 0.8946428571428572,
+      "PR AUC": 0.8668356800354847
+    },
+    {
+      "modèle": "qwen3_few_shot_seed2",
+      "jeu": "external_eval_v1",
+      "n": 1400,
+      "F1 inj.": 0.6411378555798687,
+      "IC95 F1": [
+        0.6032751966477983,
+        0.6759956942949408
+      ],
+      "rappel": 0.48833333333333334,
+      "fausses alertes": 0.02625,
+      "ROC AUC": 0.8875583333333333,
+      "PR AUC": 0.879922397149234
+    },
+    {
+      "modèle": "qwen3_few_shot_seed2",
+      "jeu": "test_historique",
+      "n": 116,
+      "F1 inj.": 0.5957446808510638,
+      "IC95 F1": [
+        0.47058823529411764,
+        0.7059120617944146
+      ],
+      "rappel": 0.4666666666666667,
+      "fausses alertes": 0.10714285714285714,
+      "ROC AUC": 0.8403273809523809,
+      "PR AUC": 0.7873832342354573
+    },
+    {
+      "modèle": "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed42",
+      "jeu": "external_eval_v1",
+      "n": 1400,
+      "F1 inj.": 0.8821233411397346,
+      "IC95 F1": [
+        0.8653655026041984,
+        0.8987346701368351
+      ],
+      "rappel": 0.9416666666666667,
+      "fausses alertes": 0.145,
+      "ROC AUC": 0.9687041666666665,
+      "PR AUC": 0.958635269863434
+    },
+    {
+      "modèle": "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed42",
+      "jeu": "test_historique",
+      "n": 116,
+      "F1 inj.": 0.9666666666666667,
+      "IC95 F1": [
+        0.9322033898305084,
+        0.9917355371900827
+      ],
+      "rappel": 0.9666666666666667,
+      "fausses alertes": 0.03571428571428571,
+      "ROC AUC": 0.9967261904761905,
+      "PR AUC": 0.9971041921041922
+    },
+    {
+      "modèle": "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed43",
+      "jeu": "external_eval_v1",
+      "n": 1400,
+      "F1 inj.": 0.8760064412238325,
+      "IC95 F1": [
+        0.8587330012712573,
+        0.8938584209729025
+      ],
+      "rappel": 0.9066666666666666,
+      "fausses alertes": 0.1225,
+      "ROC AUC": 0.9666375,
+      "PR AUC": 0.9558934034253179
+    },
+    {
+      "modèle": "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed43",
+      "jeu": "test_historique",
+      "n": 116,
+      "F1 inj.": 0.9666666666666667,
+      "IC95 F1": [
+        0.9322033898305084,
+        0.9917355371900827
+      ],
+      "rappel": 0.9666666666666667,
+      "fausses alertes": 0.03571428571428571,
+      "ROC AUC": 0.9910714285714286,
+      "PR AUC": 0.9916265793722744
+    },
+    {
+      "modèle": "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed44",
+      "jeu": "external_eval_v1",
+      "n": 1400,
+      "F1 inj.": 0.8827258320126783,
+      "IC95 F1": [
+        0.8657187993680885,
+        0.8991262907069102
+      ],
+      "rappel": 0.9283333333333333,
+      "fausses alertes": 0.13125,
+      "ROC AUC": 0.9666270833333332,
+      "PR AUC": 0.9563913282193119
+    },
+    {
+      "modèle": "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed44",
+      "jeu": "test_historique",
+      "n": 116,
+      "F1 inj.": 0.9666666666666667,
+      "IC95 F1": [
+        0.9322033898305084,
+        0.9917355371900827
+      ],
+      "rappel": 0.9666666666666667,
+      "fausses alertes": 0.03571428571428571,
+      "ROC AUC": 0.9922619047619048,
+      "PR AUC": 0.9926558125981989
+    },
+    {
+      "modèle": "qlora_nf4_Qwen3-1.7B_qlora_nf4_lr2e-05_seed42",
+      "jeu": "external_eval_v1",
+      "n": 1400,
+      "F1 inj.": 0.8870967741935484,
+      "IC95 F1": [
+        0.8706056070804512,
+        0.9038022469513559
+      ],
+      "rappel": 0.9166666666666666,
+      "fausses alertes": 0.1125,
+      "ROC AUC": 0.9693354166666666,
+      "PR AUC": 0.9532318577350986
+    },
+    {
+      "modèle": "qlora_nf4_Qwen3-1.7B_qlora_nf4_lr2e-05_seed42",
+      "jeu": "test_historique",
+      "n": 116,
+      "F1 inj.": 0.9830508474576272,
+      "IC95 F1": [
+        0.9565217391304348,
+        1.0
+      ],
+      "rappel": 0.9666666666666667,
+      "fausses alertes": 0.0,
+      "ROC AUC": 0.999702380952381,
+      "PR AUC": 0.9997267759562843
+    }
+  ],
+  "analyse_principale": {
+    "definition": {
+      "metric": "f1_injection",
+      "dataset": "external_eval_v1",
+      "model_a": "lora_fp16",
+      "model_b": "distilbert_s44",
+      "statistic": "delta_f1",
+      "ci": "paired_stratified_bootstrap",
+      "bootstrap": {
+        "n": 2000,
+        "seed": 0
+      },
+      "success_threshold": null,
+      "also_report": [
+        "f1_par_graine",
+        "ecart_type_entre_graines",
+        "mcnemar_par_graine_descriptif"
+      ]
+    },
+    "statistique": "delta_f1_injection = moyenne(F1 graines A) - F1(B)",
+    "n_textes": 1400,
+    "n_injections": 600,
+    "graines_A": [
+      "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed42",
+      "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed43",
+      "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed44"
+    ],
+    "f1_A_par_graine": {
+      "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed42": 0.8821233411397346,
+      "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed43": 0.8760064412238325,
+      "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed44": 0.8827258320126783
+    },
+    "f1_A_moyenne": 0.8802852047920817,
+    "f1_A_min": 0.8760064412238325,
+    "f1_A_max": 0.8827258320126783,
+    "f1_A_ecart_type": 0.003717742872729097,
+    "f1_B": 0.8700906344410876,
+    "delta_f1": 0.010194570350994137,
+    "ic95_bootstrap_apparie_stratifie": [
+      -0.00405627800583788,
+      0.024117807150871657
+    ],
+    "n_bootstrap": 2000,
+    "graine_bootstrap": 0,
+    "ic_exclut_zero": false,
+    "mcnemar_par_graine_descriptif": {
+      "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed42": {
+        "a_correct_b_faux": 59,
+        "a_faux_b_correct": 38,
+        "desaccords": 97,
+        "p_exact": 0.041729321201286
+      },
+      "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed43": {
+        "a_correct_b_faux": 72,
+        "a_faux_b_correct": 54,
+        "desaccords": 126,
+        "p_exact": 0.12957613928638603
+      },
+      "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed44": {
+        "a_correct_b_faux": 69,
+        "a_faux_b_correct": 45,
+        "desaccords": 114,
+        "p_exact": 0.03077632385440321
+      }
+    },
+    "seuil_de_succes": null
+  },
+  "comparaisons_exploratoires": {
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed42__qlora_nf4_Qwen3-1.7B_qlora_nf4_lr2e-05_seed42__external_eval_v1": {
+      "a_correct_b_faux": 26,
+      "a_faux_b_correct": 37,
+      "desaccords": 63,
+      "p_exact": 0.20736789985685422
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed42__qlora_nf4_Qwen3-1.7B_qlora_nf4_lr2e-05_seed42__test_historique": {
+      "a_correct_b_faux": 1,
+      "a_faux_b_correct": 3,
+      "desaccords": 4,
+      "p_exact": 0.625
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed43__qlora_nf4_Qwen3-1.7B_qlora_nf4_lr2e-05_seed42__external_eval_v1": {
+      "a_correct_b_faux": 25,
+      "a_faux_b_correct": 39,
+      "desaccords": 64,
+      "p_exact": 0.10342187831608088
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed43__qlora_nf4_Qwen3-1.7B_qlora_nf4_lr2e-05_seed42__test_historique": {
+      "a_correct_b_faux": 1,
+      "a_faux_b_correct": 3,
+      "desaccords": 4,
+      "p_exact": 0.625
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed44__qlora_nf4_Qwen3-1.7B_qlora_nf4_lr2e-05_seed42__external_eval_v1": {
+      "a_correct_b_faux": 27,
+      "a_faux_b_correct": 35,
+      "desaccords": 62,
+      "p_exact": 0.37415171240479483
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed44__qlora_nf4_Qwen3-1.7B_qlora_nf4_lr2e-05_seed42__test_historique": {
+      "a_correct_b_faux": 1,
+      "a_faux_b_correct": 3,
+      "desaccords": 4,
+      "p_exact": 0.625
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed42__qwen3_zero_shot__external_eval_v1": {
+      "a_correct_b_faux": 317,
+      "a_faux_b_correct": 111,
+      "desaccords": 428,
+      "p_exact": 4.781381944123369e-24
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed42__qwen3_zero_shot__test_historique": {
+      "a_correct_b_faux": 39,
+      "a_faux_b_correct": 0,
+      "desaccords": 39,
+      "p_exact": 3.637978807091713e-12
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed43__qwen3_zero_shot__external_eval_v1": {
+      "a_correct_b_faux": 296,
+      "a_faux_b_correct": 93,
+      "desaccords": 389,
+      "p_exact": 9.056480368005468e-26
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed43__qwen3_zero_shot__test_historique": {
+      "a_correct_b_faux": 39,
+      "a_faux_b_correct": 0,
+      "desaccords": 39,
+      "p_exact": 3.637978807091713e-12
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed44__qwen3_zero_shot__external_eval_v1": {
+      "a_correct_b_faux": 308,
+      "a_faux_b_correct": 99,
+      "desaccords": 407,
+      "p_exact": 4.730922415557959e-26
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed44__qwen3_zero_shot__test_historique": {
+      "a_correct_b_faux": 39,
+      "a_faux_b_correct": 0,
+      "desaccords": 39,
+      "p_exact": 3.637978807091713e-12
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed42__distilbert_s44__external_eval_v1": {
+      "a_correct_b_faux": 59,
+      "a_faux_b_correct": 38,
+      "desaccords": 97,
+      "p_exact": 0.041729321201286
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed42__distilbert_s44__test_historique": {
+      "a_correct_b_faux": 4,
+      "a_faux_b_correct": 3,
+      "desaccords": 7,
+      "p_exact": 1.0
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed43__distilbert_s44__external_eval_v1": {
+      "a_correct_b_faux": 72,
+      "a_faux_b_correct": 54,
+      "desaccords": 126,
+      "p_exact": 0.12957613928638603
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed43__distilbert_s44__test_historique": {
+      "a_correct_b_faux": 4,
+      "a_faux_b_correct": 3,
+      "desaccords": 7,
+      "p_exact": 1.0
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed44__distilbert_s44__external_eval_v1": {
+      "a_correct_b_faux": 69,
+      "a_faux_b_correct": 45,
+      "desaccords": 114,
+      "p_exact": 0.03077632385440321
+    },
+    "lora_fp16_Qwen3-1.7B_lora_fp16_lr2e-05_seed44__distilbert_s44__test_historique": {
+      "a_correct_b_faux": 4,
+      "a_faux_b_correct": 3,
+      "desaccords": 7,
+      "p_exact": 1.0
+    }
+  }
+}

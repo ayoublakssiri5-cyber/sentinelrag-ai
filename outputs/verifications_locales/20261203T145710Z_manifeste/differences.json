@@ -1,0 +1,19 @@
+{
+ "reference": "20261203T145653Z_manifeste",
+ "ajoutes": [],
+ "retires": [],
+ "modifies": [
+  "docs/ETAT_DU_PROJET.md",
+  "docs/GUIDE_REPRISE.md",
+  "docs/ORDRE_EXECUTION_COLAB.md",
+  "docs/ROADMAP_FINALISATION.md",
+  "notebooks/05_llm_colab_env_check.ipynb",
+  "notebooks/06_llm_pilot_lora_fp16.ipynb",
+  "notebooks/07_audit_checkpoints_drive_cpu.ipynb",
+  "notebooks/08_lora_fp16_graines_43_44.ipynb",
+  "notebooks/09_qlora_nf4_vs_lora.ipynb",
+  "notebooks/10_evaluation_finale_VERROUILLEE.ipynb",
+  "notebooks/11_rag_securise_llm_banc_adversarial.ipynb",
+  "notebooks/12_benchmark_efficience_fp16_nf4.ipynb"
+ ]
+}

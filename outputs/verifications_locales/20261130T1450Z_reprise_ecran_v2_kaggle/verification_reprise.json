@@ -1,0 +1,31 @@
+{
+  "date_utc": "2026-11-30",
+  "contexte": "reprise après arrêt non prévu (batterie) le 2026-11-30 à 05:00:55 ; dernier fichier projet écrit à 03:15",
+  "etat_avant_reprise": {
+    "tests": "109/109 OK",
+    "dist_kaggle_be7b83db3f03": "empreintes identiques à 20261130T0315Z_kaggle09k_module3/empreintes_dist_kaggle.json"
+  },
+  "nouvelle_version": "95a75eba58c8",
+  "dist_kaggle": {
+    "09k_qlora_nf4_kaggle.ipynb": "c42619b43eed1f53daeec05cc21aa869e2a4fda995a1e91be53ac413c2fb9cf2",
+    "PROCEDURE_KAGGLE.md": "8c576625a48d7c44a1abc1b1823800b229597e2220b776d8d48bb2c2718bf907",
+    "sentinelrag_kaggle_bundle.zip": "e8b651338b66d472d6cba393f3baac7d4eef9e2f340274e9d2f4ab0808fdd0af"
+  },
+  "archive_be7b83db3f03": {
+    "09k_qlora_nf4_kaggle.ipynb": "7123b20e1dd9c5875270fa68957f326878ec21551560058a4ee374f742b49702",
+    "LISEZMOI.txt": "275afb26df204a4e463c58ceb47d5c2dbf0343f2524231406101babbb43b8c68",
+    "PROCEDURE_KAGGLE.md": "d5ab922951c904b21240a0254ff3061d28df58df01655ca556a8838b56b815d7",
+    "sentinelrag_kaggle_bundle.zip": "b58d8ee5a106ece0ad14ca1048206ea929d72086cc2c756eb47c05b90c760d91"
+  },
+  "diff_paquet_ancien_nouveau": [
+    "SentinelRAG-AI/configs/module3_rag.yaml",
+    "SentinelRAG-AI/kaggle_bundle.json",
+    "SentinelRAG-AI/src/sentinelrag/rag/document_screen.py"
+  ],
+  "diff_notebook": "cellule 1 seulement : EXPECTED_VERSION be7b83db3f03 -> 95a75eba58c8",
+  "simulation_kaggle": "NON relancée : elle entraîne un modèle minuscule sur le CPU (consigne : aucun entraînement local). Justification : code QLoRA et notebook identiques octet pour octet hors constante de version ; contrôle statique fait (version paquet = version notebook, empreintes internes du paquet exactes, aucun test/external/poids).",
+  "module3": {
+    "evaluation_ecran": "outputs/module3/document_screen/20261130T143600Z",
+    "rag_runs": "outputs/module3/rag_runs/20261130T143623Z"
+  }
+}

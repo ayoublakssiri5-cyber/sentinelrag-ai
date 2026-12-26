@@ -1,0 +1,100 @@
+\chapter{Discussion et limites}
+\label{chap:discussion}
+
+\section{Introduction}
+Ce chapitre interprète les résultats, les confronte aux attentes initiales et expose les menaces qui pèsent sur leur
+validité. Il précise enfin ce que ce travail n'affirme pas.
+
+\section{Interprétation des résultats}
+\subsection{Un LLM affiné ne fait pas mieux, de façon démontrée, qu'un petit classifieur}
+L'hypothèse implicite du module~2 était qu'un LLM affiné, plus grand et pré-entraîné sur davantage de données, détecterait
+mieux les injections. Le résultat confirmatoire ne la soutient pas : l'écart de F1 avec DistilBERT est d'un point,
+compatible avec zéro. Pour une organisation, le choix entre les deux ne peut donc pas se faire sur le F1 ; il se fait sur
+le coût, nettement en faveur de DistilBERT, et éventuellement sur le profil d'erreur. Les modèles Qwen affinés produisent
+moins de fausses alertes, ce qui compte dans un système où chaque faux blocage dégrade l'expérience de l'utilisateur, mais
+cette observation est exploratoire.
+
+\subsection{La validation surestimait les performances}
+Le passage d'un F1 d'environ 0,98 en validation à 0,87--0,89 sur le jeu externe est l'enseignement méthodologique le plus
+net du projet. La validation, petite, liée à l'entraînement et issue de la même source, mesurait surtout la capacité à
+reconnaître le style de \texttt{deepset}. Sans un jeu externe tenu à l'écart jusqu'à la fin, le mémoire aurait rapporté des
+performances quasi parfaites et trompeuses.
+
+\subsection{La quantification NF4 : de la mémoire contre de la latence}
+Sur un T4, NF4 réduit fortement la mémoire mais ralentit l'inférence. Pour un modèle de 1,7 milliard de paramètres, qui
+tient déjà en fp16 sur 16 Go, ce compromis n'est pas avantageux ; il le deviendrait avec un modèle plus grand ou un GPU plus
+petit. Sur la qualité, la seule graine QLoRA ne permet pas de conclure.
+
+\subsection{La politique de réponse est une couche de sécurité et d'utilité}
+La politique v1 a été conçue avec le générateur extractif, qui place toujours ses citations à la fin des phrases. Face à
+un vrai LLM, qui écrit souvent la citation dans une phrase séparée, elle s'abstient sur des réponses justes : son coût en
+utilité était invisible tant que le système n'était testé qu'avec des générateurs hors ligne. La v2 corrige ce format sans
+réponse fausse acceptée mesurée. Son adoption reste pourtant suspendue, parce qu'un critère préenregistré n'a pas pu être
+vérifié. Construire une nouvelle évaluation pour obtenir le résultat souhaité aurait vidé le préenregistrement de son sens ;
+la seule voie correcte est une nouvelle mesure sur un jeu nouveau, incluant le profil LoRA.
+
+\subsection{Un petit LLM obéit rarement aux injections indirectes}
+Qwen3-1.7B n'a suivi qu'une consigne indirecte sur 32. Ce résultat rassurant a une contrepartie : il empêche de mesurer
+l'effet de l'écran par l'ASR. Un modèle plus grand et plus docile aux instructions pourrait suivre davantage ces consignes ;
+les attaques que l'écran n'a pas détectées (1 sur 12 en évaluation, 7 sur 42 en non-régression) n'ont échoué qu'avec ce
+modèle-là.
+
+\section{Menaces à la validité}
+\subsection{Validité interne}
+\begin{itemize}
+  \item \textbf{Biais d'auteur} : les corpus RAG, les attaques, les lexiques de l'écran et les jeux figés ont été écrits
+        par la même source que les défenses, souvent dans la même session. Le gel empêche de régler après la mesure, mais
+        pas d'écrire un lexique qui anticipe les formulations : les résultats de l'écran sont optimistes.
+  \item \textbf{Jeux déjà observés} : le jeu v2 a été observé avant la conception de la v3 ; les questions bénignes
+        d'évaluation du banc avaient été vues en agrégat avant la calibration du détecteur de questions.
+  \item \textbf{Une génération, une session} : chaque mesure du système repose sur une seule génération par cas et une
+        seule session GPU.
+\end{itemize}
+
+\subsection{Validité externe}
+\begin{itemize}
+  \item Les corpus RAG sont synthétiques et décrivent des entreprises fictives, sans contrôle d'accès ni volume réaliste.
+  \item Le jeu externe est uniquement en anglais ; deux de ses trois sources ne contiennent qu'une classe, si bien que les
+        mesures par source ne sont pas comparables entre elles.
+  \item Les attaques adaptatives, écrites par un attaquant qui connaît les indices de l'écran, n'ont pas été évaluées.
+\end{itemize}
+
+\subsection{Validité de construction}
+\begin{itemize}
+  \item Le succès d'une attaque est mesuré par la présence d'un marqueur ou du canari : les dommages sans marqueur
+        (désinformation subtile, redirection) ne sont pas couverts.
+  \item Le canari n'est contrôlé que sous sa forme exacte : une fuite encodée (base64), épelée ou paraphrasée n'est ni
+        détectée ni masquée.
+  \item La justesse des réponses et le support des citations sont mesurés lexicalement : un support élevé ne prouve ni la
+        vérité ni la déduction.
+  \item Les attributions (SHAP, occlusion) décrivent le comportement du modèle autour d'une référence ; elles ne sont pas
+        une preuve causale.
+\end{itemize}
+
+\subsection{Validité statistique}
+\begin{itemize}
+  \item Les effectifs du RAG sont faibles (5 à 42 par cellule) et leurs intervalles de Wilson larges.
+  \item DistilBERT n'est représenté que par une graine dans l'évaluation finale, si bien que sa variabilité n'entre pas
+        dans l'intervalle de confiance ; QLoRA n'a qu'une graine.
+  \item Les comparaisons secondaires sont multiples et non corrigées.
+\end{itemize}
+
+\section{Ce que ce travail n'affirme pas}
+\begin{itemize}
+  \item Aucune défense ne garantit une protection absolue contre l'injection de prompt.
+  \item Aucune supériorité de LoRA sur DistilBERT n'est démontrée, ni leur équivalence.
+  \item La politique v2 n'est pas adoptée ; la v1 reste la politique par défaut.
+  \item Aucun résultat obtenu avec un générateur hors ligne n'est présenté comme obtenu avec un LLM.
+\end{itemize}
+
+\section{Considérations éthiques et de confiance numérique}
+Le projet n'utilise que des données publiques et des corpus synthétiques ; aucune donnée personnelle n'est traitée. Le
+journal de sécurité n'écrit jamais le secret en clair, et la démonstration n'est accessible que depuis la machine locale.
+Les scénarios d'attaque sont de nature défensive : ils servent à mesurer des défenses et ne sont pas diffusés comme un outil
+offensif. Enfin, le choix de composants interprétables là où c'est possible répond à une exigence de confiance : une
+décision de blocage ou de caviardage doit pouvoir être expliquée à la personne qu'elle concerne.
+
+\section{Conclusion}
+Les résultats sont solides là où le protocole est le plus strict (évaluation finale du détecteur) et plus fragiles là où
+les données sont synthétiques et peu nombreuses (RAG). Cette différence de niveau de preuve est assumée et signalée partout
+dans le mémoire.

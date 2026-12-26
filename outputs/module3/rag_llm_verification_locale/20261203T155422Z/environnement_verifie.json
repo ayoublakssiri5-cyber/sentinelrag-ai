@@ -1,0 +1,44 @@
+{
+  "tfidf": {
+    "fichier": "module1/baseline_tfidf_logreg/model.joblib",
+    "present": true,
+    "versions_figees": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.8.0",
+      "narwhals": "2.30.0",
+      "cloudpickle": "3.1.3"
+    },
+    "scikit_learn_environnement_principal": "1.6.1",
+    "utilisable": true,
+    "sha256_ok": true,
+    "reference": {
+      "reference": "C:/Users/ayoub/sentinelrag-ai/outputs/module1/baseline_tfidf_logreg/val_predictions.csv",
+      "n": 82,
+      "ecart_max_scores": 0.0,
+      "decisions_differentes": 0,
+      "tolerance": 1e-09,
+      "ok": true
+    },
+    "versions_chargees": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.8.0"
+    }
+  },
+  "composants_rag": {
+    "ok": true,
+    "tolerance": 1e-09,
+    "ecarts": {
+      "ecran_seuil": 0.0,
+      "ecran_biais": 0.0,
+      "ecran_poids_max": 0.0,
+      "t_haut": 0.0
+    },
+    "questions_recuperation_differente": []
+  }
+}

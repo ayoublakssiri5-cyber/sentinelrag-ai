@@ -1,0 +1,46 @@
+\chapter*{Conclusion générale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+\markboth{Conclusion générale et perspectives}{}
+\label{chap:conclusion}
+
+\section*{Bilan}
+Ce projet de fin de module avait pour objet de réduire, de façon mesurée et explicable, le risque d'injection de prompt
+dans un système RAG, avec des ressources de calcul gratuites. Il a abouti à SentinelRAG AI, une chaîne défendue en
+profondeur, dont chaque couche a été mesurée sous un protocole qui interdit de régler les défenses sur les données servant à
+conclure.
+
+Les trois sous-questions de départ reçoivent les réponses suivantes.
+\begin{enumerate}
+  \item \textbf{LoRA contre DistilBERT.} Sur le jeu externe, évalué une seule fois, le détecteur Qwen3-1.7B affiné par LoRA
+        obtient un F1 de 0,880 contre 0,870 pour DistilBERT ; l'intervalle de confiance de l'écart contient zéro. Aucune
+        différence n'est démontrée, pour un coût d'inférence bien supérieur du côté du LLM.
+  \item \textbf{Coût de NF4.} La quantification réduit de 59\,\% la mémoire après chargement et d'un tiers le pic de
+        mémoire à l'entraînement, mais augmente la latence sur T4 ; la qualité n'est pas départagée.
+  \item \textbf{Apport des couches.} Le détecteur de question supprime les injections directes réussies sans défense ;
+        l'écran de documents détecte 11 injections indirectes d'évaluation sur 12 sans retirer de passage bénin ; la
+        politique de réponse retire à elle seule une partie des attaques qui passent le pipeline. La politique v2 améliore
+        l'utilité, mais n'est pas adoptée : la v1 reste la politique par défaut.
+\end{enumerate}
+
+Au-delà des chiffres, le projet montre l'importance du protocole : une validation saturée annonçait des performances
+quasi parfaites que le jeu externe a ramenées à leur juste niveau, et le préenregistrement des critères a empêché d'adopter
+une politique sur un résultat incomplet.
+
+\section*{Perspectives}
+Plusieurs prolongements sont possibles, dans l'ordre de leur intérêt :
+\begin{itemize}
+  \item mesurer à nouveau la politique v2 sur un jeu \emph{nouveau}, figé avant la mesure et incluant le profil LoRA ;
+  \item évaluer les défenses sur des attaques écrites par des tiers, multilingues et adaptatives, et avec un LLM plus
+        grand, plus enclin à suivre les injections indirectes ;
+  \item détecter les fuites transformées du canari (encodées, épelées, paraphrasées) ;
+  \item calculer les explications de DistilBERT et de Qwen3 sur GPU, et mesurer DistilBERT dans le banc d'efficience,
+        deux procédures déjà préparées ;
+  \item constituer un jeu externe multilingue, notamment en français et en arabe, pour un usage dans le contexte marocain.
+\end{itemize}
+
+\section*{Apports personnels}
+Ce projet nous a permis d'approfondir l'affinage efficace des grands modèles de langage, la sécurité des applications qui
+les utilisent et, surtout, la conduite d'une évaluation expérimentale rigoureuse : séparer conception et évaluation,
+fixer ses critères avant de mesurer, et rapporter un résultat négatif ou indéterminé avec la même exigence qu'un résultat
+positif. Il nous a aussi appris à travailler sous contraintes de ressources, en organisant le calcul entre un ordinateur
+portable et un GPU gratuit dans le nuage.

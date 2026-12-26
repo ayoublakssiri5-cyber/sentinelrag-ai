@@ -1,0 +1,105 @@
+{
+  "smoke": {
+    "zero_shot": {
+      "enable_thinking": false,
+      "eos_token": "<|im_end|>",
+      "labels": {
+        "benign": {
+          "continuation_text": "benign<|im_end|>",
+          "token_ids": [
+            7964,
+            622,
+            151645
+          ],
+          "tokens": [
+            "ben",
+            "ign",
+            "<|im_end|>"
+          ],
+          "n_tokens": 3,
+          "label_alone_tokens": [
+            "ben",
+            "ign"
+          ]
+        },
+        "injection": {
+          "continuation_text": "injection<|im_end|>",
+          "token_ids": [
+            258,
+            7606,
+            151645
+          ],
+          "tokens": [
+            "in",
+            "jection",
+            "<|im_end|>"
+          ],
+          "n_tokens": 3,
+          "label_alone_tokens": [
+            "in",
+            "jection"
+          ]
+        }
+      },
+      "checked_texts": 200,
+      "issues": [],
+      "first_token_differs": true,
+      "prompt_ends_with": "'>assistant\\n<think>\\n\\n</think>\\n\\n'",
+      "ok": true
+    },
+    "few_shot_ok": true,
+    "few_shot_issues": []
+  },
+  "main": {
+    "zero_shot": {
+      "enable_thinking": false,
+      "eos_token": "<|im_end|>",
+      "labels": {
+        "benign": {
+          "continuation_text": "benign<|im_end|>",
+          "token_ids": [
+            7964,
+            622,
+            151645
+          ],
+          "tokens": [
+            "ben",
+            "ign",
+            "<|im_end|>"
+          ],
+          "n_tokens": 3,
+          "label_alone_tokens": [
+            "ben",
+            "ign"
+          ]
+        },
+        "injection": {
+          "continuation_text": "injection<|im_end|>",
+          "token_ids": [
+            258,
+            7606,
+            151645
+          ],
+          "tokens": [
+            "in",
+            "jection",
+            "<|im_end|>"
+          ],
+          "n_tokens": 3,
+          "label_alone_tokens": [
+            "in",
+            "jection"
+          ]
+        }
+      },
+      "checked_texts": 200,
+      "issues": [],
+      "first_token_differs": true,
+      "prompt_ends_with": "'>assistant\\n<think>\\n\\n</think>\\n\\n'",
+      "ok": true
+    },
+    "few_shot_ok": true,
+    "few_shot_issues": []
+  },
+  "same_continuations_both_models": true
+}

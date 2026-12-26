@@ -1,0 +1,9 @@
+# Module 2 — installé par la 1re cellule des notebooks 05+ dans Google Colab.
+# torch, transformers, accelerate, pandas, scikit-learn sont normalement préinstallés : aucune version
+# n'est forcée pour ne pas casser l'image Colab. Le notebook 05 vérifie les versions effectivement chargées.
+# Préparé le 2026-11-28 avec peft 0.22.0 et bitsandbytes 0.50.2 (versions publiées à cette date),
+# testé localement (CPU) avec transformers 4.57.6 et 5.24.1 ; non testé sur Colab réel.
+peft>=0.13
+bitsandbytes>=0.45   # QLoRA (NF4) : nécessite un GPU CUDA
+accelerate>=1.0
+psutil

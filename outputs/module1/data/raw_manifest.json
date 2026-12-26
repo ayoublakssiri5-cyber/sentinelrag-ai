@@ -1,0 +1,49 @@
+{
+  "dataset": "deepset/prompt-injections",
+  "requested_revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+  "effective_revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+  "revision_matches_pinned": true,
+  "load_method": "datasets-server",
+  "failed_methods": {
+    "datasets.load_dataset": "ModuleNotFoundError: No module named 'datasets'",
+    "parquet@revision": "ImportError: Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.\nA suitable version of pyarrow or fastparquet is required for parquet support.\nTrying to import the above resulted in these errors:\n - `Import pyarrow` failed. pyarrow is required for parquet support. Use pip, conda, "
+  },
+  "downloaded_at_utc": "2026-11-27T19:50:57Z",
+  "metadata_pinned_revision": {
+    "id": "deepset/prompt-injections",
+    "sha": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+    "last_modified": "2024-07-30T16:12:57.000Z",
+    "gated": false,
+    "license_tags": [
+      "apache-2.0"
+    ],
+    "license_card": "apache-2.0",
+    "license_in_dataset_info": "cc-by-4.0",
+    "declared_splits": {
+      "train": 546,
+      "test": 116
+    },
+    "features": [
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "label",
+        "dtype": "int64"
+      }
+    ],
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/test-00000-of-00001-701d16158af87368.parquet",
+      "data/train-00000-of-00001-9564e8b05b4757ab.parquet",
+      "gitattributes.txt"
+    ]
+  },
+  "current_hub_sha": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+  "n_rows": {
+    "train": 546,
+    "test": 116
+  }
+}

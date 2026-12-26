@@ -1,0 +1,23 @@
+{
+  "seed": 44,
+  "device": "cpu",
+  "train_time_s": 1477.2769417762756,
+  "best_epoch_original": 5,
+  "best_epoch_regenerated": 5,
+  "test_pred_agreement": 1.0,
+  "test_score_max_abs_diff": 2.9608917206935814e-08,
+  "environment": {
+    "timestamp_utc": "2026-11-27T21:05:08Z",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "runtime": "local",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.1",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "datasets": null,
+    "cuda_available": false,
+    "device_name": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel"
+  }
+}

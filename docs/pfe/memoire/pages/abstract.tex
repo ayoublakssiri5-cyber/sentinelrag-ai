@@ -1,0 +1,28 @@
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{Abstract}{}
+
+\begin{otherlanguage}{english}
+Assistants built on large language models (LLMs) and retrieval-augmented generation (RAG) place trusted instructions
+and untrusted content in the same prompt. This exposes them to \emph{prompt injection}: direct, when the user tries to
+hijack the assistant, and indirect, when the malicious instruction is hidden in an indexed document.
+
+This thesis presents \textbf{SentinelRAG AI}, a defence-in-depth RAG pipeline measured layer by layer. It is organised in
+six modules: baseline detectors (TF-IDF, DistilBERT); fine-tuning of Qwen3-1.7B with LoRA (fp16) and QLoRA (NF4); a secured
+RAG (interpretable document screen, prompt separation, answer policy with citation grounding, abstention and retention of
+a ``canary'' secret); exact explanations for the linear components; an adversarial benchmark; and an efficiency registry.
+The evaluation relies on test sets frozen before the evaluated code, pre-registered criteria and a single-use final
+evaluation.
+
+On the external set \texttt{external\_eval\_v1} (1,400 texts), the LoRA detector (three seeds) reaches an F1 score of 0.880
+versus 0.870 for DistilBERT: the $+0.010$ difference has a 95\,\% confidence interval of $[-0.004; +0.024]$, so
+\textbf{no difference is demonstrated}. NF4 quantisation reduces GPU memory after loading by 59\,\%, at the cost of higher
+latency on a T4 GPU. On the full system, answer policy v2 increases correct answers (from 15 to 20 out of 30) with no wrong
+answer accepted, but one pre-registered criterion could not be checked: the decision is undetermined and
+\textbf{policy v1 remains the default}. The RAG corpora are synthetic and the final evaluation is in English only: these
+results are not a guarantee of security in production.
+
+\medskip
+\noindent\textbf{Keywords:} prompt injection, retrieval-augmented generation (RAG), large language models, LoRA, QLoRA,
+explainability, adversarial machine learning, single-use evaluation.
+\end{otherlanguage}

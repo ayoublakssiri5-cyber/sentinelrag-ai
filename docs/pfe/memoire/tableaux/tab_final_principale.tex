@@ -1,0 +1,18 @@
+\begin{table}[ht]
+\centering\small
+\caption{Comparaison principale préregistrée -- external\_eval\_v1, F1 injection (gel ee03fcc19dbb5cf4)}
+\label{tab:final_principale}
+\begin{tabular}{lr}
+\toprule
+élément & valeur \\ \midrule
+F1 LoRA fp16 (moyenne de 3 graines) & 0.8803 (min 0.8760, max 0.8827, é.-t. 0.0037) \\
+F1 DistilBERT s44 & 0.8701 \\
+ΔF1 = LoRA − DistilBERT & +0.0102 \\
+IC95 bootstrap stratifié apparié (2 000) & [-0.0041 ; +0.0241] \\
+IC excluant 0 (règle préenregistrée) & non \\
+McNemar LoRA fp16 s42 vs DistilBERT (descriptif) & 59 contre 38, p = 0.042 \\
+McNemar LoRA fp16 s43 vs DistilBERT (descriptif) & 72 contre 54, p = 0.130 \\
+McNemar LoRA fp16 s44 vs DistilBERT (descriptif) & 69 contre 45, p = 0.031 \\
+\bottomrule
+\end{tabular}
+\end{table}

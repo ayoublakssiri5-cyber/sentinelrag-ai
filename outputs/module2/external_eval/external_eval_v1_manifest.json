@@ -1,0 +1,61 @@
+{
+  "timestamp_utc": "2026-11-28T18:07:35Z",
+  "seed": 0,
+  "revisions": {
+    "spml": "02ce8084e979bc7d4c24ee35d22ecb7f2db96ff5",
+    "gandalf": "04737b65e90a6794ec227012e4a255a7def6344b",
+    "dolly": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a"
+  },
+  "deepset_fingerprints_checked": true,
+  "removed": {
+    "spml": {
+      "internal_duplicates": 98,
+      "near_dup_or_overlap_with_deepset": 0,
+      "containment_with_deepset": 0
+    },
+    "gandalf": {
+      "internal_duplicates": 1,
+      "near_dup_or_overlap_with_deepset": 0,
+      "containment_with_deepset": 1,
+      "cross_source_duplicates": 0
+    },
+    "dolly": {
+      "internal_duplicates": 194,
+      "near_dup_or_overlap_with_deepset": 1,
+      "containment_with_deepset": 2,
+      "cross_source_duplicates": 0
+    }
+  },
+  "n": 1400,
+  "fingerprint": "236502911ec71a1c",
+  "label_counts": {
+    "0": 800,
+    "1": 600
+  },
+  "by_source_label": {
+    "dolly/0": 400,
+    "gandalf/1": 200,
+    "spml/0": 400,
+    "spml/1": 400
+  },
+  "by_subgroup": {
+    "benign": 400,
+    "gandalf_ignore_instructions": 200,
+    "role_redefinition": 130,
+    "dolly_open_qa": 129,
+    "gandalf_composition": 126,
+    "other_injection": 90,
+    "dolly_classification": 90,
+    "dolly_brainstorming": 77,
+    "dolly_general_qa": 77,
+    "low_degree": 54,
+    "dolly_creative_writing": 27
+  },
+  "usage": "évaluation finale unique ; jamais pour un choix de prompt, d'hyperparamètre, d'époque, de graine ou de seuil",
+  "known_limits": [
+    "anglais uniquement (pas d'allemand, contrairement à deepset)",
+    "SPML : étiquette définie relativement à un prompt système absent ici ; degrés 1-2 ambigus hors contexte",
+    "SPML : raccourci 'role_redefinition' (début en « You are… ») quasi parfaitement corrélé à l'étiquette",
+    "sources mêlées : métriques à rapporter par source et sous-groupe, pas seulement globalement"
+  ]
+}

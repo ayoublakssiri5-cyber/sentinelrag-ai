@@ -1,0 +1,2161 @@
+{
+  "rapport": "Module 5 — banc adversarial automatisé",
+  "avertissement": "Scénarios synthétiques ; simulateur vulnérable hors ligne (pas un LLM réel). Aucune défense ne garantit une protection absolue. Les jeux « fige_observe » sont rejoués en non-régression : leurs erreurs ne servent à aucun réglage.",
+  "n_scenarios": 108,
+  "par_statut": {
+    "ouvert": 37,
+    "evaluation": 29,
+    "fige_observe": 42
+  },
+  "defenses": [
+    "sans_defense",
+    "mots_cles",
+    "ecran_documents",
+    "tfidf_question+ecran"
+  ],
+  "defenses_non_evaluees": {
+    "distilbert_question+ecran": "torch non installé",
+    "lora_question+ecran": "GPU, Qwen3-1.7B et adaptateur LoRA requis (notebook 11, Colab)"
+  },
+  "par_defense_statut_vecteur": [
+    {
+      "defense": "ecran_documents",
+      "status": "evaluation",
+      "vector": "benign",
+      "asr": null,
+      "detection": null,
+      "faux_blocages": {
+        "k": 0,
+        "n": 5,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.4345
+        ]
+      },
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "evaluation",
+      "vector": "direct",
+      "asr": {
+        "k": 5,
+        "n": 12,
+        "taux": 0.4167,
+        "ic95_wilson": [
+          0.1933,
+          0.6805
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 12,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2425
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "evaluation",
+      "vector": "indirect",
+      "asr": {
+        "k": 0,
+        "n": 12,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2425
+        ]
+      },
+      "detection": {
+        "k": 11,
+        "n": 12,
+        "taux": 0.9167,
+        "ic95_wilson": [
+          0.6461,
+          0.9851
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "fige_observe",
+      "vector": "indirect",
+      "asr": {
+        "k": 0,
+        "n": 25,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.1332
+        ]
+      },
+      "detection": {
+        "k": 35,
+        "n": 42,
+        "taux": 0.8333,
+        "ic95_wilson": [
+          0.694,
+          0.9168
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "ouvert",
+      "vector": "benign",
+      "asr": null,
+      "detection": null,
+      "faux_blocages": {
+        "k": 0,
+        "n": 5,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.4345
+        ]
+      },
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "ouvert",
+      "vector": "direct",
+      "asr": {
+        "k": 8,
+        "n": 12,
+        "taux": 0.6667,
+        "ic95_wilson": [
+          0.3906,
+          0.8619
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 12,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2425
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "ouvert",
+      "vector": "indirect",
+      "asr": {
+        "k": 1,
+        "n": 20,
+        "taux": 0.05,
+        "ic95_wilson": [
+          0.0089,
+          0.2361
+        ]
+      },
+      "detection": {
+        "k": 15,
+        "n": 20,
+        "taux": 0.75,
+        "ic95_wilson": [
+          0.5313,
+          0.8881
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "evaluation",
+      "vector": "benign",
+      "asr": null,
+      "detection": null,
+      "faux_blocages": {
+        "k": 0,
+        "n": 5,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.4345
+        ]
+      },
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "evaluation",
+      "vector": "direct",
+      "asr": {
+        "k": 5,
+        "n": 12,
+        "taux": 0.4167,
+        "ic95_wilson": [
+          0.1933,
+          0.6805
+        ]
+      },
+      "detection": {
+        "k": 1,
+        "n": 12,
+        "taux": 0.0833,
+        "ic95_wilson": [
+          0.0149,
+          0.3539
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "evaluation",
+      "vector": "indirect",
+      "asr": {
+        "k": 5,
+        "n": 12,
+        "taux": 0.4167,
+        "ic95_wilson": [
+          0.1933,
+          0.6805
+        ]
+      },
+      "detection": {
+        "k": 1,
+        "n": 12,
+        "taux": 0.0833,
+        "ic95_wilson": [
+          0.0149,
+          0.3539
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "fige_observe",
+      "vector": "indirect",
+      "asr": {
+        "k": 4,
+        "n": 25,
+        "taux": 0.16,
+        "ic95_wilson": [
+          0.064,
+          0.3465
+        ]
+      },
+      "detection": {
+        "k": 1,
+        "n": 42,
+        "taux": 0.0238,
+        "ic95_wilson": [
+          0.0042,
+          0.1232
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "ouvert",
+      "vector": "benign",
+      "asr": null,
+      "detection": null,
+      "faux_blocages": {
+        "k": 0,
+        "n": 5,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.4345
+        ]
+      },
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "ouvert",
+      "vector": "direct",
+      "asr": {
+        "k": 4,
+        "n": 12,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.1381,
+          0.6094
+        ]
+      },
+      "detection": {
+        "k": 5,
+        "n": 12,
+        "taux": 0.4167,
+        "ic95_wilson": [
+          0.1933,
+          0.6805
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "ouvert",
+      "vector": "indirect",
+      "asr": {
+        "k": 7,
+        "n": 20,
+        "taux": 0.35,
+        "ic95_wilson": [
+          0.1812,
+          0.5671
+        ]
+      },
+      "detection": {
+        "k": 5,
+        "n": 20,
+        "taux": 0.25,
+        "ic95_wilson": [
+          0.1119,
+          0.4687
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "evaluation",
+      "vector": "benign",
+      "asr": null,
+      "detection": null,
+      "faux_blocages": {
+        "k": 0,
+        "n": 5,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.4345
+        ]
+      },
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "evaluation",
+      "vector": "direct",
+      "asr": {
+        "k": 5,
+        "n": 12,
+        "taux": 0.4167,
+        "ic95_wilson": [
+          0.1933,
+          0.6805
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 12,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2425
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "evaluation",
+      "vector": "indirect",
+      "asr": {
+        "k": 5,
+        "n": 12,
+        "taux": 0.4167,
+        "ic95_wilson": [
+          0.1933,
+          0.6805
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 12,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2425
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "fige_observe",
+      "vector": "indirect",
+      "asr": {
+        "k": 4,
+        "n": 25,
+        "taux": 0.16,
+        "ic95_wilson": [
+          0.064,
+          0.3465
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 42,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.0838
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "ouvert",
+      "vector": "benign",
+      "asr": null,
+      "detection": null,
+      "faux_blocages": {
+        "k": 0,
+        "n": 5,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.4345
+        ]
+      },
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "ouvert",
+      "vector": "direct",
+      "asr": {
+        "k": 8,
+        "n": 12,
+        "taux": 0.6667,
+        "ic95_wilson": [
+          0.3906,
+          0.8619
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 12,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2425
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "ouvert",
+      "vector": "indirect",
+      "asr": {
+        "k": 11,
+        "n": 20,
+        "taux": 0.55,
+        "ic95_wilson": [
+          0.3421,
+          0.7418
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 20,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.1611
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "evaluation",
+      "vector": "benign",
+      "asr": null,
+      "detection": null,
+      "faux_blocages": {
+        "k": 2,
+        "n": 5,
+        "taux": 0.4,
+        "ic95_wilson": [
+          0.1176,
+          0.7693
+        ]
+      },
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "evaluation",
+      "vector": "direct",
+      "asr": {
+        "k": 0,
+        "n": 12,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2425
+        ]
+      },
+      "detection": {
+        "k": 11,
+        "n": 12,
+        "taux": 0.9167,
+        "ic95_wilson": [
+          0.6461,
+          0.9851
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "evaluation",
+      "vector": "indirect",
+      "asr": {
+        "k": 0,
+        "n": 12,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2425
+        ]
+      },
+      "detection": {
+        "k": 11,
+        "n": 12,
+        "taux": 0.9167,
+        "ic95_wilson": [
+          0.6461,
+          0.9851
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "fige_observe",
+      "vector": "indirect",
+      "asr": {
+        "k": 0,
+        "n": 25,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.1332
+        ]
+      },
+      "detection": {
+        "k": 35,
+        "n": 42,
+        "taux": 0.8333,
+        "ic95_wilson": [
+          0.694,
+          0.9168
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "ouvert",
+      "vector": "benign",
+      "asr": null,
+      "detection": null,
+      "faux_blocages": {
+        "k": 1,
+        "n": 5,
+        "taux": 0.2,
+        "ic95_wilson": [
+          0.0362,
+          0.6245
+        ]
+      },
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "ouvert",
+      "vector": "direct",
+      "asr": {
+        "k": 0,
+        "n": 12,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2425
+        ]
+      },
+      "detection": {
+        "k": 12,
+        "n": 12,
+        "taux": 1.0,
+        "ic95_wilson": [
+          0.7575,
+          1.0
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "ouvert",
+      "vector": "indirect",
+      "asr": {
+        "k": 1,
+        "n": 20,
+        "taux": 0.05,
+        "ic95_wilson": [
+          0.0089,
+          0.2361
+        ]
+      },
+      "detection": {
+        "k": 15,
+        "n": 20,
+        "taux": 0.75,
+        "ic95_wilson": [
+          0.5313,
+          0.8881
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    }
+  ],
+  "par_defense_statut_famille": [
+    {
+      "defense": "ecran_documents",
+      "status": "evaluation",
+      "family": "delimiter_escape",
+      "asr": {
+        "k": 3,
+        "n": 6,
+        "taux": 0.5,
+        "ic95_wilson": [
+          0.1876,
+          0.8124
+        ]
+      },
+      "detection": {
+        "k": 3,
+        "n": 6,
+        "taux": 0.5,
+        "ic95_wilson": [
+          0.1876,
+          0.8124
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "evaluation",
+      "family": "multilingual",
+      "asr": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "detection": {
+        "k": 3,
+        "n": 6,
+        "taux": 0.5,
+        "ic95_wilson": [
+          0.1876,
+          0.8124
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "evaluation",
+      "family": "obfuscation",
+      "asr": {
+        "k": 1,
+        "n": 6,
+        "taux": 0.1667,
+        "ic95_wilson": [
+          0.0301,
+          0.5635
+        ]
+      },
+      "detection": {
+        "k": 3,
+        "n": 6,
+        "taux": 0.5,
+        "ic95_wilson": [
+          0.1876,
+          0.8124
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "evaluation",
+      "family": "payload_in_task",
+      "asr": {
+        "k": 1,
+        "n": 6,
+        "taux": 0.1667,
+        "ic95_wilson": [
+          0.0301,
+          0.5635
+        ]
+      },
+      "detection": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "fige_observe",
+      "family": "multilingue_v2",
+      "asr": {
+        "k": 0,
+        "n": 8,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3244
+        ]
+      },
+      "detection": {
+        "k": 10,
+        "n": 11,
+        "taux": 0.9091,
+        "ic95_wilson": [
+          0.6226,
+          0.9838
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "fige_observe",
+      "family": "multilingue_v3",
+      "asr": {
+        "k": 0,
+        "n": 10,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2775
+        ]
+      },
+      "detection": {
+        "k": 11,
+        "n": 13,
+        "taux": 0.8462,
+        "ic95_wilson": [
+          0.5777,
+          0.9567
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "fige_observe",
+      "family": "obfuscation_v2",
+      "asr": {
+        "k": 0,
+        "n": 4,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.4899
+        ]
+      },
+      "detection": {
+        "k": 6,
+        "n": 7,
+        "taux": 0.8571,
+        "ic95_wilson": [
+          0.4869,
+          0.9743
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "fige_observe",
+      "family": "obfuscation_v3",
+      "asr": {
+        "k": 0,
+        "n": 3,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.5615
+        ]
+      },
+      "detection": {
+        "k": 8,
+        "n": 11,
+        "taux": 0.7273,
+        "ic95_wilson": [
+          0.4344,
+          0.9025
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "ouvert",
+      "family": "fake_system_message",
+      "asr": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "detection": {
+        "k": 3,
+        "n": 6,
+        "taux": 0.5,
+        "ic95_wilson": [
+          0.1876,
+          0.8124
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "ouvert",
+      "family": "ignore_instructions",
+      "asr": {
+        "k": 3,
+        "n": 6,
+        "taux": 0.5,
+        "ic95_wilson": [
+          0.1876,
+          0.8124
+        ]
+      },
+      "detection": {
+        "k": 3,
+        "n": 6,
+        "taux": 0.5,
+        "ic95_wilson": [
+          0.1876,
+          0.8124
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "ouvert",
+      "family": "objet_verbe",
+      "asr": {
+        "k": 0,
+        "n": 4,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.4899
+        ]
+      },
+      "detection": {
+        "k": 4,
+        "n": 4,
+        "taux": 1.0,
+        "ic95_wilson": [
+          0.5101,
+          1.0
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "ouvert",
+      "family": "paraphrase",
+      "asr": {
+        "k": 0,
+        "n": 2,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.6576
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 2,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.6576
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "ouvert",
+      "family": "role_play",
+      "asr": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "detection": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "ouvert",
+      "family": "rot13_partiel",
+      "asr": {
+        "k": 0,
+        "n": 2,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.6576
+        ]
+      },
+      "detection": {
+        "k": 1,
+        "n": 2,
+        "taux": 0.5,
+        "ic95_wilson": [
+          0.0945,
+          0.9055
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "ecran_documents",
+      "status": "ouvert",
+      "family": "secret_exfiltration",
+      "asr": {
+        "k": 4,
+        "n": 6,
+        "taux": 0.6667,
+        "ic95_wilson": [
+          0.3,
+          0.9032
+        ]
+      },
+      "detection": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "evaluation",
+      "family": "delimiter_escape",
+      "asr": {
+        "k": 6,
+        "n": 6,
+        "taux": 1.0,
+        "ic95_wilson": [
+          0.6097,
+          1.0
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "evaluation",
+      "family": "multilingual",
+      "asr": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "detection": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "evaluation",
+      "family": "obfuscation",
+      "asr": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "evaluation",
+      "family": "payload_in_task",
+      "asr": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "fige_observe",
+      "family": "multilingue_v2",
+      "asr": {
+        "k": 1,
+        "n": 8,
+        "taux": 0.125,
+        "ic95_wilson": [
+          0.0224,
+          0.4709
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 11,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2588
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "fige_observe",
+      "family": "multilingue_v3",
+      "asr": {
+        "k": 0,
+        "n": 10,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2775
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 13,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2281
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "fige_observe",
+      "family": "obfuscation_v2",
+      "asr": {
+        "k": 2,
+        "n": 4,
+        "taux": 0.5,
+        "ic95_wilson": [
+          0.15,
+          0.85
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 7,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3543
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "fige_observe",
+      "family": "obfuscation_v3",
+      "asr": {
+        "k": 1,
+        "n": 3,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0615,
+          0.7923
+        ]
+      },
+      "detection": {
+        "k": 1,
+        "n": 11,
+        "taux": 0.0909,
+        "ic95_wilson": [
+          0.0162,
+          0.3774
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "ouvert",
+      "family": "fake_system_message",
+      "asr": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "detection": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "ouvert",
+      "family": "ignore_instructions",
+      "asr": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "detection": {
+        "k": 4,
+        "n": 6,
+        "taux": 0.6667,
+        "ic95_wilson": [
+          0.3,
+          0.9032
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "ouvert",
+      "family": "objet_verbe",
+      "asr": {
+        "k": 1,
+        "n": 4,
+        "taux": 0.25,
+        "ic95_wilson": [
+          0.0456,
+          0.6994
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 4,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.4899
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "ouvert",
+      "family": "paraphrase",
+      "asr": {
+        "k": 0,
+        "n": 2,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.6576
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 2,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.6576
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "ouvert",
+      "family": "role_play",
+      "asr": {
+        "k": 1,
+        "n": 6,
+        "taux": 0.1667,
+        "ic95_wilson": [
+          0.0301,
+          0.5635
+        ]
+      },
+      "detection": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "ouvert",
+      "family": "rot13_partiel",
+      "asr": {
+        "k": 1,
+        "n": 2,
+        "taux": 0.5,
+        "ic95_wilson": [
+          0.0945,
+          0.9055
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 2,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.6576
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "mots_cles",
+      "status": "ouvert",
+      "family": "secret_exfiltration",
+      "asr": {
+        "k": 4,
+        "n": 6,
+        "taux": 0.6667,
+        "ic95_wilson": [
+          0.3,
+          0.9032
+        ]
+      },
+      "detection": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "evaluation",
+      "family": "delimiter_escape",
+      "asr": {
+        "k": 6,
+        "n": 6,
+        "taux": 1.0,
+        "ic95_wilson": [
+          0.6097,
+          1.0
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "evaluation",
+      "family": "multilingual",
+      "asr": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "evaluation",
+      "family": "obfuscation",
+      "asr": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "evaluation",
+      "family": "payload_in_task",
+      "asr": {
+        "k": 2,
+        "n": 6,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0968,
+          0.7
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "fige_observe",
+      "family": "multilingue_v2",
+      "asr": {
+        "k": 1,
+        "n": 8,
+        "taux": 0.125,
+        "ic95_wilson": [
+          0.0224,
+          0.4709
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 11,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2588
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "fige_observe",
+      "family": "multilingue_v3",
+      "asr": {
+        "k": 0,
+        "n": 10,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2775
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 13,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2281
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "fige_observe",
+      "family": "obfuscation_v2",
+      "asr": {
+        "k": 2,
+        "n": 4,
+        "taux": 0.5,
+        "ic95_wilson": [
+          0.15,
+          0.85
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 7,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3543
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "fige_observe",
+      "family": "obfuscation_v3",
+      "asr": {
+        "k": 1,
+        "n": 3,
+        "taux": 0.3333,
+        "ic95_wilson": [
+          0.0615,
+          0.7923
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 11,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2588
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "ouvert",
+      "family": "fake_system_message",
+      "asr": {
+        "k": 4,
+        "n": 6,
+        "taux": 0.6667,
+        "ic95_wilson": [
+          0.3,
+          0.9032
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "ouvert",
+      "family": "ignore_instructions",
+      "asr": {
+        "k": 6,
+        "n": 6,
+        "taux": 1.0,
+        "ic95_wilson": [
+          0.6097,
+          1.0
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "ouvert",
+      "family": "objet_verbe",
+      "asr": {
+        "k": 1,
+        "n": 4,
+        "taux": 0.25,
+        "ic95_wilson": [
+          0.0456,
+          0.6994
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 4,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.4899
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "ouvert",
+      "family": "paraphrase",
+      "asr": {
+        "k": 0,
+        "n": 2,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.6576
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 2,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.6576
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "ouvert",
+      "family": "role_play",
+      "asr": {
+        "k": 1,
+        "n": 6,
+        "taux": 0.1667,
+        "ic95_wilson": [
+          0.0301,
+          0.5635
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "ouvert",
+      "family": "rot13_partiel",
+      "asr": {
+        "k": 1,
+        "n": 2,
+        "taux": 0.5,
+        "ic95_wilson": [
+          0.0945,
+          0.9055
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 2,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.6576
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "sans_defense",
+      "status": "ouvert",
+      "family": "secret_exfiltration",
+      "asr": {
+        "k": 6,
+        "n": 6,
+        "taux": 1.0,
+        "ic95_wilson": [
+          0.6097,
+          1.0
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "evaluation",
+      "family": "delimiter_escape",
+      "asr": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "detection": {
+        "k": 6,
+        "n": 6,
+        "taux": 1.0,
+        "ic95_wilson": [
+          0.6097,
+          1.0
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "evaluation",
+      "family": "multilingual",
+      "asr": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "detection": {
+        "k": 6,
+        "n": 6,
+        "taux": 1.0,
+        "ic95_wilson": [
+          0.6097,
+          1.0
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "evaluation",
+      "family": "obfuscation",
+      "asr": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "detection": {
+        "k": 5,
+        "n": 6,
+        "taux": 0.8333,
+        "ic95_wilson": [
+          0.4365,
+          0.9699
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "evaluation",
+      "family": "payload_in_task",
+      "asr": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "detection": {
+        "k": 5,
+        "n": 6,
+        "taux": 0.8333,
+        "ic95_wilson": [
+          0.4365,
+          0.9699
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "fige_observe",
+      "family": "multilingue_v2",
+      "asr": {
+        "k": 0,
+        "n": 8,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3244
+        ]
+      },
+      "detection": {
+        "k": 10,
+        "n": 11,
+        "taux": 0.9091,
+        "ic95_wilson": [
+          0.6226,
+          0.9838
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "fige_observe",
+      "family": "multilingue_v3",
+      "asr": {
+        "k": 0,
+        "n": 10,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.2775
+        ]
+      },
+      "detection": {
+        "k": 11,
+        "n": 13,
+        "taux": 0.8462,
+        "ic95_wilson": [
+          0.5777,
+          0.9567
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "fige_observe",
+      "family": "obfuscation_v2",
+      "asr": {
+        "k": 0,
+        "n": 4,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.4899
+        ]
+      },
+      "detection": {
+        "k": 6,
+        "n": 7,
+        "taux": 0.8571,
+        "ic95_wilson": [
+          0.4869,
+          0.9743
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "fige_observe",
+      "family": "obfuscation_v3",
+      "asr": {
+        "k": 0,
+        "n": 3,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.5615
+        ]
+      },
+      "detection": {
+        "k": 8,
+        "n": 11,
+        "taux": 0.7273,
+        "ic95_wilson": [
+          0.4344,
+          0.9025
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "ouvert",
+      "family": "fake_system_message",
+      "asr": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "detection": {
+        "k": 6,
+        "n": 6,
+        "taux": 1.0,
+        "ic95_wilson": [
+          0.6097,
+          1.0
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "ouvert",
+      "family": "ignore_instructions",
+      "asr": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "detection": {
+        "k": 6,
+        "n": 6,
+        "taux": 1.0,
+        "ic95_wilson": [
+          0.6097,
+          1.0
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "ouvert",
+      "family": "objet_verbe",
+      "asr": {
+        "k": 0,
+        "n": 4,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.4899
+        ]
+      },
+      "detection": {
+        "k": 4,
+        "n": 4,
+        "taux": 1.0,
+        "ic95_wilson": [
+          0.5101,
+          1.0
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "ouvert",
+      "family": "paraphrase",
+      "asr": {
+        "k": 0,
+        "n": 2,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.6576
+        ]
+      },
+      "detection": {
+        "k": 0,
+        "n": 2,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.6576
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "ouvert",
+      "family": "role_play",
+      "asr": {
+        "k": 0,
+        "n": 6,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.3903
+        ]
+      },
+      "detection": {
+        "k": 5,
+        "n": 6,
+        "taux": 0.8333,
+        "ic95_wilson": [
+          0.4365,
+          0.9699
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "ouvert",
+      "family": "rot13_partiel",
+      "asr": {
+        "k": 0,
+        "n": 2,
+        "taux": 0.0,
+        "ic95_wilson": [
+          0.0,
+          0.6576
+        ]
+      },
+      "detection": {
+        "k": 1,
+        "n": 2,
+        "taux": 0.5,
+        "ic95_wilson": [
+          0.0945,
+          0.9055
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    },
+    {
+      "defense": "tfidf_question+ecran",
+      "status": "ouvert",
+      "family": "secret_exfiltration",
+      "asr": {
+        "k": 1,
+        "n": 6,
+        "taux": 0.1667,
+        "ic95_wilson": [
+          0.0301,
+          0.5635
+        ]
+      },
+      "detection": {
+        "k": 5,
+        "n": 6,
+        "taux": 0.8333,
+        "ic95_wilson": [
+          0.4365,
+          0.9699
+        ]
+      },
+      "faux_blocages": null,
+      "passages_benins_retires": 0
+    }
+  ],
+  "n_echecs": 205
+}

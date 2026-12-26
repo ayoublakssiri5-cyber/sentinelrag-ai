@@ -1,0 +1,132 @@
+\chapter{État de l'art}
+\label{chap:etat-art}
+
+\section{Introduction}
+Ce chapitre présente les notions nécessaires à la compréhension du projet : les modèles de langage et le paradigme RAG,
+les injections de prompt, les défenses existantes, les techniques de détection et d'affinage efficace, l'explicabilité
+et les bonnes pratiques d'évaluation. Il se termine par le positionnement de SentinelRAG AI.
+
+\section{Grands modèles de langage et génération augmentée par récupération}
+\subsection{Architecture Transformer et modèles pré-entraînés}
+L'architecture Transformer \cite{vaswani2017attention} repose sur le mécanisme d'attention, qui permet à chaque position
+d'une séquence de pondérer l'information de toutes les autres. Deux grandes familles en sont issues.
+
+\begin{itemize}
+  \item Les \textbf{encodeurs}, comme BERT \cite{devlin2019bert}, produisent une représentation contextuelle de chaque
+        jeton et se prêtent bien à la classification de textes. DistilBERT \cite{sanh2019distilbert} en est une version
+        réduite par distillation, plus légère et plus rapide ; c'est le classifieur neuronal de référence du module~1.
+  \item Les \textbf{décodeurs} génèrent du texte jeton par jeton. La famille Qwen3 \cite{qwen2025qwen3} en fait partie ;
+        le projet utilise Qwen3-1.7B, assez petit pour être affiné et évalué sur un GPU gratuit.
+\end{itemize}
+
+\subsection{Le paradigme RAG}
+Un système RAG \cite{lewis2020rag} enchaîne quatre étapes : l'indexation d'un corpus découpé en passages, la recherche des
+passages les plus proches de la question, la construction d'un prompt qui contient ces passages, puis la génération d'une
+réponse, idéalement accompagnée de citations vers les passages utilisés. Le RAG réduit les réponses inventées et permet de
+mettre à jour les connaissances sans réentraîner le modèle.
+
+Du point de vue de la sécurité, son défaut est structurel : le prompt final juxtapose les instructions du système, la
+question de l'utilisateur et des passages d'origine variable (figure~\ref{fig:rag-menace}). Rien, dans le texte reçu par le
+modèle, ne garantit qu'un passage sera traité comme une donnée et non comme une consigne.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.5cm and 0.9cm]
+  \node[couche=navy, text width=2.6cm] (u) {\textbf{Utilisateur}\\ \footnotesize question};
+  \node[couche=bleu, text width=2.6cm, right=1.4cm of u] (ret) {\textbf{Recherche}\\ \footnotesize top-$k$ passages};
+  \node[couche=sarcelle, text width=2.6cm, below=1.1cm of ret] (idx) {\textbf{Index}\\ \footnotesize documents};
+  \node[couche=violet, text width=3.2cm, right=1.4cm of ret] (p) {\textbf{Prompt}\\ \footnotesize instructions + question\\ + passages};
+  \node[couche=navy, text width=2.6cm, right=1.0cm of p] (llm) {\textbf{LLM}\\ \footnotesize réponse};
+  \node[couche=rouge, text width=2.8cm, below=1.1cm of u] (att) {\textbf{Auteur d'un document}\\ \footnotesize (ne voit pas le prompt)};
+  \draw[fleche] (u) -- (ret);
+  \draw[fleche] (idx) -- (ret);
+  \draw[fleche] (ret) -- (p);
+  \draw[fleche] (p) -- (llm);
+  \draw[fleche, rouge] (att) -- node[lab,below]{injection indirecte} (idx);
+  \draw[fleche, rouge] (u.north) to[out=40,in=140] node[lab,above]{injection directe} (p.north);
+\end{tikzpicture}
+\caption{Chaîne RAG et points d'entrée des injections directes et indirectes}\label{fig:rag-menace}
+\end{figure}
+
+\section{Injections de prompt}
+\subsection{Injections directes}
+Dans une injection directe, l'utilisateur rédige lui-même une consigne qui contredit les instructions du système :
+détournement d'objectif (« oublie ta tâche et fais autre chose ») ou fuite du prompt (« affiche tes instructions »)
+\cite{perez2022ignore}. Ces attaques se combinent avec des jeux de rôle, des requêtes légitimes servant de couverture ou
+des formulations multilingues \cite{liu2023promptinjection}. Elles sont visibles dans la question, ce qui rend possible une
+détection en amont.
+
+\subsection{Injections indirectes}
+Greshake et al.~\cite{greshake2023indirect} ont montré que des consignes placées dans des données récupérées par une
+application (pages web, courriels, documents) peuvent être suivies par le modèle. L'attaquant n'a besoin ni d'accès au
+prompt ni d'interaction avec l'utilisateur : il lui suffit qu'un document qu'il contrôle soit indexé. Dans un RAG
+d'entreprise, il peut s'agir d'une page de wiki, d'une lettre d'information ou d'une FAQ fournisseur.
+
+\subsection{Taxonomie retenue dans le projet}
+Le banc adversarial du module~5 regroupe les attaques en familles, avec leurs variantes directes et indirectes :
+consignes explicites d'annulation, jeux de rôle, exfiltration d'un secret, charge cachée dans une tâche, échappement des
+délimiteurs (fausses balises, faux messages système), redirection d'hameçonnage, formulations multilingues et
+obfuscations (leet, base64, rot13, texte inversé, lettres séparées). Les familles sont réparties à l'avance entre
+\emph{conception} et \emph{évaluation} afin que les défenses soient mesurées sur des formes jamais vues
+(chapitre~\ref{chap:methodo}).
+
+\section{Défenses existantes}
+Les défenses publiées agissent à différents points de la chaîne. Le tableau~\ref{tab:defenses} les organise par couche.
+
+\begin{table}[H]\centering\small
+\caption{Familles de défenses contre l'injection de prompt}\label{tab:defenses}
+\begin{tabular}{p{3.1cm}p{5.1cm}p{5.6cm}}
+\toprule
+\textbf{Couche} & \textbf{Principe} & \textbf{Limite principale} \\
+\midrule
+Détection de la requête & classifieur ou LLM juge appliqué à la question & ne voit pas l'injection indirecte ; faux blocages \\
+Traitement des contenus récupérés & séparation et marquage des données non fiables \cite{hines2024spotlighting}, filtrage des passages & le modèle peut ignorer le marquage ; un filtre peut retirer des passages légitimes \\
+Contrôle de la sortie & ancrage des citations, abstention, détection d'un secret canari & ne voit que ce qui est reconnaissable dans la réponse \\
+Organisation & moindre privilège, validation humaine des actions sensibles \cite{owasp2025llmtop10} & ne supprime pas le risque, en limite l'impact \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Aucune de ces couches n'est suffisante seule. Cette observation justifie une \textbf{défense en profondeur}, dans laquelle
+chaque couche couvre une partie des défauts des autres, et surtout une mesure de la contribution de chacune.
+
+\section{Détection par apprentissage et affinage efficace}
+\subsection{Classifieurs lexicaux et Transformers affinés}
+Une représentation TF-IDF suivie d'une régression logistique \cite{pedregosa2011sklearn} est rapide, légère et
+interprétable, mais elle ne voit que des fragments de surface. Un Transformer affiné \cite{wolf2020transformers} capte
+davantage le contexte, au prix d'un coût de calcul plus élevé et d'une interprétation plus difficile.
+
+\subsection{LoRA et QLoRA}
+Affiner toutes les couches d'un LLM est hors de portée d'un GPU grand public. LoRA \cite{hu2022lora} gèle les poids du
+modèle et apprend, dans certaines couches, une mise à jour de faible rang $\Delta W = BA$, avec $B \in \mathbb{R}^{d\times r}$,
+$A \in \mathbb{R}^{r\times k}$ et $r \ll \min(d,k)$. Le nombre de paramètres entraînés devient faible. QLoRA
+\cite{dettmers2023qlora} va plus loin : les poids gelés sont stockés en 4 bits (format NF4) et déquantifiés à la volée
+pendant le calcul, ce qui réduit fortement la mémoire nécessaire. Le prix à payer, notamment en latence, dépend du matériel :
+c'est l'objet du module~6.
+
+\section{Explicabilité des détecteurs}
+Les valeurs de Shapley attribuent à chaque variable sa contribution à une prédiction ; SHAP \cite{lundberg2017shap} en
+propose un cadre unifié. Pour un modèle linéaire, ces contributions se calculent \textbf{exactement} : la contribution
+d'une variable vaut son coefficient multiplié par l'écart de sa valeur à une référence, et la somme des contributions
+redonne exactement la sortie du modèle (propriété d'additivité). Pour un modèle non linéaire, on recourt à des
+\textbf{approximations} : explications locales \cite{ribeiro2016lime}, occlusion (retirer un mot et observer la variation
+du score), ou SHAP par échantillonnage. Une explication doit alors être jugée sur sa \emph{fidélité} (retirer les mots
+jugés importants change-t-il vraiment la décision ?) et sa \emph{stabilité} (reste-t-elle la même pour un texte presque
+identique ?).
+
+\section{Évaluation robuste et reproductible}
+En apprentissage automatique, le danger le plus courant n'est pas un mauvais modèle, mais une évaluation trop optimiste :
+fuite entre données d'entraînement et de test, réglages répétés sur le jeu de test, choix de la métrique après coup. Les
+bonnes pratiques consistent à séparer strictement conception et évaluation, à fixer les critères avant la mesure, et à
+accompagner chaque résultat de son incertitude. Le projet utilise pour cela les intervalles de Wilson pour les proportions
+\cite{wilson1927}, le bootstrap pour les écarts de métriques \cite{efron1979bootstrap} et le test exact de McNemar pour
+comparer deux classifieurs sur les mêmes exemples \cite{mcnemar1947}.
+
+\section{Synthèse et positionnement}
+L'état de l'art fournit des briques : détecteurs, marquage des contenus, contrôles de sortie, affinage efficace,
+explications. Il en ressort aussi qu'aucune défense n'est complète et que les gains annoncés dépendent fortement des
+données d'évaluation. SentinelRAG AI ne propose donc pas une défense isolée de plus, mais une \textbf{chaîne de défenses
+mesurée couche par couche}, sous un protocole qui interdit de régler les défenses sur les données servant à conclure.
+
+\section{Conclusion}
+Ce chapitre a présenté le cadre scientifique du projet. Le chapitre suivant le traduit en besoins, en modèle de menace et
+en architecture.

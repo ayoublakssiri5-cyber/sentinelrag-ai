@@ -1,0 +1,3 @@
+Archivé le 2026-12-02 : index construit sur le corpus de démonstration COMPLET (5 documents piégés inclus).
+La colonne passages_benins_retires compte donc à tort ces documents piégés. ASR et détection des scénarios restent indicatifs.
+Corrigé : SentinelRAG(corpus_sain=True) dans tools/adversarial_bench.py. Ne pas citer ce dossier.

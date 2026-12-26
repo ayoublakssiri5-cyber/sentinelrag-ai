@@ -1,0 +1,10 @@
+{
+ "reference": "20261221T000725Z_manifeste",
+ "ajoutes": [
+  "docs/INDEX.md"
+ ],
+ "retires": [],
+ "modifies": [
+  "tests/test_demo_app.py"
+ ]
+}

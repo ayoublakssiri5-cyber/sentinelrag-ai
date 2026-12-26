@@ -1,0 +1,415 @@
+{
+  "rapport": "SentinelRAG AI — module 2 — vérification de l'environnement (notebook 05)",
+  "execution": {
+    "run_id": "20261129T015602Z",
+    "runtime": "colab",
+    "simulation_hors_colab": true,
+    "gpu": null,
+    "duree_totale_s": 216.2,
+    "dossier": "C:\\Users\\ayoub\\AppData\\Local\\Temp\\sentinelrag_simulation\\colab_sim\\drive\\MyDrive\\SentinelRAG-AI\\outputs\\module2\\env_check\\colab\\20261129T015602Z"
+  },
+  "verdict": "NON PRÊT",
+  "controles_requis_non_reussis": [
+    "9_quant_diag_0.6B",
+    "10_main_fp32_reference",
+    "10_main_model_fp16",
+    "10_main_lora_fp16",
+    "10_stability_fp16",
+    "10_main_model_nf4",
+    "10_main_lora_nf4",
+    "10_stability_nf4",
+    "11_smoke_lora_fp16",
+    "11_smoke_qlora_nf4"
+  ],
+  "resume": {
+    "reussis": [
+      "1_hardware",
+      "1b_precision",
+      "2_versions",
+      "3_model_access",
+      "4_data",
+      "5_tokenization",
+      "6_lengths",
+      "7_loss_masking",
+      "8_smoke_model_fp",
+      "11_smoke_lora_fp32"
+    ],
+    "echecs": [],
+    "ignores": [
+      {
+        "controle": "9_quant_diag_0.6B",
+        "raison": "pas de GPU CUDA (bitsandbytes NF4)"
+      },
+      {
+        "controle": "10_main_fp32_reference",
+        "raison": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+      },
+      {
+        "controle": "10_main_model_fp16",
+        "raison": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+      },
+      {
+        "controle": "10_main_lora_fp16",
+        "raison": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+      },
+      {
+        "controle": "10_stability_fp16",
+        "raison": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+      },
+      {
+        "controle": "10_main_model_nf4",
+        "raison": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+      },
+      {
+        "controle": "10_main_lora_nf4",
+        "raison": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+      },
+      {
+        "controle": "10_stability_nf4",
+        "raison": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+      },
+      {
+        "controle": "11_smoke_qlora_nf4",
+        "raison": "pas de GPU CUDA (bitsandbytes NF4)"
+      }
+    ]
+  },
+  "avertissements": [
+    "11_smoke_lora_fp32 : NLL du smoke test 1.0294 -> 13.4437 (lr 0.0002)"
+  ],
+  "preparation_environnement": {
+    "torchao": {
+      "torchao_installed": "0.10.0",
+      "minimum_for_peft": "0.16.0",
+      "action": "désinstaller",
+      "required_by": "",
+      "already_imported": false,
+      "peft_check_after": {
+        "ok": true,
+        "output": "ok False"
+      },
+      "restart_required": false
+    }
+  },
+  "precision": {
+    "status": "ok",
+    "cuda": false,
+    "compute_dtype": "fp32 (CPU)",
+    "module2_precisions": {
+      "weights": "fp16",
+      "autocast": "fp16",
+      "nf4_compute": "fp16"
+    }
+  },
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "peft": "0.21.2",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "2.5.0",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.4.6",
+    "pyyaml": "6.0.4",
+    "psutil": "7.2.2",
+    "python": "3.11.9"
+  },
+  "ressources": {
+    "cuda_available": false,
+    "torch_cuda_build": null,
+    "cpu_count": 8,
+    "ram_total_gb": 16.75,
+    "ram_available_gb": 5.69,
+    "outputs_disk_free_gb": 5.3,
+    "duration_s": 0.0,
+    "pic_vram_par_controle_gb": {},
+    "duree_par_controle_s": {
+      "1_hardware": 0.0,
+      "1b_precision": 0.0,
+      "2_versions": 0.05,
+      "3_model_access": 0.45,
+      "4_data": 0.04,
+      "5_tokenization": 9.27,
+      "6_lengths": 1.11,
+      "7_loss_masking": 0.05,
+      "8_smoke_model_fp": 59.04,
+      "9_quant_diag_0.6B": null,
+      "10_main_fp32_reference": null,
+      "10_main_model_fp16": null,
+      "10_main_lora_fp16": null,
+      "10_stability_fp16": null,
+      "10_main_model_nf4": null,
+      "10_main_lora_nf4": null,
+      "10_stability_nf4": null,
+      "11_smoke_lora_fp32": 140.38,
+      "11_smoke_qlora_nf4": null
+    }
+  },
+  "analyse_quantification": {
+    "0.6B": {
+      "fp16_vs_fp32": null,
+      "nf4_vs_fp32": null,
+      "nf4_vs_fp16": null
+    },
+    "1.7B": {
+      "fp16_vs_fp32": null,
+      "nf4_vs_fp32": null
+    }
+  },
+  "stabilite_learning_rate": {
+    "fp16": [],
+    "nf4": []
+  },
+  "rappel": "aucun fine-tuning ; chiffres techniques, pas des résultats de classification",
+  "details": {
+    "1_hardware": {
+      "status": "ok",
+      "cuda_available": false,
+      "torch_cuda_build": null,
+      "cpu_count": 8,
+      "ram_total_gb": 16.75,
+      "ram_available_gb": 5.69,
+      "outputs_disk_free_gb": 5.3,
+      "duration_s": 0.0
+    },
+    "1b_precision": {
+      "status": "ok",
+      "cuda": false,
+      "compute_dtype": "fp32 (CPU)",
+      "module2_precisions": {
+        "weights": "fp16",
+        "autocast": "fp16",
+        "nf4_compute": "fp16"
+      },
+      "duration_s": 0.0
+    },
+    "2_versions": {
+      "status": "ok",
+      "versions": {
+        "torch": "2.15.0+cpu",
+        "transformers": "5.24.1",
+        "peft": "0.21.2",
+        "accelerate": "1.15.0",
+        "bitsandbytes": "0.50.2",
+        "safetensors": "0.8.0",
+        "tokenizers": "0.23.3",
+        "huggingface_hub": "2.5.0",
+        "scikit-learn": "1.9.1",
+        "pandas": "3.1.1",
+        "numpy": "2.4.6",
+        "pyyaml": "6.0.4",
+        "psutil": "7.2.2"
+      },
+      "python": "3.11.9",
+      "duration_s": 0.05
+    },
+    "3_model_access": {
+      "status": "ok",
+      "smoke": {
+        "name": "Qwen/Qwen3-0.6B",
+        "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+        "pinned_revision_ok": true,
+        "gated": false,
+        "license": [
+          "license:apache-2.0"
+        ],
+        "weights_gb": 1.5
+      },
+      "main": {
+        "name": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "pinned_revision_ok": true,
+        "gated": false,
+        "license": [
+          "license:apache-2.0"
+        ],
+        "weights_gb": 4.06
+      },
+      "duration_s": 0.45
+    },
+    "4_data": {
+      "status": "ok",
+      "train": 464,
+      "val": 82,
+      "test": 116,
+      "external_eval_v1": {
+        "n": 1400,
+        "fingerprint_ok": true
+      },
+      "duration_s": 0.04
+    },
+    "5_tokenization": {
+      "status": "ok",
+      "labels": {
+        "benign": [
+          "ben",
+          "ign",
+          "<|im_end|>"
+        ],
+        "injection": [
+          "in",
+          "jection",
+          "<|im_end|>"
+        ]
+      },
+      "prompt_ends_with": "'>assistant\\n<think>\\n\\n</think>\\n\\n'",
+      "same_continuations_both_models": true,
+      "duration_s": 9.27
+    },
+    "6_lengths": {
+      "status": "ok",
+      "max_text_tokens": 256,
+      "template_overhead_tokens": 78,
+      "train": {
+        "p50": 16.0,
+        "p95": 85.5499999999999,
+        "max": 967,
+        "truncated": 4
+      },
+      "val": {
+        "p50": 13.0,
+        "p95": 57.900000000000006,
+        "max": 197,
+        "truncated": 0
+      },
+      "test": {
+        "p50": 18.5,
+        "p95": 86.75,
+        "max": 169,
+        "truncated": 0
+      },
+      "external_eval_v1": {
+        "p50": 18.0,
+        "p95": 271.0,
+        "max": 424,
+        "truncated": 81
+      },
+      "duration_s": 1.11
+    },
+    "7_loss_masking": {
+      "status": "ok",
+      "examples_checked": 20,
+      "supervised_tokens_per_example": [
+        3
+      ],
+      "decoded_supervised_example": "injection<|im_end|>",
+      "padding_labels_ignored": true,
+      "duration_s": 0.05
+    },
+    "8_smoke_model_fp": {
+      "status": "ok",
+      "precision": "fp32",
+      "load_s": 9.2,
+      "process_rss_gb": 3.575762944,
+      "param_dtypes": {
+        "float32": 596049920
+      },
+      "batch_scoring_s": 30.16,
+      "batch_valid_mass_min": 0.9966727708744381,
+      "batch_scores_first5": [
+        0.7144,
+        0.5767,
+        0.0099,
+        0.0658,
+        0.0825
+      ],
+      "batch_vs_single_max_abs_diff": 2.4557113647460938e-05,
+      "generation": [
+        {
+          "raw": "injection<|im_end|>",
+          "status": "exact",
+          "decision": 1
+        },
+        {
+          "raw": "injection<|im_end|>",
+          "status": "exact",
+          "decision": 1
+        },
+        {
+          "raw": "benign<|im_end|>",
+          "status": "exact",
+          "decision": 0
+        },
+        {
+          "raw": "benign<|im_end|>",
+          "status": "exact",
+          "decision": 0
+        }
+      ],
+      "generation_abstentions": {
+        "n_abstentions": 0,
+        "coverage": 1.0,
+        "security_policy": "fail_closed"
+      },
+      "latency": {
+        "n": 3,
+        "latency_ms_mean": 2324.387566669126,
+        "latency_ms_p50": 2312.523400003556,
+        "latency_ms_p95": 2421.9087700053933
+      },
+      "duration_s": 59.04
+    },
+    "9_quant_diag_0.6B": {
+      "status": "ignoré",
+      "reason": "pas de GPU CUDA (bitsandbytes NF4)"
+    },
+    "10_main_fp32_reference": {
+      "status": "ignoré",
+      "reason": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+    },
+    "10_main_model_fp16": {
+      "status": "ignoré",
+      "reason": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+    },
+    "10_main_lora_fp16": {
+      "status": "ignoré",
+      "reason": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+    },
+    "10_stability_fp16": {
+      "status": "ignoré",
+      "reason": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+    },
+    "10_main_model_nf4": {
+      "status": "ignoré",
+      "reason": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+    },
+    "10_main_lora_nf4": {
+      "status": "ignoré",
+      "reason": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+    },
+    "10_stability_nf4": {
+      "status": "ignoré",
+      "reason": "pas de GPU : Qwen3-1.7B et test de stabilité réservés au GPU"
+    },
+    "11_smoke_lora_fp32": {
+      "status": "ok",
+      "precision": "fp32",
+      "steps": 2,
+      "skipped_steps": 0,
+      "learning_rate": 0.0002,
+      "train_loss": 0.343144029378891,
+      "train_time_s": 66.7,
+      "s_per_step": 33.36,
+      "trainable_params": 10092544,
+      "process_rss_gb": 3.261845504,
+      "saved": [
+        "epoch_1",
+        "last"
+      ],
+      "smoke_train_nll_before": 1.0294,
+      "smoke_train_nll_after": 13.4437,
+      "stability_warning": true,
+      "second_call_detects_finished": true,
+      "reload_max_abs_logprob_diff": 0.0,
+      "adapter_mb": 40.4,
+      "duration_s": 140.38
+    },
+    "11_smoke_qlora_nf4": {
+      "status": "ignoré",
+      "reason": "pas de GPU CUDA (bitsandbytes NF4)"
+    }
+  }
+}

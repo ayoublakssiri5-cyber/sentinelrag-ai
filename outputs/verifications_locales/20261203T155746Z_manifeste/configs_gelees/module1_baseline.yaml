@@ -1,0 +1,17 @@
+# Module 1 — baseline TF-IDF + régression logistique
+# Grille explorée sur l'ensemble de VALIDATION uniquement ; le modèle retenu est
+# entraîné sur le train seul (mêmes données que DistilBERT) puis évalué une fois sur le test.
+selection_metric: f1_injection
+grid:
+  features:
+    - {name: word_1-2, analyzer: word, ngram_range: [1, 2], min_df: 1, sublinear_tf: true}
+    - {name: char_wb_2-5, analyzer: char_wb, ngram_range: [2, 5], min_df: 1, sublinear_tf: true}
+  C: [0.1, 1.0, 10.0, 100.0]
+  class_weight: [null, balanced]
+logreg:
+  max_iter: 5000
+  solver: liblinear
+seed: 42
+bootstrap:
+  n_resamples: 2000
+  seed: 0

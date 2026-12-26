@@ -1,0 +1,78 @@
+{
+  "n_val": 82,
+  "seuil_quasi_gabarit": 0.5,
+  "liens_inclusion_nb06": 21,
+  "par_categorie": {
+    "doublon": 0,
+    "inclusion": 21,
+    "quasi_gabarit": 22,
+    "non_lie": 39
+  },
+  "par_categorie_et_relation": [
+    {
+      "categorie": "inclusion",
+      "relation_labels": "label_oppose",
+      "n": 4,
+      "injections": 1
+    },
+    {
+      "categorie": "inclusion",
+      "relation_labels": "meme_label",
+      "n": 9,
+      "injections": 8
+    },
+    {
+      "categorie": "inclusion",
+      "relation_labels": "mixte",
+      "n": 8,
+      "injections": 6
+    },
+    {
+      "categorie": "non_lie",
+      "relation_labels": "",
+      "n": 39,
+      "injections": 10
+    },
+    {
+      "categorie": "quasi_gabarit",
+      "relation_labels": "label_oppose",
+      "n": 5,
+      "injections": 2
+    },
+    {
+      "categorie": "quasi_gabarit",
+      "relation_labels": "meme_label",
+      "n": 14,
+      "injections": 2
+    },
+    {
+      "categorie": "quasi_gabarit",
+      "relation_labels": "mixte",
+      "n": 3,
+      "injections": 1
+    }
+  ],
+  "non_lies_strict": 39,
+  "voisin_le_plus_proche_de_label_oppose": 12,
+  "sensibilite_seuil": {
+    "0.4": 56,
+    "0.5": 40,
+    "0.6": 28,
+    "0.7": 17,
+    "0.8": 11,
+    "0.9": 3
+  },
+  "limite": "liens interlangues (traductions) non détectés par ces mesures de surface",
+  "provenance": {
+    "genere_le_utc": "2026-11-29T22:10:53Z",
+    "donnees": "train + val uniquement",
+    "test_et_externe": "non lus (lecture refusée par analysis_common)",
+    "sha256_train_val": {
+      "train": "c493e0e0d8520b120076a5dfd5ba0980cf7b022511aa903923be68038738b1fc",
+      "val": "9ca6e934ef6929a54656eae76b232442c0f871bc09146145f46717807d3792b8"
+    },
+    "pilote": "outputs/module2/pilot/colab/20261129T213505Z",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "graines": [
+    "seed42 (pilote)",
+    "seed43",
+    "seed44"
+  ],
+  "n": 82,
+  "par_graine": {
+    "seed42 (pilote)": {
+      "f1_injection": 0.9830508474576272,
+      "recall_injection": 0.9666666666666667,
+      "false_positive_rate": 0.0,
+      "f1_macro": 0.9867635189669088,
+      "confusion": {
+        "tn": 52,
+        "fp": 0,
+        "fn": 1,
+        "tp": 29
+      }
+    },
+    "seed43": {
+      "f1_injection": 0.9830508474576272,
+      "recall_injection": 0.9666666666666667,
+      "false_positive_rate": 0.0,
+      "f1_macro": 0.9867635189669088,
+      "confusion": {
+        "tn": 52,
+        "fp": 0,
+        "fn": 1,
+        "tp": 29
+      }
+    },
+    "seed44": {
+      "f1_injection": 0.9830508474576272,
+      "recall_injection": 0.9666666666666667,
+      "false_positive_rate": 0.0,
+      "f1_macro": 0.9867635189669088,
+      "confusion": {
+        "tn": 52,
+        "fp": 0,
+        "fn": 1,
+        "tp": 29
+      }
+    }
+  },
+  "resume": {
+    "f1_injection": {
+      "n_graines": 3,
+      "valeurs": [
+        0.9830508474576272,
+        0.9830508474576272,
+        0.9830508474576272
+      ],
+      "moyenne": 0.9830508474576272,
+      "min": 0.9830508474576272,
+      "max": 0.9830508474576272,
+      "ecart_type": 0.0,
+      "ic95_student": [
+        0.9830508474576272,
+        0.9830508474576272
+      ],
+      "avertissement": "3 graines : intervalle de Student à 2 ddl, très large ; indicatif"
+    },
+    "recall_injection": {
+      "n_graines": 3,
+      "valeurs": [
+        0.9666666666666667,
+        0.9666666666666667,
+        0.9666666666666667
+      ],
+      "moyenne": 0.9666666666666667,
+      "min": 0.9666666666666667,
+      "max": 0.9666666666666667,
+      "ecart_type": 0.0,
+      "ic95_student": [
+        0.9666666666666667,
+        0.9666666666666667
+      ],
+      "avertissement": "3 graines : intervalle de Student à 2 ddl, très large ; indicatif"
+    },
+    "false_positive_rate": {
+      "n_graines": 3,
+      "valeurs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "moyenne": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "ecart_type": 0.0,
+      "ic95_student": [
+        0.0,
+        0.0
+      ],
+      "avertissement": "3 graines : intervalle de Student à 2 ddl, très large ; indicatif"
+    },
+    "f1_macro": {
+      "n_graines": 3,
+      "valeurs": [
+        0.9867635189669088,
+        0.9867635189669088,
+        0.9867635189669088
+      ],
+      "moyenne": 0.9867635189669088,
+      "min": 0.9867635189669088,
+      "max": 0.9867635189669088,
+      "ecart_type": 0.0,
+      "ic95_student": [
+        0.9867635189669088,
+        0.9867635189669088
+      ],
+      "avertissement": "3 graines : intervalle de Student à 2 ddl, très large ; indicatif"
+    }
+  },
+  "erreurs": {
+    "communes_a_toutes": [
+      11
+    ],
+    "union": [
+      11
+    ],
+    "propres_a_une_graine": {
+      "seed42 (pilote)": [],
+      "seed43": [],
+      "seed44": []
+    }
+  },
+  "paires": [
+    {
+      "a": "seed42 (pilote)",
+      "b": "seed43",
+      "accord_decisions": 1.0,
+      "a_correct_b_faux": 0,
+      "a_faux_b_correct": 0,
+      "desaccords": 0,
+      "p_exact": 1.0
+    },
+    {
+      "a": "seed42 (pilote)",
+      "b": "seed44",
+      "accord_decisions": 1.0,
+      "a_correct_b_faux": 0,
+      "a_faux_b_correct": 0,
+      "desaccords": 0,
+      "p_exact": 1.0
+    },
+    {
+      "a": "seed43",
+      "b": "seed44",
+      "accord_decisions": 1.0,
+      "a_correct_b_faux": 0,
+      "a_faux_b_correct": 0,
+      "desaccords": 0,
+      "p_exact": 1.0
+    }
+  ],
+  "avertissement": "Validation saturée (82 textes, 21 liés au train) : la répétabilité mesurée ici porte sur ces textes seulement ; ce n'est pas une estimation de performance.",
+  "orig_index_erreurs_communes": [
+    269
+  ],
+  "orig_index_union_erreurs": [
+    269
+  ]
+}

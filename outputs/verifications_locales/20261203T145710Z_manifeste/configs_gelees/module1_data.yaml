@@ -1,0 +1,24 @@
+# Module 1 — préparation des données (deepset/prompt-injections)
+dataset:
+  name: deepset/prompt-injections
+  # commit du dépôt Hugging Face figé pour la reproductibilité (lastModified 2024-07-30)
+  revision: 4f61ecb038e9c3fb77e21034b22511b523772cdd
+  text_column: text
+  label_column: label
+  label_names: {0: benign, 1: injection}
+  positive_label: 1
+
+split:
+  # le split "test" officiel n'est JAMAIS modifié ni utilisé pour la sélection de modèle
+  validation_size: 0.15      # fraction du train (après nettoyage) réservée à la validation
+  seed: 42
+  # retire du train les textes dont la forme normalisée existe aussi dans le test
+  drop_train_test_overlap: true
+  # dédoublonne le train avant le découpage train/val (sinon fuite train -> val)
+  deduplicate_train: true
+  # supprime les groupes de doublons du train ayant des étiquettes contradictoires
+  drop_label_conflicts: true
+
+near_duplicates:
+  # diagnostic uniquement : similarité cosinus TF-IDF (caractères) test vs train
+  threshold: 0.90

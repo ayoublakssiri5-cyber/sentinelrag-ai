@@ -1,0 +1,52 @@
+\chapter{Reproductibilité et environnement}
+\label{ann:repro}
+
+\section{Environnements d'exécution}
+\begin{table}[H]\centering\small
+\caption{Environnements d'exécution}\label{tab:env}
+\begin{tabular}{p{3cm}p{5.4cm}p{5.6cm}}
+\toprule
+\textbf{Environnement} & \textbf{Configuration} & \textbf{Usage} \\
+\midrule
+Poste local & Windows 11, CPU Intel, sans GPU ; Python 3.11, environnement léger sans PyTorch (\texttt{requirements-light.txt}) & module 1, RAG, écran, explications, tests, démonstration \\
+Google Colab & Tesla T4 (16 Go) ; versions consignées par chaque notebook & entraînement et évaluation de Qwen3-1.7B, notebooks 05 à 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Modèles et empreintes}
+\begin{table}[H]\centering\footnotesize
+\caption{Modèles utilisés et leurs identifiants}\label{tab:modeles}
+\begin{tabular}{p{3cm}p{1.2cm}p{9.8cm}}
+\toprule
+\textbf{Modèle} & \textbf{Époque} & \textbf{Identification} \\
+\midrule
+Qwen3-1.7B (base) & -- & révision {\scriptsize\texttt{70d244cc86ccca08cf5af4e1e306ecf908b1ad5e}} \\
+TF-IDF + LogReg & -- & \texttt{model.joblib} (0,58 Mo), SHA-256 consigné dans la configuration ; exécuté avec scikit-learn 1.9.1 \\
+DistilBERT, graine 44 & 5 & modèle sélectionné du module 1 (268,8 Mo) ; rechargement vérifié (décisions identiques) \\
+\multicolumn{3}{l}{\emph{Adaptateurs (SHA-256 de \texttt{adapter\_model.safetensors})}} \\
+LoRA fp16, graine 42 & 3 & {\scriptsize\texttt{c6e80d386e3f8e741d60b020b2e42119961fc3ed01032bd6326681d9f7fea971}} \\
+LoRA fp16, graine 43 & 1 & {\scriptsize\texttt{178daf148b838e7e0774ea84d52ceac3cad16906251bfc85d135c678c4708a5d}} \\
+LoRA fp16, graine 44 & 2 & {\scriptsize\texttt{442d30fa69fefeca25833bc676aac9720f077210125bb97a3645f31ac7f70070}} \\
+QLoRA NF4, graine 42 & 3 & {\scriptsize\texttt{5e0abcd6168e23e37c76a560d50e7598962b96fd3317eeee43546cdc699b5463}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Commandes de reproduction}
+\begin{lstlisting}[language=bash,caption={Commandes principales (depuis la racine du dépôt)}]
+# tests légers (sans réseau)
+python -m unittest discover -s tests
+# contrôle d'intégrité du projet (jeux figés, absence de secret)
+python tools/check_project.py
+# régénération des tableaux du mémoire depuis les résultats enregistrés
+python tools/pfe_tables.py
+python tools/final_eval_report.py
+# découpage des tableaux générés pour le mémoire (copie exacte)
+python docs/pfe/memoire/outils/extraire_tableaux.py
+# démonstration locale : http://127.0.0.1:8765
+python app/server.py
+\end{lstlisting}
+
+Les notebooks GPU ne sont pas destinés à être relancés : l'évaluation finale et la mesure du notebook 11~bis sont à usage
+unique et protégées par un verrou.

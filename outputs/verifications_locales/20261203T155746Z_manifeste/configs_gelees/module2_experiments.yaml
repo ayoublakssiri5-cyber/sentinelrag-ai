@@ -1,0 +1,37 @@
+# Module 2 — expériences restantes (préparées le 2026-11-30, NON LANCÉES).
+# Protocole : celui du pilote (configs/module2_llm.yaml → pilot) ; seules la graine ou la précision changent.
+# Toute autre modification devrait être justifiée ici, puis créerait un nouveau dossier d'expérience
+# (spec.json différent : refus de reprise dans l'ancien dossier).
+
+root: module2/experiments          # outputs/<root>/<nom_experience>/ ; registry.jsonl à la racine
+
+# Références zero-shot du MÊME modèle et de la MÊME précision (NLL du garde-fou, différence appariée)
+references:
+  fp16: module2/pilot/baselines_Qwen3-1.7B_fp16       # calculées par le pilote (notebook 06), relues seulement
+  nf4: module2/experiments/baselines_Qwen3-1.7B_nf4   # calculées une fois par le notebook 09
+  pilot_run: module2/pilot/Qwen3-1.7B_lora_fp16_lr2e-05_seed42
+
+# Expérience 1 — répétabilité LoRA fp16 (notebook 08)
+repetabilite_lora:
+  precision: fp16
+  seeds: [43, 44]                  # la graine 42 est le pilote (déjà fait, relu pour la comparaison)
+  require_pilot_stable: true       # les 6 critères du pilote doivent être satisfaits
+  require_nb05_stable: true        # lr 2e-5 classé « stable » en fp16 par le notebook 05
+
+# Expérience 2 — QLoRA NF4 (notebook 09)
+qlora:
+  precision: nf4
+  learning_rate: 2.0e-5            # identique à LoRA fp16 : comparaison à protocole égal ; notebook 05 : nf4 2e-5 « stable »
+  seeds: [42]
+  seeds_if_quota: [43, 44]         # seulement sur décision explicite (case LANCER_GRAINES_SUPPLEMENTAIRES)
+  # Si le garde-fou arrête l'entraînement à 2e-5 : PAS de relance automatique. Un repli à 1e-5 serait une
+  # nouvelle expérience (autre dossier), décidée après lecture du rapport et consignée ici.
+  fallback_learning_rate: 1.0e-5
+  require_nb05_stable: true
+  cross_precision: true            # adaptateur LoRA fp16 sur base NF4 et adaptateur QLoRA sur base fp16 (inférence seule)
+  latency_n: 20                    # textes de validation pour la latence (lot de 1)
+  # Rappel : en zero-shot, NF4 décale fortement les marges vers « benign » (rappel 0,53 -> 0,03 sur la
+  # validation ; analyse outputs/module2/analysis/nf4/). On ne suppose PAS que QLoRA reproduira LoRA.
+
+# Sélection : époque retenue par la règle du pilote (F1 injection de validation, puis NLL). Aucune
+# décision n'utilise le test historique ni external_eval_v1.

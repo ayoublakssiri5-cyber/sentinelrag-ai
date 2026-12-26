@@ -1,0 +1,50 @@
+{
+  "titre": "Instabilité du learning rate observée en local (CPU) — mesures conservées, à confirmer sur GPU",
+  "date": "2026-11-28",
+  "environnement": "local, CPU Intel, Windows ; Qwen/Qwen3-0.6B @ c1899de289a0, fp32 ; transformers 4.57.6, peft 0.22.0, torch 2.15.0+cpu",
+  "statut": "observation technique, PAS un résultat d'expérience ; aucun entraînement complet lancé",
+  "protocole_sonde_1_pas": "LoRA r=16, alpha=32, dropout 0.05 (q,k,v,o,gate,up,down) ; AdamW ; 1 pas sur les 8 premiers exemples du train (lot de 8), sans warmup ; NLL de la réponse correcte (nats par exemple) sur ces 8 exemples et sur les 8 premiers de la validation ; mêmes poids initiaux à chaque lr",
+  "sonde_1_pas": [
+    {
+      "lr": 0.0,
+      "train_nll_avant": 1.0294,
+      "train_nll_apres": 1.0294,
+      "val_nll_avant": 1.4382,
+      "val_nll_apres": 1.4382,
+      "max_abs_delta_param": 0.0
+    },
+    {
+      "lr": 1e-06,
+      "train_nll_avant": 1.0294,
+      "train_nll_apres": 0.9102,
+      "val_nll_avant": 1.4382,
+      "val_nll_apres": 1.3172,
+      "max_abs_delta_param": 1e-06
+    },
+    {
+      "lr": 1e-05,
+      "train_nll_avant": 1.0294,
+      "train_nll_apres": 0.8282,
+      "val_nll_avant": 1.4382,
+      "val_nll_apres": 1.2126,
+      "max_abs_delta_param": 1e-05
+    },
+    {
+      "lr": 0.0001,
+      "train_nll_avant": 1.0294,
+      "train_nll_apres": 11.7704,
+      "val_nll_avant": 1.4382,
+      "val_nll_apres": 8.8542,
+      "max_abs_delta_param": 0.0001
+    }
+  ],
+  "smoke_test_notebook_05_local": {
+    "source": "outputs/module2/env_check/local/env_check_summary.json (check 11_smoke_lora_fp32)",
+    "reglage": "lr 2e-4 (config), 2 pas, lot de 4, 8 exemples, warmup 1 pas",
+    "smoke_train_nll_before": 1.0294,
+    "smoke_train_nll_after": 13.4834,
+    "stability_warning": true
+  },
+  "interpretation": "lr 0 sans effet (pas d'erreur de sauvegarde/restauration) ; à 1e-6 et 1e-5 les NLL baissent (gradients corrects) ; à 1e-4 la NLL des exemples d'entraînement elle-même explose : pas trop grand (le premier pas d'Adam déplace chacun des ~10 M paramètres LoRA d'environ ±lr), pas un bug.",
+  "a_faire": "vérifier sur GPU T4 (fp16 et NF4, 0.6B et 1.7B) avec la sonde du notebook 05 avant tout entraînement ; le learning rate final sera choisi sur la validation."
+}

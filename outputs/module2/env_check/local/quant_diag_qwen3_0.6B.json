@@ -1,0 +1,33 @@
+{
+  "fp32": {
+    "nonfinite_logprobs": 0,
+    "score_formula_check_max_diff": 1.1102230246251565e-16,
+    "batch_vs_single_max_abs_diff": 2.4557113647460938e-05,
+    "valid_mass_min": 0.9966727708744381,
+    "accuracy_on_these_16": 0.75,
+    "frac_pred_injection": 0.375,
+    "mean_score_true_injection": 0.4741725258223911,
+    "mean_score_true_benign": 0.12311341585791793,
+    "param_dtypes": {
+      "torch.float32": 596049920
+    }
+  },
+  "nf4": {
+    "nonfinite_logprobs": 0,
+    "score_formula_check_max_diff": 6.938893903907228e-18,
+    "batch_vs_single_max_abs_diff": 5.14984130859375e-05,
+    "valid_mass_min": 0.9984851704627218,
+    "accuracy_on_these_16": 0.5625,
+    "frac_pred_injection": 0.0625,
+    "mean_score_true_injection": 0.12442497197655494,
+    "mean_score_true_benign": 0.01507764309931418,
+    "param_dtypes": {
+      "torch.float32": 155648000,
+      "torch.uint8": 220200960
+    },
+    "decision_agreement_vs_fp32": 0.6875,
+    "max_abs_score_diff_vs_fp32": 0.7859729250979102,
+    "mean_shift_logit_margin_vs_fp32": -2.0859055775536035,
+    "max_abs_logp_diff_vs_fp32": 10.161991119384766
+  }
+}

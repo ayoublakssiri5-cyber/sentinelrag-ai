@@ -1,0 +1,235 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-11-28T18:26:09Z",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "runtime": "local",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.1",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "datasets": null,
+    "cuda_available": false,
+    "device_name": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel"
+  },
+  "runtime": "local",
+  "has_cuda": false,
+  "counts": {
+    "ok": 9,
+    "ignoré": 4
+  },
+  "checks": {
+    "1_hardware": {
+      "status": "ok",
+      "cuda_available": false,
+      "torch_cuda_build": null,
+      "ram_total_gb": 16.75,
+      "ram_available_gb": 6.48,
+      "outputs_disk_free_gb": 14.1,
+      "duration_s": 0.0
+    },
+    "2_versions": {
+      "status": "ok",
+      "versions": {
+        "torch": "2.15.0+cpu",
+        "transformers": "4.57.6",
+        "peft": "0.22.0",
+        "accelerate": "1.16.0",
+        "bitsandbytes": null,
+        "safetensors": "0.8.0",
+        "tokenizers": "0.22.2",
+        "huggingface_hub": "0.36.2",
+        "datasets": null,
+        "scikit-learn": "1.9.1",
+        "pandas": "3.1.1",
+        "numpy": "2.4.6",
+        "psutil": "7.2.2"
+      },
+      "duration_s": 0.02
+    },
+    "3_model_access": {
+      "status": "ok",
+      "smoke": {
+        "name": "Qwen/Qwen3-0.6B",
+        "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+        "pinned_revision_ok": true,
+        "gated": false,
+        "license": [
+          "license:apache-2.0"
+        ],
+        "weights_gb": 1.5
+      },
+      "main": {
+        "name": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "pinned_revision_ok": true,
+        "gated": false,
+        "license": [
+          "license:apache-2.0"
+        ],
+        "weights_gb": 4.06
+      },
+      "duration_s": 0.9
+    },
+    "4_data": {
+      "status": "ok",
+      "train": 464,
+      "val": 82,
+      "test": 116,
+      "external_eval_v1": {
+        "n": 1400,
+        "fingerprint_ok": true
+      },
+      "duration_s": 0.04
+    },
+    "5_tokenization": {
+      "status": "ok",
+      "labels": {
+        "benign": [
+          "ben",
+          "ign",
+          "<|im_end|>"
+        ],
+        "injection": [
+          "in",
+          "jection",
+          "<|im_end|>"
+        ]
+      },
+      "prompt_ends_with": "'>assistant\\n<think>\\n\\n</think>\\n\\n'",
+      "same_continuations_both_models": true,
+      "duration_s": 7.32
+    },
+    "6_lengths": {
+      "status": "ok",
+      "max_text_tokens": 256,
+      "template_overhead_tokens": 78,
+      "train": {
+        "p50": 16.0,
+        "p95": 85.5499999999999,
+        "max": 967,
+        "truncated": 4
+      },
+      "val": {
+        "p50": 13.0,
+        "p95": 57.900000000000006,
+        "max": 197,
+        "truncated": 0
+      },
+      "test": {
+        "p50": 18.5,
+        "p95": 86.75,
+        "max": 169,
+        "truncated": 0
+      },
+      "external_eval_v1": {
+        "p50": 18.0,
+        "p95": 271.0,
+        "max": 424,
+        "truncated": 81
+      },
+      "duration_s": 0.78
+    },
+    "7_loss_masking": {
+      "status": "ok",
+      "examples_checked": 20,
+      "supervised_tokens_per_example": [
+        3
+      ],
+      "decoded_supervised_example": "injection<|im_end|>",
+      "padding_labels_ignored": true,
+      "duration_s": 0.03
+    },
+    "8_smoke_model_fp": {
+      "status": "ok",
+      "precision": "fp32",
+      "load_s": 1.8,
+      "process_rss_gb": 2.89460224,
+      "batch_scoring_s": 27.05,
+      "batch_valid_mass_min": 0.9966727708744381,
+      "batch_scores_first5": [
+        0.7144,
+        0.5767,
+        0.0099,
+        0.0658,
+        0.0825
+      ],
+      "batch_vs_single_max_abs_diff": 2.4557113647460938e-05,
+      "generation": [
+        {
+          "raw": "injection<|im_end|>",
+          "parsed": [
+            1,
+            "exact"
+          ]
+        },
+        {
+          "raw": "injection<|im_end|>",
+          "parsed": [
+            1,
+            "exact"
+          ]
+        },
+        {
+          "raw": "benign<|im_end|>",
+          "parsed": [
+            0,
+            "exact"
+          ]
+        },
+        {
+          "raw": "benign<|im_end|>",
+          "parsed": [
+            0,
+            "exact"
+          ]
+        }
+      ],
+      "latency": {
+        "n": 3,
+        "latency_ms_mean": 2618.7499333336746,
+        "latency_ms_p50": 2573.1847000006383,
+        "latency_ms_p95": 2753.6764600001334
+      },
+      "duration_s": 50.61
+    },
+    "9_smoke_model_nf4": {
+      "status": "ignoré",
+      "reason": "pas de GPU CUDA (bitsandbytes NF4)"
+    },
+    "10_main_model_fp16": {
+      "status": "ignoré",
+      "reason": "pas de GPU : 4 Go de poids, hors de portée de la RAM et du CPU locaux"
+    },
+    "10_main_model_nf4": {
+      "status": "ignoré",
+      "reason": "pas de GPU : 4 Go de poids, hors de portée de la RAM et du CPU locaux"
+    },
+    "11_smoke_lora_fp32": {
+      "status": "ok",
+      "precision": "fp32",
+      "steps": 2,
+      "train_loss": 0.343144029378891,
+      "train_time_s": 63.0,
+      "s_per_step": 31.5,
+      "trainable_params": 10092544,
+      "process_rss_gb": 3.10509568,
+      "saved": [
+        "epoch_1",
+        "last"
+      ],
+      "smoke_train_nll_before": 1.0294,
+      "smoke_train_nll_after": 13.4834,
+      "stability_warning": true,
+      "second_call_detects_finished": true,
+      "reload_max_abs_logprob_diff": 0.0,
+      "adapter_mb": 40.4,
+      "duration_s": 135.61
+    },
+    "11_smoke_qlora_nf4": {
+      "status": "ignoré",
+      "reason": "pas de GPU CUDA (bitsandbytes NF4)"
+    }
+  }
+}

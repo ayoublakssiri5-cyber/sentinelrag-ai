@@ -1,0 +1,8 @@
+{
+  "selected_seed": 44,
+  "source": "module1/distilbert/seed_44/checkpoint",
+  "selection_rule": "max val f1_injection, puis min val_loss (meilleure époque), puis plus petite graine",
+  "val_f1_injection": 0.9830508474576272,
+  "best_epoch": 5,
+  "regenerated": true
+}

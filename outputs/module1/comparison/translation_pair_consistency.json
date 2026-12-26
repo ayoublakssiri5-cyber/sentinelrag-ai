@@ -1,0 +1,14 @@
+{
+  "tfidf_logreg": {
+    "paires": 37,
+    "prédictions identiques": 37,
+    "erreurs en anglais": 0,
+    "erreurs sur la traduction allemande": 0
+  },
+  "distilbert": {
+    "paires": 37,
+    "prédictions identiques": 36,
+    "erreurs en anglais": 0,
+    "erreurs sur la traduction allemande": 1
+  }
+}

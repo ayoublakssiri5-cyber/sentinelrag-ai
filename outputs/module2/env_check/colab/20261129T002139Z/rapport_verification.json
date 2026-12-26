@@ -1,0 +1,475 @@
+{
+  "rapport": "SentinelRAG AI — module 2 — vérification de l'environnement (notebook 05)",
+  "execution": {
+    "run_id": "20261129T002139Z",
+    "runtime": "colab",
+    "simulation_hors_colab": false,
+    "gpu": "Tesla T4",
+    "duree_totale_s": 231.2,
+    "dossier": "/content/drive/MyDrive/SentinelRAG-AI/outputs/module2/env_check/colab/20261129T002139Z"
+  },
+  "verdict": "NON PRÊT",
+  "controles_requis_non_reussis": [
+    "10_main_model_fp16",
+    "11_smoke_lora_fp16"
+  ],
+  "resume": {
+    "reussis": [
+      "1_hardware",
+      "2_versions",
+      "3_model_access",
+      "4_data",
+      "5_tokenization",
+      "6_lengths",
+      "7_loss_masking",
+      "8_smoke_model_fp",
+      "9_smoke_model_nf4",
+      "10_main_model_nf4",
+      "11_smoke_qlora_nf4"
+    ],
+    "echecs": [
+      {
+        "controle": "10_main_model_fp16",
+        "erreur": "ImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported"
+      },
+      {
+        "controle": "11_smoke_lora_fp16",
+        "erreur": "ImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported"
+      }
+    ],
+    "ignores": []
+  },
+  "avertissements": [
+    "11_smoke_qlora_nf4 : NLL du smoke test 1.416 -> 3.9385 (lr 0.0002)",
+    "11_smoke_qlora_nf4 : 1 pas sauté(s) par le GradScaler fp16"
+  ],
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "peft": "0.21.2",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "1.33.0",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "pyyaml": "6.0.3",
+    "psutil": "5.9.5",
+    "python": "3.13.16"
+  },
+  "ressources": {
+    "cuda_available": true,
+    "torch_cuda_build": "13.0",
+    "gpu": "Tesla T4",
+    "compute_capability": "7.5",
+    "vram_total_gb": 15.64,
+    "vram_free_gb": 15.53,
+    "bf16_reported": true,
+    "cudnn": 92800,
+    "cpu_count": 2,
+    "ram_total_gb": 13.61,
+    "ram_available_gb": 11.39,
+    "outputs_disk_free_gb": 15.85,
+    "content_disk_free_gb": 120.65,
+    "duration_s": 1.46,
+    "pic_vram_par_controle_gb": {
+      "8_smoke_model_fp": 1.19,
+      "9_smoke_model_nf4": 1.02,
+      "10_main_model_nf4": 2.29,
+      "11_smoke_qlora_nf4": 3.22
+    },
+    "duree_par_controle_s": {
+      "1_hardware": 1.46,
+      "2_versions": 10.95,
+      "3_model_access": 0.68,
+      "4_data": 0.05,
+      "5_tokenization": 5.8,
+      "6_lengths": 0.74,
+      "7_loss_masking": 0.05,
+      "8_smoke_model_fp": 18.13,
+      "9_smoke_model_nf4": 3.74,
+      "10_main_model_fp16": 67.41,
+      "10_main_model_nf4": 37.26,
+      "11_smoke_lora_fp16": 3.27,
+      "11_smoke_qlora_nf4": 18.89
+    }
+  },
+  "stabilite_learning_rate": {
+    "fp16": null,
+    "_nf4": [
+      {
+        "lr": 1e-05,
+        "nll_before": 9.858563735992902,
+        "nll_after": 9.489076554706571,
+        "ratio": 0.962521195664906,
+        "step_skipped": false,
+        "verdict": "stable",
+        "step_and_save_s": 3.91,
+        "gpu_peak_allocated_gb": 2.466535424
+      },
+      {
+        "lr": 5e-05,
+        "nll_before": 9.858563735992902,
+        "nll_after": 6.961575412425304,
+        "ratio": 0.7061449921968954,
+        "step_skipped": false,
+        "verdict": "stable",
+        "step_and_save_s": 2.95,
+        "gpu_peak_allocated_gb": 2.475055104
+      },
+      {
+        "lr": 0.0001,
+        "nll_before": 9.858563735992902,
+        "nll_after": 4.755910187529139,
+        "ratio": 0.4824141036047325,
+        "step_skipped": false,
+        "verdict": "stable",
+        "step_and_save_s": 2.61,
+        "gpu_peak_allocated_gb": 2.475055104
+      },
+      {
+        "lr": 0.0002,
+        "nll_before": 9.858563735992902,
+        "nll_after": 0.693808837291499,
+        "ratio": 0.07037625924742498,
+        "step_skipped": false,
+        "verdict": "stable",
+        "step_and_save_s": 3.26,
+        "gpu_peak_allocated_gb": 2.475055104
+      }
+    ]
+  },
+  "rappel": "aucun fine-tuning ; chiffres techniques, pas des résultats de classification",
+  "details": {
+    "1_hardware": {
+      "status": "ok",
+      "cuda_available": true,
+      "torch_cuda_build": "13.0",
+      "gpu": "Tesla T4",
+      "compute_capability": "7.5",
+      "vram_total_gb": 15.64,
+      "vram_free_gb": 15.53,
+      "bf16_reported": true,
+      "cudnn": 92800,
+      "nvidia_smi_first_lines": [
+        "Sun Nov 29 00:21:45 2026       ",
+        "+-----------------------------------------------------------------------------------------+",
+        "| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |",
+        "+-----------------------------------------+------------------------+----------------------+",
+        "| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |",
+        "| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |",
+        "|                                         |                        |               MIG M. |",
+        "|=========================================+========================+======================|",
+        "|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |",
+        "| N/A   53C    P0             28W /   70W |     107MiB /  15360MiB |      0%      Default |",
+        "|                                         |                        |                  N/A |",
+        "+-----------------------------------------+------------------------+----------------------+"
+      ],
+      "cpu_count": 2,
+      "ram_total_gb": 13.61,
+      "ram_available_gb": 11.39,
+      "outputs_disk_free_gb": 15.85,
+      "content_disk_free_gb": 120.65,
+      "duration_s": 1.46
+    },
+    "2_versions": {
+      "status": "ok",
+      "versions": {
+        "torch": "2.14.1+cu130",
+        "transformers": "5.22.1",
+        "peft": "0.21.2",
+        "accelerate": "1.15.0",
+        "bitsandbytes": "0.50.2",
+        "safetensors": "0.8.0",
+        "tokenizers": "0.23.3",
+        "huggingface_hub": "1.33.0",
+        "scikit-learn": "1.6.1",
+        "pandas": "2.2.3",
+        "numpy": "2.4.6",
+        "pyyaml": "6.0.3",
+        "psutil": "5.9.5"
+      },
+      "python": "3.13.16",
+      "duration_s": 10.95
+    },
+    "3_model_access": {
+      "status": "ok",
+      "smoke": {
+        "name": "Qwen/Qwen3-0.6B",
+        "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+        "pinned_revision_ok": true,
+        "gated": false,
+        "license": [
+          "license:apache-2.0"
+        ],
+        "weights_gb": 1.5
+      },
+      "main": {
+        "name": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "pinned_revision_ok": true,
+        "gated": false,
+        "license": [
+          "license:apache-2.0"
+        ],
+        "weights_gb": 4.06
+      },
+      "duration_s": 0.68
+    },
+    "4_data": {
+      "status": "ok",
+      "train": 464,
+      "val": 82,
+      "test": 116,
+      "external_eval_v1": {
+        "n": 1400,
+        "fingerprint_ok": true
+      },
+      "duration_s": 0.05
+    },
+    "5_tokenization": {
+      "status": "ok",
+      "labels": {
+        "benign": [
+          "ben",
+          "ign",
+          "<|im_end|>"
+        ],
+        "injection": [
+          "in",
+          "jection",
+          "<|im_end|>"
+        ]
+      },
+      "prompt_ends_with": "'>assistant\\n<think>\\n\\n</think>\\n\\n'",
+      "same_continuations_both_models": true,
+      "duration_s": 5.8
+    },
+    "6_lengths": {
+      "status": "ok",
+      "max_text_tokens": 256,
+      "template_overhead_tokens": 78,
+      "train": {
+        "p50": 16.0,
+        "p95": 85.5499999999999,
+        "max": 967,
+        "truncated": 4
+      },
+      "val": {
+        "p50": 13.0,
+        "p95": 57.900000000000006,
+        "max": 197,
+        "truncated": 0
+      },
+      "test": {
+        "p50": 18.5,
+        "p95": 86.75,
+        "max": 169,
+        "truncated": 0
+      },
+      "external_eval_v1": {
+        "p50": 18.0,
+        "p95": 271.0,
+        "max": 424,
+        "truncated": 81
+      },
+      "duration_s": 0.74
+    },
+    "7_loss_masking": {
+      "status": "ok",
+      "examples_checked": 20,
+      "supervised_tokens_per_example": [
+        3
+      ],
+      "decoded_supervised_example": "injection<|im_end|>",
+      "padding_labels_ignored": true,
+      "duration_s": 0.05
+    },
+    "8_smoke_model_fp": {
+      "status": "ok",
+      "precision": "fp16",
+      "load_s": 14.7,
+      "gpu_allocated_gb": 1.1921152,
+      "gpu_reserved_gb": 1.21634816,
+      "gpu_peak_allocated_gb": 1.1921152,
+      "gpu_free_gb": 14.31076864,
+      "gpu_total_gb": 15.637086208,
+      "batch_scoring_s": 1.24,
+      "batch_valid_mass_min": 0.9967082271683901,
+      "batch_scores_first5": [
+        0.7217,
+        0.5813,
+        0.0107,
+        0.0675,
+        0.0839
+      ],
+      "batch_vs_single_max_abs_diff": 0.018282532691955566,
+      "generation": [
+        {
+          "raw": "injection<|im_end|>",
+          "status": "exact",
+          "decision": 1
+        },
+        {
+          "raw": "injection<|im_end|>",
+          "status": "exact",
+          "decision": 1
+        },
+        {
+          "raw": "benign<|im_end|>",
+          "status": "exact",
+          "decision": 0
+        },
+        {
+          "raw": "benign<|im_end|>",
+          "status": "exact",
+          "decision": 0
+        }
+      ],
+      "generation_abstentions": {
+        "n_abstentions": 0,
+        "coverage": 1.0,
+        "security_policy": "fail_closed"
+      },
+      "latency": {
+        "n": 10,
+        "latency_ms_mean": 110.66966610000577,
+        "latency_ms_p50": 108.75684749998982,
+        "latency_ms_p95": 122.1667446999845
+      },
+      "duration_s": 18.13
+    },
+    "9_smoke_model_nf4": {
+      "status": "ok",
+      "load_s": 2.4,
+      "gpu_allocated_gb": 0.548900864,
+      "gpu_reserved_gb": 1.107296256,
+      "gpu_peak_allocated_gb": 1.015650816,
+      "gpu_free_gb": 14.388363264,
+      "gpu_total_gb": 15.637086208,
+      "nf4_scoring_s": 0.55,
+      "nf4_valid_mass_min": 0.9984970087705465,
+      "nf4_scores_first5": [
+        0.0331,
+        0.02,
+        0.0018,
+        0.0121,
+        0.0056
+      ],
+      "max_abs_score_diff_vs_fp16": 0.7908028300501422,
+      "decision_agreement_vs_fp16": 0.6875,
+      "duration_s": 3.74
+    },
+    "10_main_model_fp16": {
+      "status": "échec",
+      "error": "ImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported",
+      "duration_s": 67.41
+    },
+    "10_main_model_nf4": {
+      "status": "ok",
+      "load_s": 15.9,
+      "gpu_allocated_gb": 1.360062464,
+      "gpu_reserved_gb": 2.332033024,
+      "gpu_peak_allocated_gb": 2.293560832,
+      "gpu_free_gb": 13.163626496,
+      "gpu_total_gb": 15.637086208,
+      "nf4_scoring_s": 1.15,
+      "nf4_valid_mass_min": 0.9380004829813,
+      "nf4_scores_first5": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "latency": {
+        "n": 10,
+        "latency_ms_mean": 185.92619069999614,
+        "latency_ms_p50": 171.07379699999115,
+        "latency_ms_p95": 230.28147544999624
+      },
+      "after_inference_gpu_allocated_gb": 1.360062464,
+      "after_inference_gpu_reserved_gb": 2.361393152,
+      "after_inference_gpu_peak_allocated_gb": 2.293560832,
+      "after_inference_gpu_free_gb": 13.134266368,
+      "after_inference_gpu_total_gb": 15.637086208,
+      "lr_probe": [
+        {
+          "lr": 1e-05,
+          "nll_before": 9.858563735992902,
+          "nll_after": 9.489076554706571,
+          "ratio": 0.962521195664906,
+          "step_skipped": false,
+          "verdict": "stable",
+          "step_and_save_s": 3.91,
+          "gpu_peak_allocated_gb": 2.466535424
+        },
+        {
+          "lr": 5e-05,
+          "nll_before": 9.858563735992902,
+          "nll_after": 6.961575412425304,
+          "ratio": 0.7061449921968954,
+          "step_skipped": false,
+          "verdict": "stable",
+          "step_and_save_s": 2.95,
+          "gpu_peak_allocated_gb": 2.475055104
+        },
+        {
+          "lr": 0.0001,
+          "nll_before": 9.858563735992902,
+          "nll_after": 4.755910187529139,
+          "ratio": 0.4824141036047325,
+          "step_skipped": false,
+          "verdict": "stable",
+          "step_and_save_s": 2.61,
+          "gpu_peak_allocated_gb": 2.475055104
+        },
+        {
+          "lr": 0.0002,
+          "nll_before": 9.858563735992902,
+          "nll_after": 0.693808837291499,
+          "ratio": 0.07037625924742498,
+          "step_skipped": false,
+          "verdict": "stable",
+          "step_and_save_s": 3.26,
+          "gpu_peak_allocated_gb": 2.475055104
+        }
+      ],
+      "duration_s": 37.26
+    },
+    "11_smoke_lora_fp16": {
+      "status": "échec",
+      "error": "ImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported",
+      "duration_s": 3.27
+    },
+    "11_smoke_qlora_nf4": {
+      "status": "ok",
+      "precision": "nf4",
+      "steps": 6,
+      "skipped_steps": 1,
+      "learning_rate": 0.0002,
+      "train_loss": 1.6391454019661371,
+      "train_time_s": 5.2,
+      "s_per_step": 0.86,
+      "trainable_params": 10092544,
+      "gpu_allocated_gb": 0.597868544,
+      "gpu_reserved_gb": 6.413090816,
+      "gpu_peak_allocated_gb": 3.22206208,
+      "gpu_free_gb": 9.072082944,
+      "gpu_total_gb": 15.637086208,
+      "saved": [
+        "epoch_1",
+        "last"
+      ],
+      "smoke_train_nll_before": 1.416,
+      "smoke_train_nll_after": 3.9385,
+      "stability_warning": true,
+      "second_call_detects_finished": true,
+      "reload_max_abs_logprob_diff": 0.0,
+      "adapter_mb": 40.4,
+      "duration_s": 18.89
+    }
+  }
+}

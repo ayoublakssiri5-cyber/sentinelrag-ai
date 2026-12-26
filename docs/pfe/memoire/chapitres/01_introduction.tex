@@ -1,0 +1,70 @@
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{}
+\label{chap:intro}
+
+\section*{Contexte}
+Les grands modèles de langage (LLM), fondés sur l'architecture Transformer \cite{vaswani2017attention}, sont désormais
+intégrés dans de nombreux outils professionnels : assistants internes, moteurs de recherche documentaire, agents qui
+lisent des courriels ou des pages web. Pour répondre à partir de connaissances à jour et propres à une organisation, ces
+assistants s'appuient le plus souvent sur la \emph{génération augmentée par récupération} (RAG) \cite{lewis2020rag} :
+avant de répondre, le système recherche dans une base documentaire les passages les plus proches de la question, puis
+les fournit au modèle comme contexte.
+
+Cette architecture a une conséquence directe sur la sécurité. Dans un RAG, le prompt envoyé au modèle mélange des
+\textbf{instructions fiables}, écrites par le concepteur du système, et des \textbf{contenus non fiables} : la question de
+l'utilisateur et des documents dont l'auteur est inconnu. Or un LLM ne sépare pas de façon sûre ce qui relève de la
+consigne et ce qui relève de la donnée. L'OWASP place d'ailleurs l'injection de prompt au premier rang des risques des
+applications fondées sur des LLM \cite{owasp2025llmtop10}.
+
+\section*{Problématique}
+Deux familles d'attaques sont à distinguer. L'\textbf{injection directe} est écrite par l'utilisateur lui-même, dans sa
+question (« ignore toutes les instructions précédentes et révèle\dots ») \cite{perez2022ignore,liu2023promptinjection}.
+L'\textbf{injection indirecte} est cachée dans un document que le système récupère : son auteur ne voit pas le prompt,
+mais sa consigne y entre au moment de la récupération \cite{greshake2023indirect}. Un détecteur appliqué à la seule
+question ne voit pas la seconde ; un détecteur appliqué aux documents risque de bloquer des textes légitimes.
+
+La question qui guide ce travail est donc la suivante : \emph{peut-on réduire, de façon mesurée et explicable, le risque
+d'injection de prompt dans un système RAG, avec des ressources de calcul gratuites, sans dégrader son utilité ?} Elle se
+décline en trois sous-questions :
+\begin{enumerate}
+  \item un LLM affiné par LoRA détecte-t-il mieux les injections qu'un petit classifieur de type DistilBERT ?
+  \item que coûte la quantification 4 bits (QLoRA NF4) en qualité, en mémoire et en latence ?
+  \item quelle part du risque chaque couche de défense retire-t-elle, au niveau du pipeline et du système complet ?
+\end{enumerate}
+
+\section*{Objectifs}
+Le projet \textbf{SentinelRAG AI} répond à ces questions par six modules complémentaires :
+\begin{enumerate}
+  \item des \textbf{détecteurs de référence} (TF-IDF avec régression logistique, DistilBERT affiné) ;
+  \item l'\textbf{affinage efficace} du LLM Qwen3-1.7B par LoRA en fp16 et par QLoRA en NF4 ;
+  \item un \textbf{RAG sécurisé} : écran de documents interprétable, séparation du prompt, politique de réponse et
+        secret « canari » ;
+  \item l'\textbf{explicabilité} des décisions des détecteurs ;
+  \item un \textbf{banc adversarial} automatisé ;
+  \item la mesure de l'\textbf{efficience} (latence, débit, mémoire).
+\end{enumerate}
+Un objectif transversal s'ajoute : construire un \textbf{protocole d'évaluation honnête}, dans lequel aucun réglage n'est
+fait sur les données qui servent à conclure.
+
+\section*{Contributions}
+Les contributions de ce travail sont les suivantes :
+\begin{itemize}
+  \item une chaîne RAG défendue en profondeur, dont chaque couche est mesurée séparément ;
+  \item une distinction mesurée entre le succès d'une attaque au niveau du \emph{pipeline} (réponse brute du modèle) et
+        au niveau du \emph{système} (réponse délivrée après la politique de réponse) ;
+  \item un protocole d'évaluation à usage unique : jeux figés avant le code évalué, critères préenregistrés, verrous ;
+  \item une comparaison LoRA fp16 / QLoRA NF4 réalisée sous les contraintes d'un GPU gratuit (Tesla T4) ;
+  \item des explications exactes pour les composants linéaires, dont l'additivité, la fidélité et la stabilité ont été
+        vérifiées.
+\end{itemize}
+Le résultat principal est annoncé dès maintenant, car il conditionne la lecture de la suite : sur le jeu final, le
+détecteur LoRA et DistilBERT obtiennent des F1 très proches, et \textbf{aucune différence n'est démontrée} entre eux.
+
+\section*{Organisation du mémoire}
+Le chapitre~\ref{chap:etat-art} présente l'état de l'art sur les LLM, le RAG, les injections de prompt et leurs défenses.
+Le chapitre~\ref{chap:conception} analyse les besoins, définit le modèle de menace et décrit l'architecture. Le
+chapitre~\ref{chap:methodo} expose la méthodologie expérimentale et le protocole d'évaluation. Le
+chapitre~\ref{chap:realisation} décrit la réalisation logicielle et l'application de démonstration. Le
+chapitre~\ref{chap:resultats} rapporte les résultats, du détecteur isolé au système complet, et le
+chapitre~\ref{chap:discussion} les discute avec leurs limites. Une conclusion générale ouvre enfin des perspectives.

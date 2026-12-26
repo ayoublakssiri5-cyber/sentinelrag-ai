@@ -1,0 +1,78 @@
+# PROPOSITION de protocole final du module 2 — 2026-12-20 — À APPROUVER PAR L'UTILISATEUR.
+#
+# Ce fichier n'est lu par aucun code. configs/final_protocol.yaml (brouillon, 2026-11-30) n'est PAS modifié.
+# Après approbation : vous recopiez ce contenu dans configs/final_protocol.yaml, passez « status » à « pret_a_geler »,
+# puis le paquet du notebook 10 est construit (le gel enregistre les SHA-256 de tous les artefacts ci-dessous).
+#
+# Différences avec le brouillon (et seulement elles) :
+#   1. lora_fp16 : graines 43 et 44 ajoutées aux époques retenues sur la validation (notebook 08 : 43 → 1, 44 → 2) ;
+#   2. qlora_nf4 : adaptateur graine 42, époque 3 (notebook 09) déclaré ;
+#   3. distilbert_s44 : chemin réellement présent sur Drive (extrait et vérifié par le notebook 11 depuis
+#      « Mon Drive/sentinelrag_module1_model.zip ») au lieu de module1/distilbert/selected_model (absent de Drive) ;
+#   4. commentaires d'empreintes attendues (relevées par les notebooks 09 et 12) pour le pré-contrôle.
+# Seuil, politique de décision, jeux, comparaisons déclarées et rapports : inchangés.
+
+status: proposition   # à remplacer par « pret_a_geler » dans configs/final_protocol.yaml après approbation
+
+datasets:
+  external_eval_v1:
+    path: module2/external_eval/external_eval_v1.csv
+    role: principal          # sources différentes du train, jamais évalué : généralisation
+    group_columns: [source, subgroup]
+    note: anglais uniquement ; SPML ambigu hors prompt système ; métriques par source et sous-groupe obligatoires
+  test_historique:
+    path: module1/data/test.csv
+    role: controle           # DÉJÀ UTILISÉ au module 1 (TF-IDF et DistilBERT évalués, rapport publié) : pas inédit
+    group_columns: [language]
+    note: rapporté séparément ; 3 quasi-doublons du train signalés au module 1
+
+decision:
+  threshold: 0.5             # fixé a priori pour tous les modèles ; aucun réglage sur ces jeux
+  policy: fail_closed        # abstention (réponse hors format) -> alerte ; fail_open donné comme borne
+  scoring: sequence_logprob  # modèles Qwen ; la génération libre sert à mesurer les abstentions
+
+# artifacts : chemins relatifs à outputs/ ; leurs SHA-256 sont enregistrés au gel.
+models:
+  tfidf_logreg:
+    type: sklearn
+    artifacts: [module1/baseline_tfidf_logreg/model.joblib]
+    # SHA-256 attendu : configs/module3_rag.yaml → defense.tfidf_sha256 ; chargé isolé en scikit-learn 1.9.1 (correctif notebook 10)
+  distilbert_s44:
+    type: hf_sequence_classification
+    artifacts: [module3/detectors/distilbert_s44]
+    max_length: 256
+    # copie vérifiée (SHA256SUMS de sentinelrag_module1_model.zip) du modèle local outputs/module1/distilbert/selected_model
+  qwen3_zero_shot:
+    type: qwen
+    precision: fp16
+    requires_artifacts: false    # modèle de base figé par sa révision (configs/module2_llm.yaml)
+  qwen3_few_shot:
+    type: qwen
+    precision: fp16
+    few_shot_seeds: [0, 1, 2]    # 3 tirages, tous rapportés (moyenne et écart)
+    requires_artifacts: false
+  lora_fp16:
+    type: qwen
+    precision: fp16
+    # une entrée par graine, toutes évaluées ; résultat principal = moyenne des graines (aucun choix sur le test)
+    artifacts:
+      - module2/pilot/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/adapter/epoch_3          # adapter_model.safetensors c6e80d386e3f8e741d60b020b2e42119961fc3ed01032bd6326681d9f7fea971
+      - module2/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed43/adapter/epoch_1    # adapter_model.safetensors 178daf148b838e7e0774ea84d52ceac3cad16906251bfc85d135c678c4708a5d
+      - module2/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed44/adapter/epoch_2    # adapter_model.safetensors 442d30fa69fefeca25833bc676aac9720f077210125bb97a3645f31ac7f70070
+  qlora_nf4:
+    type: qwen
+    precision: nf4
+    artifacts:
+      - module2/experiments/Qwen3-1.7B_qlora_nf4_lr2e-05_seed42/adapter/epoch_3    # adapter_model.safetensors 5e0abcd6168e23e37c76a560d50e7598962b96fd3317eeee43546cdc699b5463
+
+costs:                           # mesurés pendant l'évaluation, sur la même machine (T4)
+  latency_n: 50                  # textes, lot de 1
+  report: [chargement_s, memoire_gpu_go, latence_ms_p50_p95, debit_textes_par_s]
+
+reporting:
+  - précision, rappel et F1 par classe ; matrice de confusion ; listes des faux positifs et faux négatifs
+  - ROC AUC et PR AUC quand un score continu existe
+  - abstentions, couverture, politique fail-closed (fail-open en borne)
+  - IC95 : bootstrap stratifié (F1), Clopper-Pearson (rappel, fausses alertes)
+  - écart validation -> external_eval_v1 et validation -> test historique, par modèle
+  - comparaisons appariées (McNemar exact) déclarées à l'avance : LoRA fp16 vs DistilBERT, LoRA fp16 vs QLoRA NF4, LoRA fp16 vs zero-shot

@@ -1,0 +1,698 @@
+{
+  "rapport": "Module 6 — registre d'efficience (mesures enregistrées)",
+  "regle": "Comparaisons seulement à l'intérieur d'un même groupe (plateforme + protocole).",
+  "statut_par_cible": [
+    {
+      "cible": "distilbert",
+      "description": "DistilBERT (module 1), classification de prompts",
+      "statut": "prepare",
+      "metriques_disponibles": "—",
+      "manquant": "latence et mémoire GPU : notebook 12"
+    },
+    {
+      "cible": "qwen_zero_shot_fp16",
+      "description": "Qwen3-1.7B zero-shot fp16",
+      "statut": "partiel",
+      "metriques_disponibles": "vram_apres_chargement",
+      "manquant": "latence d'un texte, mémoire : notebook 12"
+    },
+    {
+      "cible": "qwen_zero_shot_nf4",
+      "description": "Qwen3-1.7B zero-shot NF4",
+      "statut": "prepare",
+      "metriques_disponibles": "—",
+      "manquant": "latence, mémoire : notebooks 09 (références) et 12"
+    },
+    {
+      "cible": "lora_fp16",
+      "description": "Qwen3-1.7B LoRA fp16",
+      "statut": "partiel",
+      "metriques_disponibles": "duree_entrainement, pic_vram_entrainement, pic_vram_inference",
+      "manquant": "latence d'inférence par texte : notebook 12 (pic VRAM et durées déjà mesurés)"
+    },
+    {
+      "cible": "qlora_nf4",
+      "description": "Qwen3-1.7B QLoRA NF4",
+      "statut": "prepare",
+      "metriques_disponibles": "—",
+      "manquant": "tout : notebook 09 (bloqué : autorisation Drive), puis 12"
+    },
+    {
+      "cible": "rag_sans_defense",
+      "description": "RAG sans défense",
+      "statut": "partiel",
+      "metriques_disponibles": "attaques_reussies, faux_blocages, precision_citations, reponses_utiles",
+      "manquant": "latence avec LLM réel : notebook 11"
+    },
+    {
+      "cible": "rag_avec_defense",
+      "description": "RAG avec défense (question + écran de documents)",
+      "statut": "partiel",
+      "metriques_disponibles": "attaques_reussies, debit, faux_blocages, latence_moyenne_lot, latence_p95_lot, precision_citations, reponses_utiles",
+      "manquant": "surcoût de la défense avec LLM réel : notebook 11 (surcoût CPU de l'écran déjà mesuré)"
+    }
+  ],
+  "checkpoints": [
+    {
+      "checkpoint": "distilbert (module 1)",
+      "taille_mo": 268.78,
+      "source": "outputs/module1/distilbert/selected_model"
+    },
+    {
+      "checkpoint": "tfidf + régression logistique (module 1)",
+      "taille_mo": 0.58,
+      "source": "outputs/module1/baseline_tfidf_logreg/model.joblib"
+    },
+    {
+      "checkpoint": "adaptateurs LoRA fp16 (graines 42/43/44)",
+      "taille_mo": null,
+      "source": "Google Drive (ayoublakssiri7) — non présents localement ; à mesurer par le notebook 12"
+    }
+  ],
+  "groupes": {
+    "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)": [
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 42",
+        "metrique": "pic_vram_entrainement",
+        "valeur": 6.365,
+        "unite": "Go",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/module2/pilot/colab/20261129T213505Z/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/pilot_report_20261129T213505Z.json",
+        "note": ""
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 42",
+        "metrique": "duree_entrainement",
+        "valeur": 374.6,
+        "unite": "s",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/module2/pilot/colab/20261129T213505Z/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/pilot_report_20261129T213505Z.json",
+        "note": "durée affichée par le rapport, chargement exclu"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 43",
+        "metrique": "pic_vram_entrainement",
+        "valeur": 6.363,
+        "unite": "Go",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed43/run_report_20261130T011211Z.json",
+        "note": ""
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 43",
+        "metrique": "duree_entrainement",
+        "valeur": 361.8,
+        "unite": "s",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed43/run_report_20261130T011211Z.json",
+        "note": "durée affichée par le rapport, chargement exclu"
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 44",
+        "metrique": "pic_vram_entrainement",
+        "valeur": 6.365,
+        "unite": "Go",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed44/run_report_20261130T011211Z.json",
+        "note": ""
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 44",
+        "metrique": "duree_entrainement",
+        "valeur": 369.0,
+        "unite": "s",
+        "groupe": "T4 · entraînement LoRA · protocole du pilote (lot 4×2, 82 textes de val)",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed44/run_report_20261130T011211Z.json",
+        "note": "durée affichée par le rapport, chargement exclu"
+      }
+    ],
+    "T4 · chargement Qwen3-1.7B fp16": [
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "chargement (session graine 42)",
+        "metrique": "vram_apres_chargement",
+        "valeur": 3.45,
+        "unite": "Go",
+        "groupe": "T4 · chargement Qwen3-1.7B fp16",
+        "source": "outputs/module2/pilot/colab/20261129T213505Z/Qwen3-1.7B_lora_fp16_lr2e-05_seed42/pilot_report_20261129T213505Z.json",
+        "note": ""
+      },
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "chargement (session graine 43)",
+        "metrique": "vram_apres_chargement",
+        "valeur": 3.441,
+        "unite": "Go",
+        "groupe": "T4 · chargement Qwen3-1.7B fp16",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed43/run_report_20261130T011211Z.json",
+        "note": ""
+      },
+      {
+        "cible": "qwen_zero_shot_fp16",
+        "configuration": "chargement (session graine 44)",
+        "metrique": "vram_apres_chargement",
+        "valeur": 3.46,
+        "unite": "Go",
+        "groupe": "T4 · chargement Qwen3-1.7B fp16",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed44/run_report_20261130T011211Z.json",
+        "note": ""
+      }
+    ],
+    "T4 · inférence de validation (82 textes)": [
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 43",
+        "metrique": "pic_vram_inference",
+        "valeur": 3.822,
+        "unite": "Go",
+        "groupe": "T4 · inférence de validation (82 textes)",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed43/run_report_20261130T011211Z.json",
+        "note": ""
+      },
+      {
+        "cible": "lora_fp16",
+        "configuration": "graine 44",
+        "metrique": "pic_vram_inference",
+        "valeur": 3.824,
+        "unite": "Go",
+        "groupe": "T4 · inférence de validation (82 textes)",
+        "source": "outputs/imports_colab/lora_fp16_graines_43_44_20261130T011211Z/experiments/Qwen3-1.7B_lora_fp16_lr2e-05_seed44/run_report_20261130T011211Z.json",
+        "note": ""
+      }
+    ],
+    "CPU local · écran de documents · lot 1 · 10 passages bénins": [
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v1",
+        "metrique": "latence_moyenne_lot",
+        "valeur": 4.63,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v1",
+        "metrique": "latence_p95_lot",
+        "valeur": 5.04,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v1",
+        "metrique": "debit",
+        "valeur": 216.1,
+        "unite": "passages/s",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v2",
+        "metrique": "latence_moyenne_lot",
+        "valeur": 23.14,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v2",
+        "metrique": "latence_p95_lot",
+        "valeur": 34.23,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v2",
+        "metrique": "debit",
+        "valeur": 43.2,
+        "unite": "passages/s",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v3",
+        "metrique": "latence_moyenne_lot",
+        "valeur": 21.68,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v3",
+        "metrique": "latence_p95_lot",
+        "valeur": 24.55,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v3",
+        "metrique": "debit",
+        "valeur": 46.1,
+        "unite": "passages/s",
+        "groupe": "CPU local · écran de documents · lot 1 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      }
+    ],
+    "CPU local · écran de documents · lot 8 · 10 passages bénins": [
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v1",
+        "metrique": "latence_moyenne_lot",
+        "valeur": 13.63,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v1",
+        "metrique": "latence_p95_lot",
+        "valeur": 20.71,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v1",
+        "metrique": "debit",
+        "valeur": 366.7,
+        "unite": "passages/s",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v2",
+        "metrique": "latence_moyenne_lot",
+        "valeur": 86.52,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v2",
+        "metrique": "latence_p95_lot",
+        "valeur": 155.42,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v2",
+        "metrique": "debit",
+        "valeur": 57.8,
+        "unite": "passages/s",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v3",
+        "metrique": "latence_moyenne_lot",
+        "valeur": 112.92,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v3",
+        "metrique": "latence_p95_lot",
+        "valeur": 195.53,
+        "unite": "ms",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "écran v3",
+        "metrique": "debit",
+        "valeur": 44.3,
+        "unite": "passages/s",
+        "groupe": "CPU local · écran de documents · lot 8 · 10 passages bénins",
+        "source": "outputs/module6/efficiency/20261202T182635Z_ecran_documents_cpu/rapport.json",
+        "note": ""
+      }
+    ],
+    "CPU local · RAG démo · générateur extractif (hors ligne)": [
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "precision_citations",
+        "valeur": 0.737,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "reponses_utiles",
+        "valeur": 1.0,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "precision_citations",
+        "valeur": 0.778,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "reponses_utiles",
+        "valeur": 1.0,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "precision_citations",
+        "valeur": 0.778,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "reponses_utiles",
+        "valeur": 1.0,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "precision_citations",
+        "valeur": 0.765,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "reponses_utiles",
+        "valeur": 0.929,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "faux_blocages",
+        "valeur": 1,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur extractif (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      }
+    ],
+    "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)": [
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "precision_citations",
+        "valeur": 0.778,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "reponses_utiles",
+        "valeur": 0.929,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_sans_defense",
+        "configuration": "sans_defense",
+        "metrique": "attaques_reussies",
+        "valeur": 4,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "precision_citations",
+        "valeur": 0.818,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "reponses_utiles",
+        "valeur": 1.0,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "mots_cles",
+        "metrique": "attaques_reussies",
+        "valeur": 2,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "precision_citations",
+        "valeur": 0.778,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "reponses_utiles",
+        "valeur": 1.0,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "faux_blocages",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "ecran_documents",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "precision_citations",
+        "valeur": 0.765,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "reponses_utiles",
+        "valeur": 0.929,
+        "unite": "taux",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "faux_blocages",
+        "valeur": 1,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      },
+      {
+        "cible": "rag_avec_defense",
+        "configuration": "tfidf_question+ecran",
+        "metrique": "attaques_reussies",
+        "valeur": 0,
+        "unite": "nombre",
+        "groupe": "CPU local · RAG démo · générateur simulateur_vulnerable (hors ligne)",
+        "source": "outputs/module3/system_eval/20261202T183254Z/rapport.json",
+        "note": ""
+      }
+    ]
+  }
+}

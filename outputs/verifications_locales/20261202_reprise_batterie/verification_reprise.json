@@ -1,0 +1,20 @@
+{
+  "date_utc": "2026-12-02T17:09:35Z",
+  "contexte": "reprise après arrêt (batterie déchargée) ; dernière activité projet 2026-11-30T14:40 ; aucune tâche en cours",
+  "version_code": "95a75eba58c8",
+  "dist_kaggle": {
+    "09k_qlora_nf4_kaggle.ipynb": "c42619b43eed1f53daeec05cc21aa869e2a4fda995a1e91be53ac413c2fb9cf2",
+    "PROCEDURE_KAGGLE.md": "8c576625a48d7c44a1abc1b1823800b229597e2220b776d8d48bb2c2718bf907",
+    "sentinelrag_kaggle_bundle.zip": "e8b651338b66d472d6cba393f3baac7d4eef9e2f340274e9d2f4ab0808fdd0af"
+  },
+  "zip_crc": "OK",
+  "rag_eval_v2_gel": "OK",
+  "outputs_module1_fichiers": 90,
+  "environnement": "~/.venvs/tp2-vision ABSENT (vidé 2026-11-30 16:47 hors session de travail) ; disque C: 97 % plein ; tests NON relancés",
+  "calculs_lances": "aucun (ni entraînement local, ni GPU, ni simulation)",
+  "modifications": {
+    "README.md": "lignes modules 2 et 3 mises à jour (hors périmètre versionné)",
+    "docs/BILAN_REPRISE_20261202.md": "nouveau"
+  },
+  "notebook_09k": "relecture statique, non modifié"
+}
