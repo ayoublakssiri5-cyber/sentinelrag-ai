@@ -1,7 +1,21 @@
-# SentinelRAG AI
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./zellige-dark.svg">
+  <img src="./zellige-light.svg" width="100%" alt="SentinelRAG AI · ENSA FÈS  /  IA ET CONFIANCE NUMÉRIQUE">
+</picture>
 
-**Intelligent, Explainable and Adversarially Robust Security Framework for RAG-based LLMs**
-Projet de fin de module — IA avancée, ENSA de Fès (2026-2027), réalisé en binôme par **Ayoub Lakssiri** et **Othmane Nejjari**.
+# Évaluer la sécurité d’un assistant documentaire
+
+SentinelRAG AI mesure comment un assistant qui consulte des documents (RAG) réagit aux instructions malveillantes. Le projet compare plusieurs détecteurs et étudie le coût du filtrage sur les demandes légitimes.
+
+Projet de fin de module en IA avancée à l’ENSA de Fès, réalisé par **Ayoub Lakssiri** et **Othmane Nejjari** en 2026–2027.
+
+[Démo locale](#lancer-la-démonstration-web) · [Résultats](#résultats-clés) · [Rapport PDF](docs/pfe/memoire/rapport_projet_Lakssiri_Nejjari.pdf) · [Documentation](docs/INDEX.md)
+
+## Ce que montrent les essais
+
+Avec le détecteur et le filtre documentaire, les attaques directes réussies passent de **3 à 0 sur 12 scénarios**. Ce résultat porte uniquement sur cette série. Sur les consignes légitimes du jeu `dolly`, les détecteurs affinés produisent encore **22 à 30 % de fausses alertes**.
+
+Pour explorer le système, commencez par [préparer l’environnement](#exécution-locale) puis lancez la démo. Les notebooks servent à reproduire les expériences et ne sont pas nécessaires pour démarrer le serveur.
 
 ## Résultats clés
 
@@ -131,8 +145,16 @@ locale.
 ## Exécution locale
 
 ```bash
-python -m venv .venv && .venv/Scripts/activate      # Windows ; source .venv/bin/activate sous Linux
+python -m venv .venv
+# Linux et macOS
+source .venv/bin/activate
+# Sous Windows PowerShell, utilisez à la place .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+```
+
+Pour aller plus loin, les commandes suivantes lancent les tests puis les notebooks.
+
+```bash
 python -m unittest discover -s tests -v              # tests unitaires
 python tools/run_notebooks_local.py                  # exécute 01 → 04 et enregistre les sorties
 ```
@@ -186,7 +208,7 @@ Google Drive. Toutes les métriques, prédictions et rapports sont dans `outputs
 
 Projet de fin de module réalisé en binôme à l'ENSA de Fès (année universitaire 2026-2027) :
 
-- **Ayoub Lakssiri**
+- **Ayoub Lakssiri** — [@ayoublakssiri5-cyber](https://github.com/ayoublakssiri5-cyber)
 - **Othmane Nejjari** — [@othmane405](https://github.com/othmane405)
 
 ## Licences
